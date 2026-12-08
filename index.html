@@ -5,8 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TIRY VIP | فروشگاه خدمات مجازی</title>
+
 <style>
-:root {
+:root{
  --bg:#090909;
  --card:#151515;
  --gold:#e5b83f;
@@ -20,47 +21,55 @@ body{
  font-size:14px;line-height:1.8;
 }
 header{
- padding:15px 12px;text-align:center;
+ padding:13px 10px;text-align:center;
  background:#111;border-bottom:1px solid #6d531c;
  position:sticky;top:0;z-index:5;
 }
-.logo{font-size:25px;font-weight:bold;color:var(--gold)}
+.logo{font-size:24px;font-weight:bold;color:var(--gold)}
 header small{color:#bbb}
 nav{
- display:flex;justify-content:center;gap:8px;
- flex-wrap:wrap;padding:10px;
- background:#101010;
+ display:flex;justify-content:center;gap:7px;
+ flex-wrap:wrap;padding:9px;background:#101010;
 }
 nav a{
  color:var(--gold);text-decoration:none;
  border:1px solid #55431c;border-radius:20px;
- padding:5px 13px;font-size:12px;
+ padding:5px 12px;font-size:12px;
 }
-main{max-width:760px;margin:auto;padding:12px}
-section{margin-bottom:15px}
-h2{
- font-size:16px;color:var(--gold);
- margin:8px 0 12px;
-}
+main{max-width:760px;margin:auto;padding:11px}
+section{margin-bottom:14px}
+h2{font-size:16px;color:var(--gold);margin:7px 0 11px}
 .intro{
  background:linear-gradient(135deg,#211b0d,#111);
  border:1px solid #6d531c;border-radius:12px;
- padding:15px;text-align:center;
+ padding:14px;text-align:center;
 }
 .intro h1{font-size:20px;color:var(--gold);margin:0 0 5px}
 .intro p{margin:4px;color:#ccc;font-size:12px}
+
 .platforms{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;margin-top:12px;
+ gap:8px;margin-top:13px;
 }
 .platform{
- background:var(--card);border:1px solid #393022;
- border-radius:9px;padding:10px;text-align:center;
- color:var(--gold);font-weight:bold;
+ background:var(--card);border:1px solid #514326;
+ border-radius:10px;padding:12px 5px;
+ text-align:center;color:var(--gold);
+ font-weight:bold;cursor:pointer;
+ transition:.2s;
 }
+.platform.active{
+ background:#30240d;
+ border:2px solid var(--gold);
+ box-shadow:0 0 10px #e5b83f30;
+}
+.platform:active{transform:scale(.97)}
+.platform span{display:block;font-size:23px}
+.platform small{display:block;font-size:10px;color:#bbb;font-weight:normal}
+
 .panel{
  background:var(--card);border:1px solid #30291b;
- border-radius:12px;padding:13px;margin-bottom:12px;
+ border-radius:12px;padding:12px;margin-bottom:12px;
 }
 .services{
  display:grid;grid-template-columns:1fr 1fr;gap:8px;
@@ -72,6 +81,11 @@ h2{
 .service strong{display:block;font-size:12px}
 .price{color:var(--gold);font-weight:bold;margin-top:4px}
 .tag{font-size:10px;color:#aaa}
+.empty{
+ background:#101010;border:1px dashed #66501e;
+ border-radius:9px;padding:14px;text-align:center;
+ color:#ccc;font-size:12px;
+}
 label{display:block;margin:9px 0 4px;color:#ddd;font-size:12px}
 input,select,textarea{
  width:100%;padding:11px;border-radius:8px;
@@ -95,22 +109,23 @@ button:active{opacity:.8}
 .sumrow{display:flex;justify-content:space-between;gap:8px;margin:5px 0}
 .total{color:var(--gold);font-size:19px;font-weight:bold}
 .note{font-size:11px;color:#aaa}
-.contact{
- display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .contact a{
  background:#171717;color:var(--gold);
  border:1px solid #55431c;border-radius:8px;
  padding:10px;text-align:center;text-decoration:none;
 }
 footer{text-align:center;color:#888;padding:20px;font-size:11px}
+
 @media(max-width:420px){
  main{padding:9px}
  .services{grid-template-columns:1fr}
  .logo{font-size:22px}
+ .platform{padding:10px 3px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -130,15 +145,30 @@ footer{text-align:center;color:#888;padding:20px;font-size:11px}
  <h1>به TIRY VIP خوش آمدید</h1>
  <p>خدمات تلگرام، اینستاگرام و روبیکا</p>
  <p>ثبت سفارش آسان | محاسبه آنلاین قیمت</p>
+
  <div class="platforms">
-  <div class="platform">✈️ تلگرام</div>
-  <div class="platform">📸 اینستاگرام</div>
-  <div class="platform">🟠 روبیکا</div>
+  <div class="platform" data-platform="تلگرام" onclick="choosePlatform('تلگرام')">
+   <span>✈️</span>
+   تلگرام
+   <small>مشاهده خدمات</small>
+  </div>
+
+  <div class="platform" data-platform="اینستاگرام" onclick="choosePlatform('اینستاگرام')">
+   <span>📸</span>
+   اینستاگرام
+   <small>مشاهده خدمات</small>
+  </div>
+
+  <div class="platform active" data-platform="روبیکا" onclick="choosePlatform('روبیکا')">
+   <span>🟠</span>
+   روبیکا
+   <small>مشاهده خدمات</small>
+  </div>
  </div>
 </section>
 
 <section id="services">
- <h2>⭐ خدمات روبیکا</h2>
+ <h2 id="serviceTitle">⭐ خدمات روبیکا</h2>
  <div class="services" id="serviceCards"></div>
 </section>
 
@@ -183,9 +213,7 @@ footer{text-align:center;color:#888;padding:20px;font-size:11px}
    <span>مبلغ کل سفارش:</span>
    <span class="total" id="total">۱۲۵٬۰۰۰ تومان</span>
   </div>
-  <p class="note" id="priceNote">
-   محاسبه بر اساس هر ۱۰۰۰ عدد انجام می‌شود.
-  </p>
+  <p class="note" id="priceNote">محاسبه بر اساس هر ۱۰۰۰ عدد انجام می‌شود.</p>
  </div>
 
  <br>
@@ -223,7 +251,7 @@ const services = [
  {
   id:"views",
   platform:"روبیکا",
-  name:"استراک و فعال‌سازی سین و بازدید پست کانال یک‌ماهه",
+  name:"اشتراک و فعال‌سازی سین و بازدید پست کانال یک‌ماهه",
   price:60000,
   mode:"fixed"
  },
@@ -246,8 +274,30 @@ const services = [
 const $ = id => document.getElementById(id);
 const money = n => Math.round(n).toLocaleString("fa-IR") + " تومان";
 
+function choosePlatform(platform){
+ $("platform").value=platform;
+
+ document.querySelectorAll(".platform").forEach(card=>{
+  card.classList.toggle("active",card.dataset.platform===platform);
+ });
+
+ $("serviceTitle").textContent="⭐ خدمات "+platform;
+ updateServices();
+
+ $("services").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 function renderCards(){
- $("serviceCards").innerHTML=services.map(s=>`
+ const platform=$("platform").value;
+ const available=services.filter(s=>s.platform===platform);
+
+ if(!available.length){
+  $("serviceCards").innerHTML=
+   '<div class="empty" style="grid-column:1/-1">خدمات و قیمت‌های این پلتفرم هنوز اضافه نشده است.<br>برای استعلام قیمت با پشتیبانی تماس بگیرید.<br><br><a style="color:#e5b83f" href="https://t.me/MATMATI4">ارتباط با پشتیبانی</a></div>';
+  return;
+ }
+
+ $("serviceCards").innerHTML=available.map(s=>`
   <div class="service">
    <strong>${s.name}</strong>
    <div class="price">${money(s.price)}</div>
@@ -259,9 +309,12 @@ function renderCards(){
 function updateServices(){
  const p=$("platform").value;
  const available=services.filter(s=>s.platform===p);
+
  $("service").innerHTML=available.length
   ? available.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")
   : '<option value="">برای این پلتفرم استعلام قیمت بگیرید</option>';
+
+ renderCards();
  updatePrice();
 }
 
@@ -282,6 +335,7 @@ function updatePrice(){
  }
 
  const total=s.mode==="fixed"?s.price:s.price*q/1000;
+
  $("unitPrice").textContent=money(s.price);
  $("count").textContent=q.toLocaleString("fa-IR");
  $("total").textContent=money(total);
@@ -290,7 +344,17 @@ function updatePrice(){
   :"محاسبه بر اساس هر ۱۰۰۰ عدد انجام می‌شود.";
 }
 
-$("platform").addEventListener("change",updateServices);
+$("platform").addEventListener("change",()=>{
+ const p=$("platform").value;
+
+ document.querySelectorAll(".platform").forEach(card=>{
+  card.classList.toggle("active",card.dataset.platform===p);
+ });
+
+ $("serviceTitle").textContent="⭐ خدمات "+p;
+ updateServices();
+});
+
 $("service").addEventListener("change",updatePrice);
 $("quantity").addEventListener("input",updatePrice);
 
@@ -305,12 +369,19 @@ $("submitOrder").addEventListener("click",()=>{
   alert("برای این پلتفرم قیمت خدمات هنوز ثبت نشده است.");
   return;
  }
+
  if(!destination||!customer||!phone){
   alert("لطفاً لینک مقصد، نام و شماره تماس را تکمیل کنید.");
   return;
  }
 
+ if(Number($("quantity").value)<1){
+  alert("تعداد باید حداقل ۱ باشد.");
+  return;
+ }
+
  const total=s.mode==="fixed"?s.price:s.price*q/1000;
+
  const message=
 `💎 سفارش جدید TIRY VIP
 
@@ -330,8 +401,8 @@ $("submitOrder").addEventListener("click",()=>{
  window.open(url,"_blank");
 });
 
-renderCards();
 updateServices();
 </script>
+
 </body>
 </html>
