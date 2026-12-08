@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -10,10 +11,10 @@
 :root{--gold:#f6c94b;--bg:#080d19;--panel:#111d31;--line:#344765;--muted:#b9c5d8}
 body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial;line-height:2}
 .container{width:93%;max-width:1050px;margin:auto}
-header{background:#101a2d;padding:14px 0;border-bottom:1px solid #d5ad36;position:sticky;top:0;z-index:5}
+header{background:#101a2d;padding:14px 0;border-bottom:1px solid var(--gold);position:sticky;top:0;z-index:5}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{color:var(--gold);font-size:25px;font-weight:bold}
-nav a{color:#ddd;text-decoration:none;margin:5px;font-size:13px}
+nav a{color:#ddd;text-decoration:none;margin:5px;font-size:12px}
 .hero{text-align:center;padding:44px 10px;background:radial-gradient(circle,#263d64,#080d19 75%)}
 h1 span,h2,.gold{color:var(--gold)}
 .hero p{color:#c3ccdc}
@@ -32,81 +33,131 @@ section{padding:28px 0}
 .formbox{border-color:var(--gold);margin-top:18px}
 label{display:block;color:var(--gold);margin-top:12px}
 input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #40516e;background:var(--bg);color:white;font-family:Tahoma;margin-top:5px}
+option{background:#111d31;color:white}
 input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
 .total{background:var(--bg);border:1px solid #40516e;padding:13px;border-radius:10px;margin:17px 0;color:var(--gold);font-size:18px}
-.notice{color:var(--muted);font-size:12px}
+.notice,.small{color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 .robot{border-color:#9c70ff}
 .robot h3{color:#c5a5ff}
-.small{font-size:12px;color:var(--muted)}
 .payment{border:1px dashed var(--gold);border-radius:12px;padding:14px;margin:14px 0;background:#0b1425}
 .payment strong{color:var(--gold)}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
 .actions>*{flex:1;text-align:center}
+.service-description{background:#0b1425;border-right:3px solid var(--gold);padding:10px;margin-top:10px;border-radius:8px;color:#d5deed;font-size:13px;min-height:42px}
+.wheel-box{background:linear-gradient(145deg,#24183d,#111d31);border:2px solid var(--gold);border-radius:20px;padding:25px;text-align:center}
+.wheel{width:250px;height:250px;max-width:75vw;max-height:75vw;border-radius:50%;margin:20px auto;border:8px solid var(--gold);background:conic-gradient(#e84c3d 0 90deg,#2768c9 90deg 180deg,#24a66a 180deg 270deg,#9c55d9 270deg 360deg);display:flex;align-items:center;justify-content:center;transition:transform 5s cubic-bezier(.15,.7,.15,1)}
+.wheel:after{content:"TIRY VIP";background:#080d19;border:3px solid var(--gold);border-radius:50%;width:75px;height:75px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:bold}
+.wheel-arrow{color:var(--gold);font-size:30px}
+.prize-result{color:var(--gold);font-weight:bold;margin:15px}
 footer{text-align:center;color:#9aa8bd;padding:25px;border-top:1px solid var(--line);font-size:12px}
 @media(max-width:500px){.logo{font-size:21px}.hero h1{font-size:24px}.head{justify-content:center}nav{text-align:center}}
 </style>
 </head>
 <body>
-<header><div class="container head">
-<div class="logo">💎 TIRY VIP</div>
-<nav><a href="#services">خدمات</a><a href="#order">ثبت سفارش</a><a href="#filterbot">ربات روبیکا</a><a href="#contact">پشتیبانی</a></nav>
-</div></header>
 
-<div class="hero"><div class="container">
+<header>
+<div class="container head">
+<div class="logo">💎 TIRY VIP</div>
+<nav>
+<a href="#services">خدمات</a>
+<a href="#wheel">🎡 گردونه شانس</a>
+<a href="#order">ثبت سفارش</a>
+<a href="#filterbot">ربات روبیکا</a>
+<a href="#contact">پشتیبانی</a>
+</nav>
+</div>
+</header>
+
+<div class="hero">
+<div class="container">
 <h1>به فروشگاه <span>TIRY VIP</span> خوش آمدید</h1>
 <p>فروش خدمات تلگرام، اینستاگرام و روبیکا با ثبت سفارش اختصاصی</p>
 <a href="#services" class="btn">مشاهده خدمات</a>
 <a href="https://t.me/TIRYShopBot" class="btn dark" target="_blank" rel="noopener">ربات فروشگاه</a>
-</div></div>
+</div>
+</div>
 
-<section id="services"><div class="container">
-<div class="title"><h2>انتخاب پلتفرم</h2><p>برای هر پلتفرم، سفارش جداگانه ثبت می‌شود.</p></div>
+<section id="services">
+<div class="container">
+<div class="title">
+<h2>انتخاب پلتفرم</h2>
+<p>برای هر پلتفرم سفارش جداگانه ثبت می‌شود.</p>
+</div>
 <div class="grid">
-<div class="card platform" onclick="showForm('telegram')">
-<div class="symbol"><svg viewBox="0 0 48 48" aria-label="تلگرام"><circle cx="24" cy="24" r="22" fill="#229ED9"/><path d="M10 23 37 12c1.4-.6 2.5.3 2 2l-4.6 22c-.3 1.5-1.2 1.8-2.4 1.1l-7.5-5.5-3.7 3.6c-.4.4-.8.8-1.6.8l.6-7.7 14-12.6c.6-.5-.1-.8-.8-.3L16.3 26l-7.2-2.2c-1.6-.5-1.6-1.6.9-2.8Z" fill="#fff"/></svg></div>
-<h3>تلگرام</h3><p>ممبر، پروکسی، بازدید و تبلیغات</p><button>ثبت سفارش تلگرام</button>
-</div>
-<div class="card platform" onclick="showForm('instagram')">
-<div class="symbol"><svg viewBox="0 0 48 48" aria-label="اینستاگرام"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb02e"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#ig)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg></div>
-<h3>اینستاگرام</h3><p>فالوور، لایک و خدمات پیج</p><button>ثبت سفارش اینستاگرام</button>
-</div>
-<div class="card platform" onclick="showForm('rubika')">
-<div class="symbol"><svg viewBox="0 0 48 48" aria-label="روبیکا"><circle cx="24" cy="24" r="22" fill="#7b3fe4"/><path d="M14 13h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="#fff"/><path d="m19 18 13 6-13 6Z" fill="#7b3fe4"/></svg></div>
-<h3>روبیکا</h3><p>ممبر، فالوور و خدمات روبیکا</p><button>ثبت سفارش روبیکا</button>
-</div>
-</div>
-</div></section>
 
-<section id="order"><div class="container">
-<div class="title"><h2>فرم ثبت سفارش اختصاصی</h2><p>هر بار فقط یک سفارش ثبت می‌شود؛ سفارش‌ها با هم ترکیب نمی‌شوند.</p></div>
+<div class="card platform" onclick="showForm('telegram')">
+<div class="symbol">
+<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#229ED9"/><path d="M10 23 37 12c1.4-.6 2.5.3 2 2l-4.6 22c-.3 1.5-1.2 1.8-2.4 1.1l-7.5-5.5-3.7 3.6.6-7.7 14-12.6L16.3 26l-7.2-2.2Z" fill="#fff"/></svg>
+</div>
+<h3>✈️ تلگرام</h3>
+<p>ممبر، پروکسی، بازدید و تبلیغات</p>
+<button type="button">ثبت سفارش تلگرام</button>
+</div>
+
+<div class="card platform" onclick="showForm('instagram')">
+<div class="symbol">
+<svg viewBox="0 0 48 48"><defs><linearGradient id="ig"><stop stop-color="#ffb02e"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="13" fill="url(#ig)"/><rect x="12" y="12" width="24" height="24" rx="7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="16" r="2" fill="#fff"/></svg>
+</div>
+<h3>📸 اینستاگرام</h3>
+<p>فالوور، لایک و خدمات پیج</p>
+<button type="button">ثبت سفارش اینستاگرام</button>
+</div>
+
+<div class="card platform" onclick="showForm('rubika')">
+<div class="symbol">
+<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#7b3fe4"/><path d="M14 13h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="#fff"/><path d="m19 18 13 6-13 6Z" fill="#7b3fe4"/></svg>
+</div>
+<h3>🟣 روبیکا</h3>
+<p>ممبر، فالوور و خدمات روبیکا</p>
+<button type="button">ثبت سفارش روبیکا</button>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section id="order">
+<div class="container">
+<div class="title">
+<h2>📦 ثبت سفارش اختصاصی</h2>
+<p>هر سفارش به‌صورت مستقل محاسبه می‌شود.</p>
+</div>
 
 <div id="telegram" class="formbox hidden">
 <h3>✈️ سفارش خدمات تلگرام</h3>
 <form onsubmit="prepareOrder(event,'تلگرام')">
-<label>نوع خدمات</label><select name="service" class="service" required onchange="calculate(this)">
+<label>نوع خدمات</label>
+<select name="service" class="service" required onchange="calculate(this)">
 <option value="">انتخاب خدمت</option>
-<option data-price="160000">۱۰۰۰ ممبر ایرانی فیک - ۱۶۰٬۰۰۰ تومان</option>
-<option data-price="1500000">ممبر پریمیوم - ۱٬۵۰۰٬۰۰۰ تومان</option>
-<option data-price="250000">پکیج پروکسی - ۲۵۰٬۰۰۰ تومان</option>
-<option data-price="1100000">پروکسی ۵K - ۱٬۱۰۰٬۰۰۰ تومان</option>
-<option data-price="2000000">پروکسی ۱۰K - ۲٬۰۰۰٬۰۰۰ تومان</option>
-<option data-price="180000">۱۰۰۰ ممبر فعال ایرانی - ۱۸۰٬۰۰۰ تومان</option>
-<option data-price="135000">۱۰۰۰ ممبر اجباری ایرانی - ۱۳۵٬۰۰۰ تومان</option>
-<option data-price="110000">۱۰۰۰ ممبر هیدن ایرانی - ۱۱۰٬۰۰۰ تومان</option>
-<option data-price="280000">۱۰۰۰ ممبر پست پروکسی ایرانی - ۲۸۰٬۰۰۰ تومان</option>
-<option data-price="20000">بازدید پست - ۲۰٬۰۰۰ تومان</option>
-<option data-price="40000">ری‌اکشن - ۴۰٬۰۰۰ تومان</option>
-<option data-price="1200000">تبلیغات پاپ‌آپ ۱۲ ساعته - ۱٬۲۰۰٬۰۰۰ تومان</option>
-<option data-price="1800000">تبلیغات پاپ‌آپ ۲۴ ساعته - ۱٬۸۰۰٬۰۰۰ تومان</option>
-<option data-price="80000">تبلیغات ۱۲ ساعته - ۸۰٬۰۰۰ تومان</option>
-<option data-price="120000">تبلیغات ۲۴ ساعته - ۱۲۰٬۰۰۰ تومان</option>
-<option data-price="250000">تبلیغات ۳ روزه - ۲۵۰٬۰۰۰ تومان</option>
+<option data-price="160000" data-desc="👥 افزایش ۱۰۰۰ ممبر ایرانی فیک برای افزایش تعداد اعضای کانال.">👥 ۱۰۰۰ ممبر ایرانی فیک - ۱۶۰٬۰۰۰ تومان</option>
+<option data-price="1500000" data-desc="💎 جذب ممبر پریمیوم برای کانال با تعرفه بسته‌ای.">💎 ممبر پریمیوم - ۱٬۵۰۰٬۰۰۰ تومان</option>
+<option data-price="250000" data-desc="📡 پکیج پروکسی تلگرام برای ارائه خدمات پروکسی.">📡 پکیج پروکسی - ۲۵۰٬۰۰۰ تومان</option>
+<option data-price="1100000" data-desc="🚀 پکیج پروکسی با ظرفیت ۵ هزار کاربر.">🚀 پروکسی ۵K - ۱٬۱۰۰٬۰۰۰ تومان</option>
+<option data-price="2000000" data-desc="🚀 پکیج پروکسی با ظرفیت ۱۰ هزار کاربر.">🚀 پروکسی ۱۰K - ۲٬۰۰۰٬۰۰۰ تومان</option>
+<option data-price="180000" data-desc="🟢 افزایش ۱۰۰۰ ممبر فعال ایرانی کانال.">🟢 ۱۰۰۰ ممبر فعال ایرانی - ۱۸۰٬۰۰۰ تومان</option>
+<option data-price="135000" data-desc="📢 افزایش ۱۰۰۰ عضو از طریق عضویت اجباری.">📢 ۱۰۰۰ ممبر اجباری ایرانی - ۱۳۵٬۰۰۰ تومان</option>
+<option data-price="110000" data-desc="👤 افزایش ۱۰۰۰ ممبر هیدن ایرانی.">👤 ۱۰۰۰ ممبر هیدن ایرانی - ۱۱۰٬۰۰۰ تومان</option>
+<option data-price="280000" data-desc="📡 جذب ۱۰۰۰ ممبر از طریق پست پروکسی ایرانی.">📡 ۱۰۰۰ ممبر پست پروکسی ایرانی - ۲۸۰٬۰۰۰ تومان</option>
+<option data-price="20000" data-desc="👁 افزایش بازدید پست‌های کانال تلگرام.">👁 بازدید پست - ۲۰٬۰۰۰ تومان</option>
+<option data-price="40000" data-desc="❤️ افزایش ری‌اکشن پست‌های تلگرام.">❤️ ری‌اکشن - ۴۰٬۰۰۰ تومان</option>
+<option data-price="1200000" data-desc="📣 تبلیغات پاپ‌آپ با مدت نمایش ۱۲ ساعت.">📣 تبلیغات پاپ‌آپ ۱۲ ساعته - ۱٬۲۰۰٬۰۰۰ تومان</option>
+<option data-price="1800000" data-desc="📣 تبلیغات پاپ‌آپ با مدت نمایش ۲۴ ساعت.">📣 تبلیغات پاپ‌آپ ۲۴ ساعته - ۱٬۸۰۰٬۰۰۰ تومان</option>
+<option data-price="80000" data-desc="📢 تبلیغات معمولی به مدت ۱۲ ساعت.">📢 تبلیغات ۱۲ ساعته - ۸۰٬۰۰۰ تومان</option>
+<option data-price="120000" data-desc="📢 تبلیغات معمولی به مدت ۲۴ ساعت.">📢 تبلیغات ۲۴ ساعته - ۱۲۰٬۰۰۰ تومان</option>
+<option data-price="250000" data-desc="📢 تبلیغات معمولی به مدت سه روز.">📢 تبلیغات ۳ روزه - ۲۵۰٬۰۰۰ تومان</option>
 </select>
-<label>تعداد بسته</label><input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
-<label>لینک کانال یا مقصد</label><input name="link" required placeholder="لینک کانال یا آیدی">
-<label>شماره تماس</label><input name="phone" type="tel" required placeholder="شماره تماس">
-<label>توضیحات بیشتر</label><textarea name="details" placeholder="توضیحات اختیاری"></textarea>
+<div class="service-description"></div>
+
+<label>تعداد بسته</label>
+<input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
+<label>لینک کانال یا مقصد</label>
+<input name="link" required placeholder="لینک کانال یا آیدی">
+<label>شماره تماس</label>
+<input name="phone" type="tel" required placeholder="شماره تماس">
+<label>توضیحات بیشتر</label>
+<textarea name="details" placeholder="توضیحات اختیاری"></textarea>
 <div class="total">مبلغ کل: <span class="amount">۰</span> تومان</div>
 <button type="submit">ادامه و مشاهده اطلاعات پرداخت</button>
 </form>
@@ -115,37 +166,70 @@ footer{text-align:center;color:#9aa8bd;padding:25px;border-top:1px solid var(--l
 <div id="instagram" class="formbox hidden">
 <h3>📸 سفارش خدمات اینستاگرام</h3>
 <form onsubmit="prepareOrder(event,'اینستاگرام')">
-<label>نوع خدمات</label><select name="service" class="service" required onchange="calculate(this)">
+<label>نوع خدمات</label>
+<select name="service" class="service" required onchange="calculate(this)">
 <option value="">انتخاب خدمت</option>
-<option data-price="11900000">فالوور بلاگری - ۱۱٬۹۰۰٬۰۰۰ تومان</option>
-<option data-price="3000000">فالوور طلایی - ۳٬۰۰۰٬۰۰۰ تومان</option>
-<option data-price="1600000">فالوور نقره‌ای - ۱٬۶۰۰٬۰۰۰ تومان</option>
-<option data-price="850000">فالوور برنزی - ۸۵۰٬۰۰۰ تومان</option>
-<option data-price="750000">فالوور فیک پکیج اول - ۷۵۰٬۰۰۰ تومان</option>
-<option data-price="650000">فالوور فیک پکیج دوم - ۶۵۰٬۰۰۰ تومان</option>
-<option data-price="330000">فالوور فیک پکیج سوم - ۳۳۰٬۰۰۰ تومان</option>
-<option data-price="120000">خدمات لایک - ۱۲۰٬۰۰۰ تومان</option>
+<option data-price="11900000" data-desc="🌟 پکیج فالوور بلاگری برای افزایش دنبال‌کنندگان پیج.">🌟 فالوور بلاگری - ۱۱٬۹۰۰٬۰۰۰ تومان</option>
+<option data-price="3000000" data-desc="🥇 پکیج فالوور طلایی اینستاگرام.">🥇 فالوور طلایی - ۳٬۰۰۰٬۰۰۰ تومان</option>
+<option data-price="1600000" data-desc="🥈 پکیج فالوور نقره‌ای اینستاگرام.">🥈 فالوور نقره‌ای - ۱٬۶۰۰٬۰۰۰ تومان</option>
+<option data-price="850000" data-desc="🥉 پکیج فالوور برنزی اینستاگرام.">🥉 فالوور برنزی - ۸۵۰٬۰۰۰ تومان</option>
+<option data-price="750000" data-desc="👤 پکیج اول افزایش فالوور فیک پیج.">👤 فالوور فیک پکیج اول - ۷۵۰٬۰۰۰ تومان</option>
+<option data-price="650000" data-desc="👤 پکیج دوم افزایش فالوور فیک پیج.">👤 فالوور فیک پکیج دوم - ۶۵۰٬۰۰۰ تومان</option>
+<option data-price="330000" data-desc="👤 پکیج سوم افزایش فالوور فیک پیج.">👤 فالوور فیک پکیج سوم - ۳۳۰٬۰۰۰ تومان</option>
+<option data-price="120000" data-desc="❤️ افزایش تعداد لایک پست‌های اینستاگرام.">❤️ خدمات لایک - ۱۲۰٬۰۰۰ تومان</option>
 </select>
-<label>تعداد بسته</label><input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
-<label>لینک پیج یا پست</label><input name="link" required placeholder="https://instagram.com/...">
-<label>شماره تماس</label><input name="phone" type="tel" required placeholder="شماره تماس">
-<label>توضیحات بیشتر</label><textarea name="details" placeholder="توضیحات اختیاری"></textarea>
+<div class="service-description"></div>
+
+<label>تعداد بسته</label>
+<input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
+<label>لینک پیج یا پست</label>
+<input name="link" required placeholder="https://instagram.com/...">
+<label>شماره تماس</label>
+<input name="phone" type="tel" required placeholder="شماره تماس">
+<label>توضیحات بیشتر</label>
+<textarea name="details" placeholder="توضیحات اختیاری"></textarea>
 <div class="total">مبلغ کل: <span class="amount">۰</span> تومان</div>
 <button type="submit">ادامه و مشاهده اطلاعات پرداخت</button>
 </form>
 </div>
+</section>
 
-<div id="rubika" class="formbox hidden">
+<div class="formbox hidden" id="rubika">
 <h3>🟣 سفارش خدمات روبیکا</h3>
 <form onsubmit="prepareOrder(event,'روبیکا')">
-<label>نوع خدمات</label><select name="service" class="service" required onchange="calculate(this)">
+<label>نوع خدمات</label>
+<select name="service" class="service" required onchange="calculate(this)">
 <option value="">انتخاب خدمت</option>
-<option data-price="125000">ممبر فعال روبیکا - ۱۲۵٬۰۰۰ تومان</option>
+
+<option data-price="125000" data-desc="🟢 افزایش ۱۰۰۰ ممبر فعال برای بیشتر دیده شدن کانال روبیکا.">🟢 ۱۰۰۰ ممبر فعال روبیکا - ۱۲۵٬۰۰۰ تومان</option>
+
+<option data-price="780000" data-desc="🛡️ افزایش ۱۰۰۰ ممبر فیک روبیکا با گارانتی دائمی، طبق شرایط ارائه‌دهنده سرویس.">🛡️ ۱۰۰۰ ممبر فیک گارانتی دائمی - ۷۸۰٬۰۰۰ تومان</option>
+
+<option data-price="95000" data-desc="🔰 افزایش ۱۰۰۰ ممبر فیک روبیکا با گارانتی یک‌ماهه، طبق شرایط ارائه‌دهنده سرویس.">🔰 ۱۰۰۰ ممبر فیک گارانتی یک‌ماهه - ۹۵٬۰۰۰ تومان</option>
+
+<option data-price="110000" data-desc="👤 افزایش ۱۰۰۰ فالوور برای پروفایل روبیکا.">👤 ۱۰۰۰ فالوور روبیکا - ۱۱۰٬۰۰۰ تومان</option>
+
+<option data-price="25000" data-desc="❤️ افزایش لایک محتوای منتشرشده در روبیکا.">❤️ خدمات لایک - ۲۵٬۰۰۰ تومان</option>
+
+<option data-price="12000" data-desc="▶️ افزایش بازدید پست‌های کانال روبیکا.">▶️ بازدید پست - ۱۲٬۰۰۰ تومان</option>
+
+<option data-price="18000" data-desc="👁 افزایش بازدید پروفایل روبیکا.">👁 بازدید پروفایل - ۱۸٬۰۰۰ تومان</option>
 </select>
-<label>تعداد بسته</label><input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
-<label>لینک کانال یا مقصد</label><input name="link" required placeholder="لینک کانال روبیکا">
-<label>شماره تماس</label><input name="phone" type="tel" required placeholder="شماره تماس">
-<label>توضیحات بیشتر</label><textarea name="details" placeholder="توضیحات اختیاری"></textarea>
+
+<div class="service-description"></div>
+
+<label>تعداد بسته (هر بسته ۱۰۰۰ عدد)</label>
+<input type="number" name="quantity" min="1" value="1" required oninput="calculate(this)">
+
+<label>لینک کانال یا مقصد</label>
+<input name="link" required placeholder="لینک کانال یا پروفایل روبیکا">
+
+<label>شماره تماس</label>
+<input name="phone" type="tel" required placeholder="شماره تماس">
+
+<label>توضیحات بیشتر</label>
+<textarea name="details" placeholder="توضیحات اختیاری"></textarea>
+
 <div class="total">مبلغ کل: <span class="amount">۰</span> تومان</div>
 <button type="submit">ادامه و مشاهده اطلاعات پرداخت</button>
 </form>
@@ -154,86 +238,187 @@ footer{text-align:center;color:#9aa8bd;padding:25px;border-top:1px solid var(--l
 <div id="paymentBox" class="formbox hidden">
 <h3>💳 اطلاعات پرداخت سفارش</h3>
 <div id="orderSummary"></div>
+
 <div class="payment">
 <div>شماره کارت: <strong dir="ltr">6219 8618 1791 4848</strong></div>
 <div>به نام: <strong>مهدی باقری</strong></div>
-<div class="small">پس از واریز، تصویر رسید را همراه با خلاصه سفارش برای پشتیبانی ارسال کنید. سفارش پس از بررسی پرداخت تأیید می‌شود.</div>
+<p class="small">پس از واریز، تصویر رسید را همراه با خلاصه سفارش برای پشتیبانی ارسال کنید.</p>
 </div>
+
 <div class="actions">
 <button type="button" onclick="sendOrderToSupport()">ارسال جزئیات سفارش به پشتیبانی</button>
-<a class="btn dark" href="https://t.me/MATMATI4" target="_blank" rel="noopener">باز کردن پشتیبانی و ارسال رسید</a>
+<a class="btn dark" href="https://t.me/MATMATI4" target="_blank" rel="noopener">باز کردن پشتیبانی</a>
 </div>
-<p class="notice">این صفحه پرداخت آنلاین نیست و پرداخت را به‌صورت خودکار تأیید نمی‌کند. برای ثبت نهایی، رسید واریز باید توسط پشتیبانی بررسی شود.</p>
-</div>
-<p class="notice">برای سفارش پلتفرم دیگر، فرم جداگانه آن را انتخاب کنید. سبد خرید مشترک وجود ندارد.</p>
-</div></section>
 
-<section id="filterbot"><div class="container">
+<p class="notice">این صفحه درگاه پرداخت آنلاین نیست. سفارش پس از بررسی رسید توسط پشتیبانی تأیید می‌شود.</p>
+</div>
+
+<p class="notice">برای سفارش در پلتفرم دیگر، فرم جداگانه آن را انتخاب کنید. سبد خرید مشترک وجود ندارد.</p>
+
+<section id="filterbot">
+<div class="container">
 <div class="card robot">
 <h3>🤖 ربات آموزش رفع محدودیت روبیکا</h3>
 <p>آموزش بررسی محدودیت حساب و کانال، ثبت گزارش تخلف و راهنمای امنیت و حریم خصوصی روبیکا.</p>
 <a href="https://t.me/TIRYVIP_FilterBot" class="btn" target="_blank" rel="noopener">ورود به ربات اختصاصی</a>
 </div>
-</div></section>
+</div>
+</section>
 
-<section id="contact"><div class="container card" style="text-align:center">
-<h2>پشتیبانی TIRY VIP</h2><p>برای پیگیری سفارش و ارسال رسید پرداخت با ما در ارتباط باشید.</p>
+<section id="contact">
+<div class="container card" style="text-align:center">
+<h2>پشتیبانی TIRY VIP</h2>
+<p>برای پیگیری سفارش و ارسال رسید پرداخت با ما در ارتباط باشید.</p>
 <a href="https://t.me/MATMATI4" class="btn" target="_blank" rel="noopener">ارتباط با پشتیبانی</a>
 <a href="https://t.me/FALOVERTIRI1" class="btn dark" target="_blank" rel="noopener">کانال TIRY VIP</a>
 <p>شماره تماس: 09902785793</p>
-</div></section>
-<footer>© تمامی حقوق برای TIRY VIP محفوظ است.<br>طراحی و مدیریت فروشگاه TIRY VIP 💎</footer>
+</div>
+</section>
+
+<footer>
+© تمامی حقوق برای TIRY VIP محفوظ است.
+<br>طراحی و مدیریت فروشگاه TIRY VIP 💎
+</footer>
 
 <script>
 let currentOrderText='';
+
 function showForm(id){
  document.querySelectorAll('#order .formbox').forEach(el=>el.classList.add('hidden'));
  document.getElementById(id).classList.remove('hidden');
  document.getElementById('paymentBox').classList.add('hidden');
- document.getElementById('order').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
+
 function calculate(element){
  const form=element.closest('form');
  const select=form.querySelector('.service');
- const price=Number(select.selectedOptions[0]?.dataset.price||0);
+ const option=select.selectedOptions[0];
+ const price=Number(option?.dataset.price||0);
  const quantity=Math.max(1,Number(form.querySelector('[name="quantity"]').value)||1);
+
  form.querySelector('.amount').textContent=(price*quantity).toLocaleString('fa-IR');
+
+ const description=form.querySelector('.service-description');
+ if(description){
+  description.textContent=option?.dataset.desc||'توضیحات خدمت پس از انتخاب نمایش داده می‌شود.';
+ }
 }
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
 function prepareOrder(event,platform){
  event.preventDefault();
+
  const form=event.target;
+ if(!form.reportValidity())return;
+
  const data=new FormData(form);
  const select=form.querySelector('.service');
- const price=Number(select.selectedOptions[0]?.dataset.price||0);
- const quantity=Math.max(1,Number(data.get('quantity'))||1);
- if(!price){alert('لطفاً یک خدمت معتبر انتخاب کنید.');return;}
+ const option=select.selectedOptions[0];
+ const price=Number(option?.dataset.price||0);
+ const quantity=Number(data.get('quantity'));
+
+ if(!price||!Number.isInteger(quantity)||quantity<1){
+  alert('لطفاً خدمت و تعداد معتبر انتخاب کنید.');
+  return;
+ }
+
  const total=price*quantity;
+
  currentOrderText=
  '💎 سفارش جدید TIRY VIP\n\n'+
  'پلتفرم: '+platform+'\n'+
- 'خدمت: '+select.selectedOptions[0].textContent.trim()+'\n'+
+ 'خدمت: '+option.textContent.trim()+'\n'+
  'تعداد بسته: '+quantity+'\n'+
  'مبلغ کل: '+total.toLocaleString('fa-IR')+' تومان\n'+
  'لینک مقصد: '+data.get('link')+'\n'+
  'شماره تماس: '+data.get('phone')+'\n'+
  'توضیحات: '+(data.get('details')||'ندارد')+'\n\n'+
  'وضعیت: در انتظار پرداخت و بررسی رسید';
+
  document.getElementById('orderSummary').innerHTML=
  '<p><strong>پلتفرم:</strong> '+escapeHTML(platform)+'</p>'+
- '<p><strong>خدمت:</strong> '+escapeHTML(select.selectedOptions[0].textContent.trim())+'</p>'+
+ '<p><strong>خدمت:</strong> '+escapeHTML(option.textContent.trim())+'</p>'+
  '<p><strong>تعداد بسته:</strong> '+quantity+'</p>'+
  '<p><strong>مبلغ قابل پرداخت:</strong> <span class="gold">'+total.toLocaleString('fa-IR')+' تومان</span></p>'+
  '<p><strong>لینک مقصد:</strong> '+escapeHTML(data.get('link'))+'</p>'+
- '<p><strong>شماره تماس:</strong> '+escapeHTML(data.get('phone'))+'</p>';
+ '<p><strong>شماره تماس:</strong> '+escapeHTML(data.get('phone'))+'</p>'+
+ '<p><strong>توضیحات:</strong> '+escapeHTML(data.get('details')||'ندارد')+'</p>';
+
  document.getElementById('paymentBox').classList.remove('hidden');
- document.getElementById('paymentBox').scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('paymentBox').scrollIntoView({behavior:'smooth'});
 }
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
-}
+
 function sendOrderToSupport(){
- const url='https://t.me/share/url?url='+encodeURIComponent('https://t.me/MATMATI4')+'&text='+encodeURIComponent(currentOrderText+'\n\nلطفاً پس از واریز، رسید پرداخت را نیز ارسال می‌کنم.');
+ if(!currentOrderText){
+  alert('ابتدا یک سفارش ثبت کنید.');
+  return;
+ }
+
+ const url='https://t.me/share/url?url='+
+ encodeURIComponent('https://t.me/MATMATI4')+
+ '&text='+encodeURIComponent(currentOrderText);
+
  window.open(url,'_blank','noopener');
+}
+
+/* گردونه شانس */
+
+const prizes=[
+ '۱۰۰ ممبر فعال کانال روبیکا',
+ '۵۰ ممبر پروکسی تلگرام',
+ '۵۰ فالوور ایرانی گلد اینستاگرام',
+ '۵۰ هزار تومان تخفیف فروشگاه'
+];
+
+let wheelRotation=0;
+let spinning=false;
+
+function spinWheel(){
+ const btn=document.getElementById('spinBtn');
+ const wheel=document.getElementById('luckyWheel');
+ const result=document.getElementById('prizeResult');
+
+ const today=new Date().toLocaleDateString('en-CA');
+ const last=localStorage.getItem('tiryWheelDate');
+
+ if(last===today){
+  result.textContent='شما امروز یک بار از گردونه استفاده کرده‌اید.';
+  return;
+ }
+
+ if(spinning)return;
+ spinning=true;
+ btn.disabled=true;
+ result.textContent='🎡 گردونه در حال چرخش است...';
+
+ const index=Math.floor(Math.random()*prizes.length);
+ const segment=360/prizes.length;
+ const target=360-(index*segment+segment/2);
+
+ wheelRotation+=1800+target;
+ wheel.style.transform='rotate('+wheelRotation+'deg)';
+
+ setTimeout(()=>{
+  const code='TIRY-'+Math.random().toString(36).substring(2,8).toUpperCase();
+
+  localStorage.setItem('tiryWheelDate',today);
+  localStorage.setItem('tiryPrizeCode',code);
+
+  result.innerHTML=
+   '🎉 تبریک! جایزه شما:<br>'+
+   escapeHTML(prizes[index])+
+   '<br>کد جایزه: '+code+
+   '<br><small>برای تأیید جایزه با پشتیبانی تماس بگیرید.</small>';
+
+  btn.textContent='فردا دوباره امتحان کن';
+  spinning=false;
+ },5100);
 }
 </script>
 </body>
