@@ -4,405 +4,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIRY VIP | فروشگاه خدمات مجازی</title>
-
+<title>فروشگاه ممبر و فالوور شاپ TIRY</title>
 <style>
 :root{
- --bg:#090909;
- --card:#151515;
- --gold:#e5b83f;
- --text:#f7f3e8;
- --muted:#aaa;
+ --bg:#090909;--card:#171717;--gold:#e5b83f;
+ --text:#fff;--muted:#aaa;--line:#343434;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Tahoma,Arial,sans-serif;
- font-size:14px;line-height:1.8;
-}
-header{
- padding:13px 10px;text-align:center;
- background:#111;border-bottom:1px solid #6d531c;
- position:sticky;top:0;z-index:5;
-}
-.logo{font-size:24px;font-weight:bold;color:var(--gold)}
-header small{color:#bbb}
-nav{
- display:flex;justify-content:center;gap:7px;
- flex-wrap:wrap;padding:9px;background:#101010;
-}
-nav a{
- color:var(--gold);text-decoration:none;
- border:1px solid #55431c;border-radius:20px;
- padding:5px 12px;font-size:12px;
-}
-main{max-width:760px;margin:auto;padding:11px}
-section{margin-bottom:14px}
-h2{font-size:16px;color:var(--gold);margin:7px 0 11px}
-.intro{
- background:linear-gradient(135deg,#211b0d,#111);
- border:1px solid #6d531c;border-radius:12px;
- padding:14px;text-align:center;
-}
-.intro h1{font-size:20px;color:var(--gold);margin:0 0 5px}
-.intro p{margin:4px;color:#ccc;font-size:12px}
-
-.platforms{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;margin-top:13px;
-}
-.platform{
- background:var(--card);border:1px solid #514326;
- border-radius:10px;padding:12px 5px;
- text-align:center;color:var(--gold);
- font-weight:bold;cursor:pointer;
- transition:.2s;
-}
-.platform.active{
- background:#30240d;
- border:2px solid var(--gold);
- box-shadow:0 0 10px #e5b83f30;
-}
-.platform:active{transform:scale(.97)}
-.platform span{display:block;font-size:23px}
-.platform small{display:block;font-size:10px;color:#bbb;font-weight:normal}
-
-.panel{
- background:var(--card);border:1px solid #30291b;
- border-radius:12px;padding:12px;margin-bottom:12px;
-}
-.services{
- display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
-.service{
- background:#101010;border:1px solid #39342a;
- border-radius:9px;padding:10px;
-}
-.service strong{display:block;font-size:12px}
-.price{color:var(--gold);font-weight:bold;margin-top:4px}
-.tag{font-size:10px;color:#aaa}
-.empty{
- background:#101010;border:1px dashed #66501e;
- border-radius:9px;padding:14px;text-align:center;
- color:#ccc;font-size:12px;
-}
-label{display:block;margin:9px 0 4px;color:#ddd;font-size:12px}
-input,select,textarea{
- width:100%;padding:11px;border-radius:8px;
- background:#090909;color:white;
- border:1px solid #49402d;outline:none;
- font-family:inherit;font-size:13px;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-button,.btn{
- border:0;border-radius:8px;padding:11px;
- background:var(--gold);color:#17120a;
- font-family:inherit;font-weight:bold;
- cursor:pointer;text-decoration:none;
- display:block;text-align:center;width:100%;
-}
-button:active{opacity:.8}
-.summary{
- background:#0b0b0b;border:1px dashed #94752d;
- border-radius:9px;padding:12px;margin-top:12px;
-}
-.sumrow{display:flex;justify-content:space-between;gap:8px;margin:5px 0}
-.total{color:var(--gold);font-size:19px;font-weight:bold}
-.note{font-size:11px;color:#aaa}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.contact a{
- background:#171717;color:var(--gold);
- border:1px solid #55431c;border-radius:8px;
- padding:10px;text-align:center;text-decoration:none;
-}
-footer{text-align:center;color:#888;padding:20px;font-size:11px}
-
-@media(max-width:420px){
- main{padding:9px}
- .services{grid-template-columns:1fr}
- .logo{font-size:22px}
- .platform{padding:10px 3px}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Tahoma,Arial,sans-serif}
+button,input,select{font-family:inherit}
+header{background:#111;border-bottom:1px solid #735b23;
+padding:18px 14px;text-align:center}
+.logo{font-size:30px;font-weight:bold;color:var(--gold)}
+header p{font-size:12px;color:#ddd;margin:9px 0 0}
+nav{display:flex;justify-content:center;gap:8px;
+flex-wrap:wrap;padding:13px 8px;background:#141414}
+nav button,.btn{border:1px solid #755c24;background:#211c10;
+color:var(--gold);padding:10px 14px;border-radius:10px;
+cursor:pointer}
+.hero{margin:15px;padding:24px 15px;text-align:center;
+background:linear-gradient(130deg,#29200d,#101010 65%);
+border:1px solid #765c26;border-radius:16px}
+.hero h1{color:var(--gold);font-size:23px}
+.hero p{color:#ddd;font-size:13px;line-height:2}
+.section{padding:15px}
+.section h2{color:var(--gold);font-size:19px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);
+gap:9px}
+.category{background:#191919;border:1px solid var(--line);
+border-radius:12px;padding:16px 5px;text-align:center;
+cursor:pointer;font-size:13px}
+.category.active{border-color:var(--gold);color:var(--gold)}
+.search{width:100%;padding:13px;background:#181818;
+border:1px solid var(--line);border-radius:10px;
+color:white;margin:10px 0}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px}
+.product{background:var(--card);border:1px solid var(--line);
+border-radius:13px;padding:13px;display:flex;flex-direction:column;
+gap:9px}
+.product h3{font-size:14px;margin:0;line-height:1.8}
+.product p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.price{color:var(--gold);font-weight:bold;font-size:14px}
+.product button{background:var(--gold);border:0;border-radius:8px;
+padding:10px;font-weight:bold;cursor:pointer}
+.panel{margin:15px;padding:16px;background:#171717;
+border:1px solid var(--line);border-radius:14px}
+.panel h2{color:var(--gold);font-size:18px}
+input,select{width:100%;padding:12px;margin:7px 0;
+border:1px solid #444;border-radius:8px;background:#101010;color:white}
+.cart-item{display:flex;justify-content:space-between;gap:8px;
+border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}
+.smallbtn{padding:5px 9px;background:#292929;color:white;
+border:1px solid #555;border-radius:6px}
+.total{font-size:18px;color:var(--gold);font-weight:bold;
+margin:15px 0}
+.wheel-wrap{text-align:center}
+#wheel{width:min(290px,85vw);height:auto;max-width:100%}
+.pointer{font-size:26px;color:var(--gold);margin-bottom:-12px}
+footer{text-align:center;padding:25px 10px;color:#999;
+font-size:12px;line-height:2;border-top:1px solid var(--line)}
+a{color:var(--gold);text-decoration:none}
+.hidden{display:none!important}
+@media(min-width:650px){
+ .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+ main{max-width:950px;margin:auto}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">💎 TIRY VIP</div>
- <small>فروشگاه ممبر و فالوور | سفارش سریع و آسان</small>
+ <div class="logo">TIRY VIP</div>
+ <p>فروشگاه ممبر و فالوور شاپ TIRY</p>
+ <p>خدمات تلگرام | اینستاگرام | روبیکا</p>
 </header>
 
 <nav>
- <a href="#services">خدمات</a>
- <a href="#order">ثبت سفارش</a>
- <a href="#contact">پشتیبانی</a>
+ <button onclick="showSection('shop')">فروشگاه</button>
+ <button onclick="showSection('cart')">سبد خرید 🛒 <span id="cartCount">0</span></button>
+ <button onclick="showSection('wheelSection')">گردونه شانس 🎁</button>
+ <button onclick="showSection('contact')">پشتیبانی</button>
 </nav>
 
 <main>
-
-<section class="intro">
- <h1>به TIRY VIP خوش آمدید</h1>
- <p>خدمات تلگرام، اینستاگرام و روبیکا</p>
- <p>ثبت سفارش آسان | محاسبه آنلاین قیمت</p>
-
- <div class="platforms">
-  <div class="platform" data-platform="تلگرام" onclick="choosePlatform('تلگرام')">
-   <span>✈️</span>
-   تلگرام
-   <small>مشاهده خدمات</small>
-  </div>
-
-  <div class="platform" data-platform="اینستاگرام" onclick="choosePlatform('اینستاگرام')">
-   <span>📸</span>
-   اینستاگرام
-   <small>مشاهده خدمات</small>
-  </div>
-
-  <div class="platform active" data-platform="روبیکا" onclick="choosePlatform('روبیکا')">
-   <span>🟠</span>
-   روبیکا
-   <small>مشاهده خدمات</small>
-  </div>
- </div>
+<section class="hero">
+ <h1>به فروشگاه TIRY VIP خوش آمدید</h1>
+ <p>خدمات ممبر، فالوور و رشد شبکه‌های اجتماعی
+با ثبت سفارش آسان و پشتیبانی تلگرامی</p>
+ <button class="btn" onclick="showSection('shop')">مشاهده محصولات</button>
 </section>
 
-<section id="services">
- <h2 id="serviceTitle">⭐ خدمات روبیکا</h2>
- <div class="services" id="serviceCards"></div>
+<section id="shop" class="section">
+ <h2>دسته‌بندی خدمات</h2>
+ <div class="categories">
+  <div class="category active" onclick="filterProducts('all',this)">🌟 همه خدمات</div>
+  <div class="category" onclick="filterProducts('telegram',this)">✈️ تلگرام</div>
+  <div class="category" onclick="filterProducts('instagram',this)">📸 اینستاگرام</div>
+  <div class="category" onclick="filterProducts('rubika',this)">🟣 روبیکا</div>
+ </div>
+ <input class="search" id="search" placeholder="جستجوی محصول..." oninput="renderProducts()">
+ <div class="products" id="products"></div>
 </section>
 
-<section id="order" class="panel">
- <h2>📦 ثبت سفارش جدید</h2>
-
- <label>انتخاب پلتفرم</label>
- <select id="platform">
-  <option value="روبیکا">روبیکا</option>
-  <option value="تلگرام">تلگرام</option>
-  <option value="اینستاگرام">اینستاگرام</option>
- </select>
-
- <label>انتخاب نوع خدمات</label>
- <select id="service"></select>
-
- <label>لینک مقصد یا آیدی</label>
- <input id="destination" placeholder="لینک کانال یا آیدی مقصد">
-
- <label>تعداد موردنظر</label>
- <input id="quantity" type="number" min="1" value="1000" inputmode="numeric">
-
- <label>نام و نام خانوادگی</label>
- <input id="customer" placeholder="نام شما">
-
- <label>شماره تماس</label>
- <input id="phone" type="tel" placeholder="شماره تماس">
-
- <label>توضیحات تکمیلی (اختیاری)</label>
- <textarea id="details" rows="2" placeholder="توضیحات سفارش"></textarea>
-
- <div class="summary">
-  <div class="sumrow">
-   <span>قیمت واحد:</span>
-   <strong id="unitPrice">۱۲۵٬۰۰۰ تومان</strong>
-  </div>
-  <div class="sumrow">
-   <span>تعداد:</span>
-   <strong id="count">۱۰۰۰</strong>
-  </div>
-  <div class="sumrow">
-   <span>مبلغ کل سفارش:</span>
-   <span class="total" id="total">۱۲۵٬۰۰۰ تومان</span>
-  </div>
-  <p class="note" id="priceNote">محاسبه بر اساس هر ۱۰۰۰ عدد انجام می‌شود.</p>
- </div>
-
- <br>
- <button type="button" id="submitOrder">📨 ارسال سفارش به پشتیبانی تلگرام</button>
- <p class="note">
-  پس از باز شدن تلگرام، پیام سفارش را بررسی و دکمه ارسال را بزنید.
+<section id="cart" class="panel hidden">
+ <h2>🛒 سبد خرید شما</h2>
+ <div id="cartItems">سبد خرید خالی است.</div>
+ <div class="total" id="total">مبلغ کل: ۰ تومان</div>
+ <h3>اطلاعات سفارش</h3>
+ <input id="customer" placeholder="نام و نام خانوادگی">
+ <input id="phone" placeholder="شماره تماس">
+ <input id="destination" placeholder="آیدی یا لینک مقصد سفارش">
+ <button class="btn" style="width:100%" onclick="submitOrder()">ثبت سفارش و ارسال به پشتیبانی</button>
+ <p style="font-size:11px;color:#aaa;line-height:2">
+ پس از ثبت سفارش، اطلاعات برای پشتیبانی ارسال می‌شود.
+ پرداخت پس از هماهنگی با پشتیبانی انجام خواهد شد.
  </p>
 </section>
 
-<section id="contact" class="panel">
- <h2>☎️ ارتباط با ما</h2>
- <div class="contact">
-  <a href="https://t.me/FALOVERTIRI">📢 کانال فروشگاه</a>
-  <a href="https://t.me/FALOVERTIRI1">👨‍💼 مشاور</a>
-  <a href="https://t.me/MATMATI4">🎧 پشتیبانی</a>
-  <a href="https://t.me/TIRY_VIP_ShopBot">🤖 ربات سفارش</a>
- </div>
+<section id="wheelSection" class="panel hidden wheel-wrap">
+ <h2>🎁 گردونه شانس TIRY</h2>
+ <p style="font-size:12px;color:#aaa">گردونه را بچرخان و شانس خودت را امتحان کن.</p>
+ <div class="pointer">▼</div>
+ <canvas id="wheel" width="600" height="600"></canvas>
+ <br>
+ <button class="btn" id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button>
+ <p id="prizeResult" style="color:var(--gold);font-weight:bold"></p>
+ <p style="font-size:10px;color:#888">جوایز تبلیغاتی نیازمند تأیید و هماهنگی با پشتیبانی هستند. نتیجه این نسخه در مرورگر ذخیره می‌شود.</p>
 </section>
 
+<section id="contact" class="panel hidden">
+ <h2>ارتباط با ما</h2>
+ <p>پشتیبانی: <a href="https://t.me/MATMATI4">@MATMATI4</a></p>
+ <p>مشاور: <a href="https://t.me/FALOVERTIRI1">@FALOVERTIRI1</a></p>
+ <p>کانال فروشگاه: <a href="https://t.me/FALOVERTIRI">@FALOVERTIRI</a></p>
+</section>
 </main>
 
 <footer>
- © TIRY VIP | تمامی حقوق محفوظ است
+ <div>💎 فروشگاه ممبر و فالوور شاپ TIRY</div>
+ <div>تمامی حقوق متعلق به TIRY VIP است.</div>
 </footer>
 
 <script>
-const services = [
- {
-  id:"economic",
-  platform:"روبیکا",
-  name:"ممبر فعال اقتصادی",
-  price:125000,
-  mode:"per1000"
- },
- {
-  id:"views",
-  platform:"روبیکا",
-  name:"اشتراک و فعال‌سازی سین و بازدید پست کانال یک‌ماهه",
-  price:60000,
-  mode:"fixed"
- },
- {
-  id:"guaranteed",
-  platform:"روبیکا",
-  name:"ممبر گارانتی‌دار با ضمانت یک‌ماهه",
-  price:90000,
-  mode:"per1000"
- },
- {
-  id:"fake",
-  platform:"روبیکا",
-  name:"ممبر فیک با گارانتی دائمی",
-  price:780000,
-  mode:"per1000"
- }
+const products=[
+ {id:1,cat:"telegram",name:"ممبر ایرانی فیک تلگرام",desc:"افزایش تعداد اعضای کانال تلگرام",price:160000},
+ {id:2,cat:"telegram",name:"ممبر هیدن ایرانی تلگرام",desc:"خدمات ممبر هیدن کانال",price:0},
+ {id:3,cat:"telegram",name:"ممبر اجباری ایرانی",desc:"افزایش اعضای کانال",price:0},
+ {id:4,cat:"telegram",name:"ممبر پریمیوم ایرانی",desc:"ممبر پریمیوم تلگرام",price:0},
+ {id:5,cat:"telegram",name:"ممبر پست پروکسی ایرانی",desc:"افزایش اعضای پست پروکسی",price:0},
+ {id:6,cat:"instagram",name:"فالوور ایرانی اینستاگرام",desc:"افزایش فالوور پیج",price:0},
+ {id:7,cat:"instagram",name:"لایک اینستاگرام",desc:"افزایش لایک پست",price:0},
+ {id:8,cat:"instagram",name:"بازدید اینستاگرام",desc:"افزایش بازدید محتوا",price:0},
+ {id:9,cat:"rubika",name:"ممبر فعال اقتصادی روبیکا",desc:"افزایش اعضای کانال",price:125000},
+ {id:10,cat:"rubika",name:"اشتراک و فعال‌سازی سین و بازدید پست کانال یک‌ماهه",desc:"فعال‌سازی یک‌ماهه",price:60000},
+ {id:11,cat:"rubika",name:"ممبر فیک روبیکا",desc:"افزایش تعداد اعضا",price:0}
 ];
 
-const $ = id => document.getElementById(id);
-const money = n => Math.round(n).toLocaleString("fa-IR") + " تومان";
+let activeCategory="all";
+let cart=JSON.parse(localStorage.getItem("tiryCart")||"[]");
 
-function choosePlatform(platform){
- $("platform").value=platform;
+function money(n){return Number(n).toLocaleString("fa-IR")+" تومان"}
 
- document.querySelectorAll(".platform").forEach(card=>{
-  card.classList.toggle("active",card.dataset.platform===platform);
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=products.filter(p=>
+ (activeCategory==="all"||p.cat===activeCategory)&&
+ (p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))
+ );
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="product">
+ <h3>${p.name}</h3>
+ <p>${p.desc}</p>
+ <div class="price">${p.price?money(p.price):"استعلام قیمت"}</div>
+ <button onclick="addToCart(${p.id})">افزودن به سبد خرید</button>
+ </article>`).join("")||"محصولی یافت نشد.";
+}
+
+function filterProducts(cat,el){
+ activeCategory=cat;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ renderProducts();
+}
+
+function saveCart(){
+ localStorage.setItem("tiryCart",JSON.stringify(cart));
+ renderCart();
+}
+
+function addToCart(id){
+ let p=products.find(x=>x.id===id);
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ saveCart();
+ alert("محصول به سبد خرید اضافه شد.");
+}
+
+function changeQty(id,amount){
+ let item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ saveCart();
+}
+
+function renderCart(){
+ document.getElementById("cartCount").textContent=
+ cart.reduce((s,x)=>s+x.qty,0);
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ document.getElementById("total").textContent="مبلغ کل: "+money(total);
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(x=>`
+ <div class="cart-item">
+ <div>${x.name}<br>${x.price?money(x.price):"استعلام قیمت"}</div>
+ <div>
+ <button class="smallbtn" onclick="changeQty(${x.id},-1)">−</button>
+ ${x.qty}
+ <button class="smallbtn" onclick="changeQty(${x.id},1)">+</button>
+ </div>
+ </div>`).join(""):"سبد خرید خالی است.";
+}
+
+function showSection(id){
+ ["shop","cart","wheelSection","contact"].forEach(x=>
+ document.getElementById(x).classList.toggle("hidden",x!==id));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function submitOrder(){
+ if(!cart.length)return alert("سبد خرید شما خالی است.");
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const dest=document.getElementById("destination").value.trim();
+ if(!name||!phone||!dest)return alert("لطفاً همه اطلاعات سفارش را وارد کنید.");
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ let lines=cart.map(x=>`${x.name} | تعداد: ${x.qty} | ${x.price?money(x.price):"استعلام قیمت"}`).join("\n");
+ const msg=`سلام، درخواست ثبت سفارش دارم.\nنام: ${name}\nتلفن: ${phone}\nمقصد: ${dest}\n\n${lines}\n\nمجموع قیمت مشخص‌شده: ${money(total)}\nلطفاً برای تکمیل سفارش راهنمایی کنید.`;
+ window.open("https://t.me/MATMATI4?text="+encodeURIComponent(msg),"_blank");
+}
+
+const prizes=[
+ "۱۰۰ ممبر فعال روبیکا",
+ "۵۰ ممبر پروکسی تلگرام",
+ "۵۰ فالوور ایرانی گلد اینستاگرام",
+ "۵۰ هزار تومان تخفیف فروشگاه"
+];
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
+const colors=["#e5b83f","#252525","#bd8f24","#393939"];
+let rotation=0,busy=false;
+
+function drawWheel(){
+ const cx=300,cy=300,r=280;
+ ctx.clearRect(0,0,600,600);
+ prizes.forEach((p,i)=>{
+  const a=rotation+i*Math.PI*2/prizes.length;
+  ctx.beginPath();ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,a,a+Math.PI*2/prizes.length);
+  ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);
+  ctx.rotate(a+Math.PI/prizes.length);
+  ctx.textAlign="right";ctx.fillStyle=i%2?"#fff":"#17120a";
+  ctx.font="bold 21px Tahoma";
+  ctx.fillText(p,245,8);
+  ctx.restore();
  });
+ ctx.beginPath();ctx.arc(cx,cy,42,0,Math.PI*2);
+ ctx.fillStyle="#111";ctx.fill();
+ ctx.strokeStyle="#e5b83f";ctx.lineWidth=6;ctx.stroke();
+ ctx.fillStyle="#e5b83f";ctx.textAlign="center";
+ ctx.font="bold 21px Tahoma";ctx.fillText("TIRY",300,307);
+}
+drawWheel();
 
- $("serviceTitle").textContent="⭐ خدمات "+platform;
- updateServices();
-
- $("services").scrollIntoView({behavior:"smooth",block:"start"});
+function spinWheel(){
+ if(busy)return;
+ busy=true;
+ document.getElementById("spinBtn").disabled=true;
+ const start=rotation;
+ const extra=Math.PI*2*6+Math.random()*Math.PI*2;
+ const duration=4500,begin=performance.now();
+ function frame(now){
+  const t=Math.min((now-begin)/duration,1);
+  const ease=1-Math.pow(1-t,4);
+  rotation=start+extra*ease;
+  drawWheel();
+  if(t<1)requestAnimationFrame(frame);
+  else{
+   busy=false;
+   document.getElementById("spinBtn").disabled=false;
+   const angle=((Math.PI*1.5-rotation)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+   const index=Math.floor(angle/(Math.PI*2/prizes.length));
+   document.getElementById("prizeResult").textContent=
+   "🎉 جایزه شما: "+prizes[index]+" — برای دریافت با پشتیبانی هماهنگ کنید.";
+  }
+ }
+ requestAnimationFrame(frame);
 }
 
-function renderCards(){
- const platform=$("platform").value;
- const available=services.filter(s=>s.platform===platform);
-
- if(!available.length){
-  $("serviceCards").innerHTML=
-   '<div class="empty" style="grid-column:1/-1">خدمات و قیمت‌های این پلتفرم هنوز اضافه نشده است.<br>برای استعلام قیمت با پشتیبانی تماس بگیرید.<br><br><a style="color:#e5b83f" href="https://t.me/MATMATI4">ارتباط با پشتیبانی</a></div>';
-  return;
- }
-
- $("serviceCards").innerHTML=available.map(s=>`
-  <div class="service">
-   <strong>${s.name}</strong>
-   <div class="price">${money(s.price)}</div>
-   <div class="tag">${s.mode==="fixed"?"قیمت ثابت یک‌ماهه":"قیمت به‌ازای هر ۱۰۰۰ عدد"}</div>
-  </div>
- `).join("");
-}
-
-function updateServices(){
- const p=$("platform").value;
- const available=services.filter(s=>s.platform===p);
-
- $("service").innerHTML=available.length
-  ? available.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")
-  : '<option value="">برای این پلتفرم استعلام قیمت بگیرید</option>';
-
- renderCards();
- updatePrice();
-}
-
-function selected(){
- return services.find(s=>s.id===$("service").value);
-}
-
-function updatePrice(){
- const s=selected();
- const q=Math.max(1,Number($("quantity").value)||1);
-
- if(!s){
-  $("unitPrice").textContent="استعلام";
-  $("total").textContent="استعلام قیمت";
-  $("count").textContent=q.toLocaleString("fa-IR");
-  $("priceNote").textContent="برای دریافت قیمت با پشتیبانی تماس بگیرید.";
-  return;
- }
-
- const total=s.mode==="fixed"?s.price:s.price*q/1000;
-
- $("unitPrice").textContent=money(s.price);
- $("count").textContent=q.toLocaleString("fa-IR");
- $("total").textContent=money(total);
- $("priceNote").textContent=s.mode==="fixed"
-  ?"قیمت ثابت برای سرویس یک‌ماهه است."
-  :"محاسبه بر اساس هر ۱۰۰۰ عدد انجام می‌شود.";
-}
-
-$("platform").addEventListener("change",()=>{
- const p=$("platform").value;
-
- document.querySelectorAll(".platform").forEach(card=>{
-  card.classList.toggle("active",card.dataset.platform===p);
- });
-
- $("serviceTitle").textContent="⭐ خدمات "+p;
- updateServices();
-});
-
-$("service").addEventListener("change",updatePrice);
-$("quantity").addEventListener("input",updatePrice);
-
-$("submitOrder").addEventListener("click",()=>{
- const s=selected();
- const q=Math.max(1,Number($("quantity").value)||1);
- const destination=$("destination").value.trim();
- const customer=$("customer").value.trim();
- const phone=$("phone").value.trim();
-
- if(!s){
-  alert("برای این پلتفرم قیمت خدمات هنوز ثبت نشده است.");
-  return;
- }
-
- if(!destination||!customer||!phone){
-  alert("لطفاً لینک مقصد، نام و شماره تماس را تکمیل کنید.");
-  return;
- }
-
- if(Number($("quantity").value)<1){
-  alert("تعداد باید حداقل ۱ باشد.");
-  return;
- }
-
- const total=s.mode==="fixed"?s.price:s.price*q/1000;
-
- const message=
-`💎 سفارش جدید TIRY VIP
-
-👤 نام مشتری: ${customer}
-📱 شماره تماس: ${phone}
-🌐 پلتفرم: ${s.platform}
-📦 خدمت: ${s.name}
-🔗 لینک مقصد: ${destination}
-🔢 تعداد: ${q}
-💰 قیمت واحد: ${money(s.price)}
-💳 مبلغ کل: ${money(total)}
-📝 توضیحات: ${$("details").value.trim()||"ندارد"}
-
-لطفاً سفارش را بررسی کنید.`;
-
- const url="https://t.me/MATMATI4?text="+encodeURIComponent(message);
- window.open(url,"_blank");
-});
-
-updateServices();
+renderProducts();
+renderCart();
 </script>
-
 </body>
 </html>
