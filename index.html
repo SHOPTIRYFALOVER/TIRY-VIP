@@ -6,226 +6,254 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
 <title>TIRY VIP | فروشگاه خدمات مجازی</title>
+
 <style>
 :root{
- --bg:#090909;--card:#171717;--gold:#e5b83f;
- --gold2:#bd8e24;--text:#fff;--muted:#aaa;
- --line:#393939;--green:#32c879;
+ --bg:#090909;
+ --card:#171717;
+ --gold:#e5b83f;
+ --gold2:#bd8f24;
+ --text:#fff;
+ --muted:#aaa;
+ --line:#393939;
 }
 *{box-sizing:border-box}
 body{
  margin:0;background:var(--bg);color:var(--text);
  font-family:Tahoma,Arial,sans-serif;
 }
-button,input,select{font-family:inherit}
+button,input{font-family:inherit}
 button{cursor:pointer}
 a{color:var(--gold);text-decoration:none}
 header{
- background:linear-gradient(140deg,#17130a,#090909);
+ text-align:center;padding:22px 12px;
+ background:linear-gradient(140deg,#211906,#090909);
  border-bottom:1px solid var(--gold2);
- padding:24px 12px;text-align:center;
 }
-.logo{font-size:34px;font-weight:900;color:var(--gold)}
+.logo{font-size:32px;font-weight:900;color:var(--gold)}
 header p{font-size:12px;color:#ccc;line-height:2;margin:5px}
 nav{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:8px;padding:12px;background:#141414;
- position:sticky;top:0;z-index:5;
+ display:flex;justify-content:center;flex-wrap:wrap;gap:7px;
+ padding:11px;background:#141414;position:sticky;top:0;z-index:10;
  border-bottom:1px solid #333;
 }
 nav button,.btn{
- border:1px solid #765c26;background:#211c10;
- color:var(--gold);padding:11px 15px;
- border-radius:10px;font-size:12px;
+ border:1px solid #765c26;background:#211c10;color:var(--gold);
+ padding:11px 14px;border-radius:9px;font-size:12px;
 }
 nav button:hover,.btn:hover{background:#3a2c10}
 main{max-width:1100px;margin:auto}
 .hero{
- margin:16px;padding:30px 15px;text-align:center;
+ margin:15px;padding:27px 14px;text-align:center;
  background:radial-gradient(circle at top,#392b0d,#111 65%);
- border:1px solid #765c26;border-radius:18px;
+ border:1px solid #765c26;border-radius:17px;
 }
-.hero h1{font-size:24px;color:var(--gold)}
-.hero p{font-size:13px;color:#ddd;line-height:2}
-.hero .btn{margin-top:10px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;margin:15px;
-}
+.hero h1{font-size:23px;color:var(--gold)}
+.hero p{font-size:12px;color:#ddd;line-height:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px}
 .stat{
- background:#171717;border:1px solid #373737;
- border-radius:12px;padding:13px;text-align:center;
- font-size:12px;color:var(--gold);
+ background:#171717;border:1px solid #373737;border-radius:11px;
+ padding:12px;text-align:center;font-size:11px;color:var(--gold)
 }
 .stat b{display:block;color:white;font-size:18px;margin-bottom:5px}
-.section{padding:15px}
-.section h2{color:var(--gold);font-size:19px}
-.categories{
- display:grid;grid-template-columns:repeat(4,1fr);gap:9px;
-}
-.category{
- background:#191919;border:1px solid var(--line);
- border-radius:12px;padding:15px 4px;text-align:center;
- cursor:pointer;font-size:12px;
-}
-.category.active{border-color:var(--gold);color:var(--gold)}
-.search{
- width:100%;padding:14px;background:#181818;
- border:1px solid var(--line);border-radius:10px;
- color:white;margin:14px 0;
-}
-.products{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.product{
- background:linear-gradient(145deg,#1b1b1b,#111);
- border:1px solid #393939;border-radius:14px;
- padding:14px;display:flex;flex-direction:column;gap:10px;
- transition:.2s;
-}
-.product:hover{border-color:var(--gold);transform:translateY(-2px)}
-.product h3{font-size:13px;margin:0;line-height:2}
-.product p{font-size:11px;color:var(--muted);line-height:2;margin:0}
-.tag{
- font-size:10px;color:var(--gold);background:#29210e;
- border-radius:20px;padding:5px 9px;width:max-content;
-}
-.price{color:var(--gold);font-weight:bold;font-size:14px}
-.product button{
- background:var(--gold);color:#17120a;border:0;
- border-radius:8px;padding:11px;font-weight:bold;
- margin-top:auto;
-}
-.product button:hover{background:#ffd86a}
-.panel{
- margin:15px;padding:16px;background:#171717;
+.panel,.section{
+ margin:15px;padding:15px;background:#171717;
  border:1px solid #393939;border-radius:14px;
 }
-.panel h2{color:var(--gold);font-size:18px}
-.panel input,.panel select{
- width:100%;padding:13px;margin:7px 0;
- border:1px solid #444;border-radius:8px;
- background:#101010;color:white;
-}
-.cart-item{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;
- border-bottom:1px solid #393939;
- padding:13px 0;font-size:12px;
-}
-.smallbtn{
- padding:6px 10px;background:#292929;color:white;
- border:1px solid #555;border-radius:6px;
-}
-.total{font-size:18px;color:var(--gold);font-weight:bold;margin:16px 0}
+h2{font-size:18px;color:var(--gold)}
 .wheel-wrap{text-align:center}
 #wheel{width:min(300px,85vw);height:auto}
 .pointer{font-size:25px;color:var(--gold);margin-bottom:-10px}
-footer{
- text-align:center;padding:25px 10px;color:#999;
- font-size:12px;line-height:2;border-top:1px solid #333;
- margin-top:25px;
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.category{
+ background:#191919;border:1px solid #393939;border-radius:10px;
+ padding:13px 3px;text-align:center;font-size:11px;cursor:pointer
+}
+.category.active{border-color:var(--gold);color:var(--gold)}
+.search,.field{
+ width:100%;padding:13px;background:#101010;color:white;
+ border:1px solid #444;border-radius:8px;margin:7px 0;
+}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px
+}
+.product{
+ background:linear-gradient(145deg,#1b1b1b,#111);
+ border:1px solid #393939;border-radius:13px;padding:13px;
+ display:flex;flex-direction:column;gap:9px;
+}
+.product:hover{border-color:var(--gold)}
+.product h3{font-size:13px;margin:0;line-height:2}
+.product p{font-size:11px;color:#aaa;margin:0;line-height:2}
+.tag{
+ font-size:10px;color:var(--gold);background:#29210e;
+ border-radius:20px;padding:5px 9px;width:max-content
+}
+.price{font-size:14px;color:var(--gold);font-weight:bold}
+.product button{
+ background:var(--gold);color:#17120a;border:0;border-radius:8px;
+ padding:10px;font-weight:bold;margin-top:auto
+}
+.notice{
+ background:#201b10;border:1px solid #6c5420;border-radius:9px;
+ padding:11px;color:#ddd;font-size:11px;line-height:2;margin-top:12px
 }
 .hidden{display:none!important}
-.empty{text-align:center;padding:25px;color:#aaa;font-size:13px}
-.notice{
- background:#201b10;border:1px solid #6c5420;
- border-radius:10px;padding:12px;color:#ddd;
- font-size:11px;line-height:2;margin-top:12px;
+.empty{text-align:center;color:#aaa;padding:22px;font-size:13px}
+.cart-item{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;padding:12px 0;border-bottom:1px solid #393939;font-size:12px
 }
-.contact-links{line-height:2.7;font-size:13px}
+.quantity{
+ display:flex;align-items:center;gap:10px;margin:12px 0
+}
+.quantity button{
+ width:32px;height:32px;background:#29210e;color:var(--gold);
+ border:1px solid var(--gold2);border-radius:7px;font-size:18px
+}
+.total{font-size:18px;color:var(--gold);font-weight:bold;margin:15px 0}
+.payment{
+ background:#101010;border:1px solid var(--gold);
+ border-radius:13px;padding:15px;margin-top:15px;text-align:center
+}
+.card-number{
+ direction:ltr;font-size:21px;font-weight:bold;color:var(--gold);
+ letter-spacing:1px;margin:15px 0
+}
+.copybtn{
+ padding:10px 14px;background:#29210e;border:1px solid var(--gold);
+ color:var(--gold);border-radius:8px
+}
+.payment .btn{width:100%;margin-top:12px}
+.contact-links{line-height:2.8;font-size:13px}
+footer{
+ text-align:center;padding:24px 10px;color:#999;font-size:11px;
+ line-height:2;border-top:1px solid #333;margin-top:25px
+}
 @media(min-width:650px){
  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero{padding:45px}
- .hero h1{font-size:30px}
+ .hero{padding:40px}
+ .hero h1{font-size:29px}
 }
 @media(max-width:380px){
  .categories{grid-template-columns:repeat(2,1fr)}
- nav button{padding:9px;font-size:11px}
+ nav button{padding:9px;font-size:10px}
+ .card-number{font-size:17px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">💎 TIRY VIP</div>
- <p>فروشگاه تخصصی خدمات مجازی</p>
+ <p>فروشگاه ممبر و فالوور و خدمات تبلیغاتی</p>
  <p>تلگرام | اینستاگرام | روبیکا</p>
 </header>
 
+<!-- گردونه شانس: زیر هدر و قبل از خدمات -->
+<section class="panel wheel-wrap" id="wheelSection">
+ <h2>🎁 گردونه شانس TIRY VIP</h2>
+ <p style="font-size:12px;color:#aaa">گردونه را بچرخان و شانس خودت را امتحان کن!</p>
+ <div class="pointer">▼</div>
+ <canvas id="wheel" width="600" height="600"></canvas>
+ <br>
+ <button class="btn" id="spinBtn" onclick="spinWheel()">🎯 چرخاندن گردونه</button>
+ <p id="prizeResult" style="color:var(--gold);font-weight:bold"></p>
+ <div class="notice">جوایز گردونه پس از بررسی و تأیید پشتیبانی قابل استفاده هستند.</div>
+</section>
+
 <nav>
  <button onclick="showSection('shop')">🏠 فروشگاه</button>
- <button onclick="showSection('cart')">🛒 سبد خرید <span id="cartCount">0</span></button>
- <button onclick="showSection('wheelSection')">🎁 گردونه شانس</button>
- <button onclick="showSection('contact')">☎️ ارتباط با ما</button>
+ <button onclick="showSection('cart')">🛒 سفارش من <span id="cartCount">۰</span></button>
+ <button onclick="showSection('contact')">☎️ پشتیبانی</button>
 </nav>
 
 <main>
 
 <section class="hero">
- <h1>به دنیای TIRY VIP خوش آمدید</h1>
- <p>خدمات افزایش ممبر، فالوور، تبلیغات و رشد شبکه‌های اجتماعی</p>
- <p>کیفیت خدمات، شفافیت تعرفه‌ها و پشتیبانی سفارش</p>
- <button class="btn" onclick="showSection('shop')">مشاهده خدمات و قیمت‌ها</button>
+ <h1>به فروشگاه TIRY VIP خوش آمدید</h1>
+ <p>خدمات افزایش ممبر، فالوور، بازدید و تبلیغات شبکه‌های اجتماعی</p>
+ <button class="btn" onclick="showSection('shop')">مشاهده خدمات و تعرفه‌ها</button>
 </section>
 
 <div class="stats">
  <div class="stat"><b>3</b>پلتفرم خدماتی</div>
- <div class="stat"><b>24/7</b>ثبت سفارش آنلاین</div>
- <div class="stat"><b>VIP</b>پشتیبانی مشتریان</div>
+ <div class="stat"><b>VIP</b>خدمات ویژه</div>
+ <div class="stat"><b>24/7</b>ثبت سفارش</div>
 </div>
 
 <section id="shop" class="section">
- <h2>✨ دسته‌بندی خدمات</h2>
+ <h2>✨ خدمات و تعرفه‌ها</h2>
+
  <div class="categories">
-  <div class="category active" onclick="filterProducts('all',this)">🌟 همه</div>
+  <div class="category active" onclick="filterProducts('all',this)">🌟 همه خدمات</div>
   <div class="category" onclick="filterProducts('telegram',this)">✈️ تلگرام</div>
   <div class="category" onclick="filterProducts('instagram',this)">📸 اینستاگرام</div>
   <div class="category" onclick="filterProducts('rubika',this)">🟣 روبیکا</div>
  </div>
- <input class="search" id="search" placeholder="🔎 جستجوی خدمات..." oninput="renderProducts()">
+
+ <input class="search" id="search" placeholder="🔎 جستجوی خدمت..." oninput="renderProducts()">
  <div class="products" id="products"></div>
+
  <div class="notice">
- توجه: قیمت‌های پیشنهادی قابل بازبینی هستند. شرایط، زمان اجرا، میزان ریزش و ضمانت هر سرویس باید پیش از پرداخت با پشتیبانی تأیید شود.
+ برای خدماتی که قیمت آن‌ها «استعلام» درج شده، ابتدا با پشتیبانی تماس بگیرید.
  </div>
 </section>
 
 <section id="cart" class="panel hidden">
- <h2>🛒 سبد خرید شما</h2>
- <div id="cartItems">سبد خرید خالی است.</div>
- <div class="total" id="total">مبلغ کل: ۰ تومان</div>
- <h3>اطلاعات سفارش</h3>
- <input id="customer" placeholder="نام و نام خانوادگی">
- <input id="phone" type="tel" placeholder="شماره تماس">
- <input id="destination" placeholder="آیدی یا لینک مقصد سفارش">
- <button class="btn" style="width:100%" onclick="submitOrder()">📦 ثبت سفارش و ارسال به پشتیبانی</button>
- <div class="notice">سفارش پس از ارسال، برای هماهنگی نهایی و تأیید قیمت به پشتیبانی فرستاده می‌شود.</div>
-</section>
+ <h2>🛒 سفارش شما</h2>
+ <div id="cartItems"><div class="empty">هنوز محصولی انتخاب نکرده‌اید.</div></div>
 
-<section id="wheelSection" class="panel hidden wheel-wrap">
- <h2>🎁 گردونه شانس TIRY</h2>
- <p style="font-size:12px;color:#aaa">گردونه را بچرخان و شانس خودت را امتحان کن.</p>
- <div class="pointer">▼</div>
- <canvas id="wheel" width="600" height="600"></canvas>
- <br>
- <button class="btn" id="spinBtn" onclick="spinWheel()">چرخاندن گردونه</button>
- <p id="prizeResult" style="color:var(--gold);font-weight:bold"></p>
- <p style="font-size:10px;color:#888">نتیجه گردونه به‌تنهایی به معنی ایجاد اعتبار یا جایزه قطعی نیست؛ برای دریافت جایزه با پشتیبانی هماهنگ کنید.</p>
+ <div id="quantityBox" class="hidden">
+  <div class="quantity">
+   <span>تعداد:</span>
+   <button onclick="changeQty(-1)">−</button>
+   <b id="qtyValue">۱</b>
+   <button onclick="changeQty(1)">+</button>
+  </div>
+ </div>
+
+ <div class="total" id="total">مبلغ کل: ۰ تومان</div>
+
+ <div id="customerForm" class="hidden">
+  <h3 style="color:var(--gold)">اطلاعات ثبت سفارش</h3>
+  <input class="field" id="customer" placeholder="نام و نام خانوادگی">
+  <input class="field" id="phone" type="tel" placeholder="شماره تماس">
+  <input class="field" id="destination" placeholder="لینک یا آیدی مقصد سفارش">
+  <button class="btn" style="width:100%" onclick="continuePayment()">💳 ادامه و مشاهده اطلاعات پرداخت</button>
+ </div>
+
+ <div id="paymentArea" class="hidden">
+  <div class="payment">
+   <h3 style="color:var(--gold)">💳 پرداخت کارت‌به‌کارت</h3>
+   <p style="font-size:12px;color:#ccc">مبلغ دقیق سفارش را به شماره کارت زیر واریز کنید.</p>
+   <div class="card-number">6219 8618 1791 4848</div>
+   <button class="copybtn" onclick="copyCard()">📋 کپی شماره کارت</button>
+   <p>👤 صاحب حساب: <b>مهدی باقری</b></p>
+   <div class="total" id="paymentAmount"></div>
+   <div class="notice">
+    بعد از واریز، دکمه ارسال سفارش را بزنید. تلگرام باز می‌شود؛ پیام را ارسال کنید و تصویر رسید پرداخت را نیز برای پشتیبانی بفرستید.
+   </div>
+   <button class="btn" onclick="confirmPayment()">✅ پرداخت کردم و ارسال سفارش</button>
+   <p style="font-size:10px;color:#aaa;line-height:2">
+    تأیید پرداخت پس از بررسی رسید توسط پشتیبانی انجام می‌شود.
+   </p>
+  </div>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="backToDetails()">بازگشت به اطلاعات سفارش</button>
+ </div>
+
+ <button id="removeBtn" class="hidden" style="margin-top:12px;background:#402020;color:#fff;border:1px solid #833;padding:10px;border-radius:8px" onclick="removeProduct()">حذف محصول انتخاب‌شده</button>
 </section>
 
 <section id="contact" class="panel hidden">
- <h2>☎️ ارتباط با TIRY VIP</h2>
+ <h2>☎️ ارتباط با ما</h2>
  <div class="contact-links">
-  <p>📢 کانال فروشگاه:
-   <a href="https://t.me/FALOVERTIRI" target="_blank">@FALOVERTIRI</a>
-  </p>
-  <p>👨‍💼 مشاور:
-   <a href="https://t.me/FALOVERTIRI1" target="_blank">@FALOVERTIRI1</a>
-  </p>
-  <p>💬 پشتیبانی:
-   <a href="https://t.me/MATMATI4" target="_blank">@MATMATI4</a>
-  </p>
+  <p>📢 کانال فروشگاه: <a href="https://t.me/FALOVERTIRI" target="_blank">@FALOVERTIRI</a></p>
+  <p>👨‍💼 مشاور: <a href="https://t.me/FALOVERTIRI1" target="_blank">@FALOVERTIRI1</a></p>
+  <p>💬 پشتیبانی: <a href="https://t.me/MATMATI4" target="_blank">@MATMATI4</a></p>
   <p>📱 شماره تماس: 09902785793</p>
  </div>
 </section>
@@ -233,58 +261,63 @@ footer{
 </main>
 
 <footer>
- <div style="color:var(--gold);font-size:19px;font-weight:bold">💎 TIRY VIP</div>
+ <div style="font-size:19px;color:var(--gold);font-weight:bold">💎 TIRY VIP</div>
  فروشگاه خدمات مجازی تلگرام، اینستاگرام و روبیکا
  <br>تمامی حقوق متعلق به TIRY VIP است.
 </footer>
 
 <script>
+const SUPPORT="MATMATI4";
+const CARD="6219861817914848";
+
 const products=[
- // TELEGRAM
- {id:1,cat:"telegram",name:"ممبر ایرانی فیک تلگرام",desc:"بسته ۱۰۰۰ عددی | افزایش تعداد اعضای کانال",price:160000,tag:"اقتصادی"},
- {id:2,cat:"telegram",name:"ممبر هیدن ایرانی تلگرام",desc:"افزایش اعضای کانال با سرویس هیدن",price:0,tag:"استعلام"},
- {id:3,cat:"telegram",name:"ممبر اجباری ایرانی",desc:"جذب عضو از مسیرهای اجباری",price:0,tag:"استعلام"},
- {id:4,cat:"telegram",name:"ممبر پریمیوم تلگرام",desc:"بسته ۱۰۰۰ عددی | قیمت پیشنهادی",price:1500000,tag:"ویژه"},
- {id:5,cat:"telegram",name:"ممبر پروکسی تلگرام",desc:"بسته ۱۰۰۰ عددی | تعرفه اقتصادی",price:250000,tag:"اقتصادی"},
- {id:6,cat:"telegram",name:"ممبر پروکسی ۵K",desc:"بسته ۵۰۰۰ عددی",price:1100000,tag:"پیشنهادی"},
- {id:7,cat:"telegram",name:"ممبر پروکسی ۱۰K",desc:"بسته ۱۰۰۰۰ عددی",price:2000000,tag:"عمده"},
- {id:8,cat:"telegram",name:"ممبر پست پروکسی ایرانی",desc:"افزایش اعضای پست پروکسی",price:0,tag:"استعلام"},
- {id:9,cat:"telegram",name:"تبلیغات گروه ۱۲ ساعته",desc:"نمایش تبلیغ در گروه‌های توافق‌شده",price:80000,tag:"تبلیغات"},
- {id:10,cat:"telegram",name:"تبلیغات گروه ۲۴ ساعته",desc:"بسته تبلیغاتی یک‌روزه",price:120000,tag:"تبلیغات"},
- {id:11,cat:"telegram",name:"تبلیغات گروه ۳ روزه",desc:"بسته تبلیغاتی سه‌روزه",price:250000,tag:"تبلیغات"},
- {id:12,cat:"telegram",name:"تبلیغات هدفمند اقتصادی",desc:"بسته پایه تبلیغات هدفمند",price:200000,tag:"هدفمند"},
- {id:13,cat:"telegram",name:"تبلیغات هدفمند حرفه‌ای",desc:"بسته تبلیغاتی حرفه‌ای",price:400000,tag:"هدفمند"},
- {id:14,cat:"telegram",name:"تبلیغات هدفمند ویژه",desc:"بسته ویژه تبلیغات",price:700000,tag:"ویژه"},
- {id:15,cat:"telegram",name:"معرفی کسب‌وکار متنی",desc:"معرفی خدمات و مشاغل",price:100000,tag:"کسب‌وکار"},
- {id:16,cat:"telegram",name:"معرفی کسب‌وکار تصویری",desc:"تبلیغ تصویری و معرفی برند",price:180000,tag:"کسب‌وکار"},
- {id:17,cat:"telegram",name:"تبلیغات کسب‌وکار ویژه",desc:"معرفی ویژه کسب‌وکار",price:300000,tag:"ویژه"},
+{id:1,cat:"telegram",name:"ممبر ایرانی فیک تلگرام",desc:"بسته ۱۰۰۰ عددی | افزایش اعضای کانال",price:160000,tag:"اقتصادی"},
+{id:2,cat:"telegram",name:"ممبر هیدن ایرانی تلگرام",desc:"سفارش با استعلام قیمت",price:0,tag:"استعلام"},
+{id:3,cat:"telegram",name:"ممبر اجباری ایرانی",desc:"سفارش با استعلام قیمت",price:0,tag:"استعلام"},
+{id:4,cat:"telegram",name:"ممبر پریمیوم تلگرام",desc:"بسته ۱۰۰۰ عددی",price:1500000,tag:"ویژه"},
+{id:5,cat:"telegram",name:"ممبر پروکسی تلگرام",desc:"بسته ۱۰۰۰ عددی",price:250000,tag:"اقتصادی"},
+{id:6,cat:"telegram",name:"ممبر پروکسی ۵K",desc:"بسته ۵۰۰۰ عددی",price:1100000,tag:"پیشنهادی"},
+{id:7,cat:"telegram",name:"ممبر پروکسی ۱۰K",desc:"بسته ۱۰۰۰۰ عددی",price:2000000,tag:"عمده"},
+{id:8,cat:"telegram",name:"ممبر پست پروکسی ایرانی",desc:"سفارش با استعلام قیمت",price:0,tag:"استعلام"},
+{id:9,cat:"telegram",name:"تبلیغات گروه ۱۲ ساعته",desc:"بسته تبلیغاتی ۱۲ ساعته",price:80000,tag:"تبلیغات"},
+{id:10,cat:"telegram",name:"تبلیغات گروه ۲۴ ساعته",desc:"بسته تبلیغاتی ۲۴ ساعته",price:120000,tag:"تبلیغات"},
+{id:11,cat:"telegram",name:"تبلیغات گروه ۳ روزه",desc:"بسته تبلیغاتی سه‌روزه",price:250000,tag:"تبلیغات"},
+{id:12,cat:"telegram",name:"تبلیغات هدفمند اقتصادی",desc:"بسته پایه تبلیغات هدفمند",price:200000,tag:"هدفمند"},
+{id:13,cat:"telegram",name:"تبلیغات هدفمند حرفه‌ای",desc:"بسته تبلیغاتی حرفه‌ای",price:400000,tag:"هدفمند"},
+{id:14,cat:"telegram",name:"تبلیغات هدفمند ویژه",desc:"بسته ویژه تبلیغات",price:700000,tag:"ویژه"},
+{id:15,cat:"telegram",name:"معرفی کسب‌وکار متنی",desc:"معرفی خدمات و مشاغل",price:100000,tag:"کسب‌وکار"},
+{id:16,cat:"telegram",name:"معرفی کسب‌وکار تصویری",desc:"تبلیغ تصویری و معرفی برند",price:180000,tag:"کسب‌وکار"},
+{id:17,cat:"telegram",name:"تبلیغات کسب‌وکار ویژه",desc:"معرفی ویژه کسب‌وکار",price:300000,tag:"ویژه"},
 
- // INSTAGRAM
- {id:20,cat:"instagram",name:"فالوور ایرانی بلاگری",desc:"بسته ۱۰۰۰ عددی | تبلیغاتی، قیمت پیشنهادی",price:11900000,tag:"بلاگری"},
- {id:21,cat:"instagram",name:"فالوور ایرانی طلایی",desc:"بسته ۱۰۰۰ عددی | شرایط گارانتی نیازمند تأیید",price:3000000,tag:"طلایی"},
- {id:22,cat:"instagram",name:"فالوور ایرانی نقره‌ای",desc:"بسته ۱۰۰۰ عددی | شرایط گارانتی نیازمند تأیید",price:1600000,tag:"نقره‌ای"},
- {id:23,cat:"instagram",name:"فالوور ایرانی برنزی",desc:"بسته ۱۰۰۰ عددی | ترکیبی",price:850000,tag:"برنزی"},
- {id:24,cat:"instagram",name:"فالوور ایرانی فیک",desc:"بسته ۱۰۰۰ عددی | غیر فعال",price:750000,tag:"فیک"},
- {id:25,cat:"instagram",name:"فالوور خارجی فیک",desc:"بسته ۱۰۰۰ عددی | غیر فعال",price:650000,tag:"فیک"},
- {id:26,cat:"instagram",name:"فالوور خارجی فعال",desc:"بسته ۱۰۰۰ عددی | کیفیت وابسته به تأمین‌کننده",price:330000,tag:"فعال"},
- {id:27,cat:"instagram",name:"ممبر ایرانی اقتصادی اینستاگرام",desc:"بسته ۱۰۰۰ عددی | قیمت اقتصادی",price:120000,tag:"اقتصادی"},
- {id:28,cat:"instagram",name:"لایک اینستاگرام",desc:"افزایش لایک پست",price:0,tag:"استعلام"},
- {id:29,cat:"instagram",name:"بازدید اینستاگرام",desc:"افزایش بازدید محتوا",price:0,tag:"استعلام"},
+{id:20,cat:"instagram",name:"فالوور ایرانی بلاگری",desc:"بسته ۱۰۰۰ عددی",price:11900000,tag:"بلاگری"},
+{id:21,cat:"instagram",name:"فالوور ایرانی طلایی",desc:"بسته ۱۰۰۰ عددی",price:3000000,tag:"طلایی"},
+{id:22,cat:"instagram",name:"فالوور ایرانی نقره‌ای",desc:"بسته ۱۰۰۰ عددی",price:1600000,tag:"نقره‌ای"},
+{id:23,cat:"instagram",name:"فالوور ایرانی برنزی",desc:"بسته ۱۰۰۰ عددی",price:850000,tag:"برنزی"},
+{id:24,cat:"instagram",name:"فالوور ایرانی فیک",desc:"بسته ۱۰۰۰ عددی",price:750000,tag:"فیک"},
+{id:25,cat:"instagram",name:"فالوور خارجی فیک",desc:"بسته ۱۰۰۰ عددی",price:650000,tag:"فیک"},
+{id:26,cat:"instagram",name:"فالوور خارجی فعال",desc:"بسته ۱۰۰۰ عددی",price:330000,tag:"فعال"},
+{id:27,cat:"instagram",name:"ممبر ایرانی اقتصادی اینستاگرام",desc:"بسته ۱۰۰۰ عددی",price:120000,tag:"اقتصادی"},
+{id:28,cat:"instagram",name:"لایک اینستاگرام",desc:"قیمت با استعلام",price:0,tag:"استعلام"},
+{id:29,cat:"instagram",name:"بازدید اینستاگرام",desc:"قیمت با استعلام",price:0,tag:"استعلام"},
 
- // RUBIKA
- {id:40,cat:"rubika",name:"ممبر فعال اقتصادی روبیکا",desc:"افزایش اعضای کانال",price:125000,tag:"اقتصادی"},
- {id:41,cat:"rubika",name:"اشتراک و فعال‌سازی سین و بازدید",desc:"فعال‌سازی یک‌ماهه",price:60000,tag:"یک‌ماهه"},
- {id:42,cat:"rubika",name:"ممبر فیک روبیکا",desc:"افزایش تعداد اعضا",price:0,tag:"استعلام"},
- {id:43,cat:"rubika",name:"ممبر ایرانی روبیکا",desc:"سفارش با تعداد دلخواه",price:0,tag:"استعلام"},
- {id:44,cat:"rubika",name:"تبلیغات روبیکا",desc:"معرفی کانال و کسب‌وکار",price:0,tag:"تبلیغات"}
+{id:40,cat:"rubika",name:"ممبر فعال اقتصادی روبیکا",desc:"افزایش اعضای کانال",price:125000,tag:"اقتصادی"},
+{id:41,cat:"rubika",name:"اشتراک و فعال‌سازی سین و بازدید",desc:"فعال‌سازی یک‌ماهه",price:60000,tag:"یک‌ماهه"},
+{id:42,cat:"rubika",name:"ممبر فیک روبیکا",desc:"قیمت با استعلام",price:0,tag:"استعلام"},
+{id:43,cat:"rubika",name:"ممبر ایرانی روبیکا",desc:"قیمت با استعلام",price:0,tag:"استعلام"},
+{id:44,cat:"rubika",name:"تبلیغات روبیکا",desc:"قیمت با استعلام",price:0,tag:"تبلیغات"}
 ];
 
 let activeCategory="all";
-let cart=[];
-try{cart=JSON.parse(localStorage.getItem("tiryCart")||"[]")}catch(e){cart=[]}
+let selectedProduct=null;
+let quantity=1;
+let orderInfo=null;
 
 function money(n){
- return Number(n).toLocaleString("fa-IR")+" تومان";
+ return Number(n).toLocaleString("en-US")+" تومان";
+}
+
+function faNumber(n){
+ return Number(n).toLocaleString("fa-IR");
 }
 
 function renderProducts(){
@@ -293,14 +326,16 @@ function renderProducts(){
  (activeCategory==="all"||p.cat===activeCategory)&&
  (p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q))
  );
+
  document.getElementById("products").innerHTML=list.map(p=>`
  <article class="product">
   <span class="tag">${p.tag}</span>
   <h3>${p.name}</h3>
   <p>${p.desc}</p>
   <div class="price">${p.price?money(p.price):"استعلام قیمت"}</div>
-  <button onclick="addToCart(${p.id})">افزودن به سبد خرید</button>
- </article>`).join("")||'<div class="empty">محصولی یافت نشد.</div>';
+  <button onclick="addToCart(${p.id})">🛒 انتخاب خدمت</button>
+ </article>
+ `).join("")||'<div class="empty">خدمتی پیدا نشد.</div>';
 }
 
 function filterProducts(cat,el){
@@ -310,145 +345,250 @@ function filterProducts(cat,el){
  renderProducts();
 }
 
-function saveCart(){
- localStorage.setItem("tiryCart",JSON.stringify(cart));
- renderCart();
-}
-
 function addToCart(id){
  const p=products.find(x=>x.id===id);
- if(!p)return;
- let item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({...p,qty:1});
- saveCart();
- alert("محصول به سبد خرید اضافه شد.");
+ selectedProduct=p;
+ quantity=1;
+ orderInfo=null;
+
+ document.getElementById("customerForm").classList.add("hidden");
+ document.getElementById("paymentArea").classList.add("hidden");
+
+ updateCart();
+ showSection("cart");
 }
 
-function changeQty(id,amount){
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.qty+=amount;
- if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- saveCart();
-}
+function updateCart(){
+ const items=document.getElementById("cartItems");
+ const qtyBox=document.getElementById("quantityBox");
+ const removeBtn=document.getElementById("removeBtn");
+ const customerForm=document.getElementById("customerForm");
 
-function renderCart(){
- document.getElementById("cartCount").textContent=
- cart.reduce((s,x)=>s+x.qty,0);
- const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
- const hasQuote=cart.some(x=>!x.price);
- document.getElementById("total").textContent=
- "مبلغ خدمات قیمت‌دار: "+money(total)+(hasQuote?" + خدمات نیازمند استعلام":"");
- document.getElementById("cartItems").innerHTML=cart.length?
- cart.map(x=>`
+ if(!selectedProduct){
+  items.innerHTML='<div class="empty">هنوز محصولی انتخاب نکرده‌اید.</div>';
+  qtyBox.classList.add("hidden");
+  removeBtn.classList.add("hidden");
+  customerForm.classList.add("hidden");
+  document.getElementById("total").textContent="مبلغ کل: ۰ تومان";
+  document.getElementById("cartCount").textContent="۰";
+  return;
+ }
+
+ items.innerHTML=`
  <div class="cart-item">
-  <div>${x.name}<br>${x.price?money(x.price):"استعلام قیمت"}</div>
-  <div>
-   <button class="smallbtn" onclick="changeQty(${x.id},-1)">−</button>
-   ${x.qty}
-   <button class="smallbtn" onclick="changeQty(${x.id},1)">+</button>
-  </div>
- </div>`).join(""):"سبد خرید خالی است.";
+  <div><b>${selectedProduct.name}</b><br><span style="color:#aaa">${selectedProduct.price?money(selectedProduct.price):"استعلام قیمت"}</span></div>
+  <span>انتخاب‌شده</span>
+ </div>`;
+
+ document.getElementById("cartCount").textContent="۱";
+ document.getElementById("qtyValue").textContent=faNumber(quantity);
+ removeBtn.classList.remove("hidden");
+
+ if(selectedProduct.price>0){
+  qtyBox.classList.remove("hidden");
+  customerForm.classList.remove("hidden");
+  document.getElementById("total").textContent="مبلغ کل: "+money(selectedProduct.price*quantity);
+ }else{
+  qtyBox.classList.add("hidden");
+  customerForm.classList.add("hidden");
+  document.getElementById("total").textContent="قیمت این خدمت نیاز به استعلام دارد.";
+  items.innerHTML+=`<button class="btn" style="width:100%;margin-top:12px" onclick="contactForPrice()">📞 استعلام قیمت از پشتیبانی</button>`;
+ }
+}
+
+function changeQty(step){
+ if(!selectedProduct||selectedProduct.price<=0)return;
+ quantity=Math.max(1,Math.min(100000,quantity+step));
+ updateCart();
+}
+
+function removeProduct(){
+ selectedProduct=null;
+ quantity=1;
+ orderInfo=null;
+ document.getElementById("customerForm").classList.add("hidden");
+ document.getElementById("paymentArea").classList.add("hidden");
+ updateCart();
+}
+
+function continuePayment(){
+ if(!selectedProduct||selectedProduct.price<=0)return;
+
+ const name=document.getElementById("customer").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const destination=document.getElementById("destination").value.trim();
+
+ if(!name||!phone||!destination){
+  alert("لطفاً نام، شماره تماس و لینک یا آیدی مقصد را کامل وارد کنید.");
+  return;
+ }
+
+ if(phone.replace(/\D/g,"").length<8){
+  alert("شماره تماس واردشده معتبر نیست.");
+  return;
+ }
+
+ orderInfo={name,phone,destination};
+ const total=selectedProduct.price*quantity;
+
+ document.getElementById("paymentAmount").textContent="مبلغ قابل پرداخت: "+money(total);
+ document.getElementById("paymentArea").classList.remove("hidden");
+ document.getElementById("customerForm").classList.add("hidden");
+
+ document.getElementById("paymentArea").scrollIntoView({behavior:"smooth"});
+}
+
+function backToDetails(){
+ document.getElementById("paymentArea").classList.add("hidden");
+ document.getElementById("customerForm").classList.remove("hidden");
+}
+
+function copyCard(){
+ const card=CARD.replace(/(\d{4})(?=\d)/g,"$1 ");
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(card).then(()=>alert("شماره کارت کپی شد."));
+ }else{
+  const temp=document.createElement("textarea");
+  temp.value=card;
+  document.body.appendChild(temp);
+  temp.select();
+  document.execCommand("copy");
+  temp.remove();
+  alert("شماره کارت کپی شد.");
+ }
+}
+
+function confirmPayment(){
+ if(!selectedProduct||!orderInfo){
+  alert("اطلاعات سفارش کامل نیست.");
+  return;
+ }
+
+ const total=selectedProduct.price*quantity;
+
+ const message=
+ "💎 ثبت سفارش جدید TIRY VIP%0A"+
+ "━━━━━━━━━━━━━━%0A"+
+ "👤 نام: "+encodeURIComponent(orderInfo.name)+"%0A"+
+ "📱 تماس: "+encodeURIComponent(orderInfo.phone)+"%0A"+
+ "🛍 خدمت: "+encodeURIComponent(selectedProduct.name)+"%0A"+
+ "🔢 تعداد: "+quantity+"%0A"+
+ "🔗 مقصد: "+encodeURIComponent(orderInfo.destination)+"%0A"+
+ "💰 مبلغ: "+encodeURIComponent(money(total))+"%0A"+
+ "💳 روش پرداخت: کارت به کارت%0A"+
+ "━━━━━━━━━━━━━━%0A"+
+ "لطفاً رسید پرداخت را برای پشتیبانی ارسال می‌کنم.";
+
+ const url="https://t.me/"+SUPPORT+"?text="+message;
+ window.open(url,"_blank");
+
+ alert("تلگرام باز می‌شود. پیام سفارش را ارسال کنید و تصویر رسید پرداخت را نیز برای پشتیبانی بفرستید. سفارش پس از بررسی رسید تأیید می‌شود.");
+}
+
+function contactForPrice(){
+ const p=selectedProduct;
+ const message="سلام، برای خدمت "+p.name+" از فروشگاه TIRY VIP قیمت می‌خواستم.";
+ window.open("https://t.me/"+SUPPORT+"?text="+encodeURIComponent(message),"_blank");
 }
 
 function showSection(id){
- ["shop","cart","wheelSection","contact"].forEach(x=>
- document.getElementById(x).classList.toggle("hidden",x!==id));
+ ["shop","cart","contact"].forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
+ if(id==="cart")updateCart();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function submitOrder(){
- if(!cart.length)return alert("سبد خرید شما خالی است.");
- const name=document.getElementById("customer").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const dest=document.getElementById("destination").value.trim();
- if(!name||!phone||!dest)return alert("لطفاً نام، شماره تماس و مقصد را وارد کنید.");
- const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
- const lines=cart.map(x=>
- `${x.name} | تعداد بسته: ${x.qty} | ${x.price?money(x.price):"استعلام قیمت"}`
- ).join("\n");
- const msg=`سلام، درخواست ثبت سفارش دارم.\nنام: ${name}\nتلفن: ${phone}\nمقصد: ${dest}\n\n${lines}\n\nمجموع خدمات قیمت‌دار: ${money(total)}\nلطفاً سفارش را بررسی و مبلغ نهایی را اعلام کنید.`;
- window.open("https://t.me/MATMATI4?text="+encodeURIComponent(msg),"_blank");
-}
-
-// گردونه شانس
+/* گردونه شانس */
+const canvas=document.getElementById("wheel");
+const ctx=canvas.getContext("2d");
 const prizes=[
  "۱۰۰ ممبر فعال روبیکا",
  "۵۰ ممبر پروکسی تلگرام",
- "۵۰ فالوور اینستاگرام",
- "تخفیف فروشگاه"
+ "۵۰ فالوور گلد اینستاگرام",
+ "۵۰ هزار تومان تخفیف"
 ];
-const canvas=document.getElementById("wheel");
-const ctx=canvas.getContext("2d");
 const colors=["#e5b83f","#252525","#bd8f24","#393939"];
-let rotation=0,busy=false;
+let wheelAngle=0;
+let spinning=false;
 
 function drawWheel(){
  const cx=300,cy=300,r=280;
  ctx.clearRect(0,0,600,600);
- prizes.forEach((p,i)=>{
-  const a=rotation+i*Math.PI*2/prizes.length;
+
+ for(let i=0;i<4;i++){
+  const start=wheelAngle+i*Math.PI/2;
+  const end=start+Math.PI/2;
+
   ctx.beginPath();
   ctx.moveTo(cx,cy);
-  ctx.arc(cx,cy,r,a,a+Math.PI*2/prizes.length);
+  ctx.arc(cx,cy,r,start,end);
   ctx.closePath();
   ctx.fillStyle=colors[i];
   ctx.fill();
-  ctx.strokeStyle="#fff";
-  ctx.lineWidth=3;
+  ctx.strokeStyle="#f1ca59";
+  ctx.lineWidth=5;
   ctx.stroke();
+
   ctx.save();
   ctx.translate(cx,cy);
-  ctx.rotate(a+Math.PI/prizes.length);
-  ctx.textAlign="right";
-  ctx.fillStyle=i%2?"#fff":"#17120a";
-  ctx.font="bold 21px Tahoma";
-  ctx.fillText(p,245,8);
+  ctx.rotate(start+Math.PI/4);
+  ctx.textAlign="center";
+  ctx.fillStyle=i%2===0?"#17120a":"#fff";
+  ctx.font="bold 23px Tahoma";
+  ctx.fillText(prizes[i],145,8,190);
   ctx.restore();
- });
+ }
+
  ctx.beginPath();
- ctx.arc(cx,cy,42,0,Math.PI*2);
- ctx.fillStyle="#111";
- ctx.fill();
- ctx.strokeStyle="#e5b83f";
- ctx.lineWidth=6;
- ctx.stroke();
+ ctx.arc(cx,cy,45,0,Math.PI*2);
  ctx.fillStyle="#e5b83f";
+ ctx.fill();
+ ctx.strokeStyle="#fff";
+ ctx.lineWidth=5;
+ ctx.stroke();
+ ctx.fillStyle="#111";
+ ctx.font="bold 22px Tahoma";
  ctx.textAlign="center";
- ctx.font="bold 21px Tahoma";
- ctx.fillText("TIRY",300,307);
+ ctx.fillText("TIRY",cx,cy+8);
 }
 
 function spinWheel(){
- if(busy)return;
- busy=true;
- const btn=document.getElementById("spinBtn");
- btn.disabled=true;
- const start=rotation;
- const extra=Math.PI*2*6+Math.random()*Math.PI*2;
- const duration=4500,begin=performance.now();
- function frame(now){
-  const t=Math.min((now-begin)/duration,1);
-  const ease=1-Math.pow(1-t,4);
-  rotation=start+extra*ease;
+ if(spinning)return;
+ spinning=true;
+ document.getElementById("spinBtn").disabled=true;
+ document.getElementById("prizeResult").textContent="";
+
+ const start=wheelAngle;
+ const extra= Math.PI*2*(5+Math.random()*4);
+ const duration=4500;
+ const startTime=performance.now();
+
+ function animate(now){
+  const progress=Math.min((now-startTime)/duration,1);
+  const eased=1-Math.pow(1-progress,4);
+  wheelAngle=start+extra*eased;
   drawWheel();
-  if(t<1)requestAnimationFrame(frame);
-  else{
-   busy=false;
-   btn.disabled=false;
-   const angle=((Math.PI*1.5-rotation)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-   const index=Math.floor(angle/(Math.PI*2/prizes.length));
-   document.getElementById("prizeResult").textContent=
-   "🎉 نتیجه گردونه: "+prizes[index]+" — برای هماهنگی با پشتیبانی تماس بگیرید.";
+
+  if(progress<1){
+   requestAnimationFrame(animate);
+  }else{
+   spinning=false;
+   document.getElementById("spinBtn").disabled=false;
+
+   const pointerAngle=(Math.PI*1.5-wheelAngle%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+   const index=Math.floor(pointerAngle/(Math.PI/2))%4;
+
+   document.getElementById("prizeResult").textContent="🎉 نتیجه گردونه: "+prizes[index];
   }
  }
- requestAnimationFrame(frame);
+ requestAnimationFrame(animate);
 }
 
-drawWheel();
 renderProducts();
-renderCart();
+drawWheel();
+updateCart();
 </script>
+
 </body>
 </html>
