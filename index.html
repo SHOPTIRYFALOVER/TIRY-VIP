@@ -5,272 +5,1371 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+<meta name="description" content="TIRY VIP فروشگاه خدمات مجازی تلگرام، اینستاگرام و روبیکا">
 <title>TIRY VIP | فروشگاه خدمات مجازی</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-:root{--gold:#f5c542;--dark:#111;--gray:#aaa}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-header{background:linear-gradient(135deg,#171717,#080808);border-bottom:1px solid #554313;padding:18px 5%;position:sticky;top:0;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:25px;font-weight:bold;color:var(--gold)}
-.nav a{font-size:13px;color:#eee;margin:5px}
-.hero{text-align:center;padding:65px 18px 45px;background:radial-gradient(ellipse at top,#45340b 0%,#111 45%,#080808 80%)}
-.hero h1{font-size:35px;color:var(--gold);margin:0 0 10px}
-.hero p{color:#ddd;max-width:650px;margin:10px auto}
-.btn{display:inline-block;background:var(--gold);color:#111;padding:11px 20px;border:0;border-radius:10px;font-weight:bold;margin:7px}
-.btn.dark{background:#222;color:var(--gold);border:1px solid #765d1b}
-section{padding:35px 5%;max-width:1200px;margin:auto}
-.heading{text-align:center;color:var(--gold);font-size:24px;margin:0 0 22px}
-.features,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.feature,.product,.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #3c321b;border-radius:15px;padding:18px}
-.feature{text-align:center}
-.feature strong{color:var(--gold)}
-.product h3{margin:0 0 8px;color:var(--gold);font-size:17px}
-.product p{font-size:13px;color:#bbb;min-height:45px}
-.price{font-size:19px;color:#fff;font-weight:bold;margin:12px 0}
-.price small{font-size:11px;color:#aaa}
-.product button{width:100%;background:var(--gold);border:0;border-radius:8px;padding:10px;font-weight:bold}
-.tag{display:inline-block;background:#352a0d;color:var(--gold);border-radius:20px;padding:3px 10px;font-size:11px}
-.panel{max-width:750px;margin:15px auto}
-label{display:block;color:var(--gold);font-size:13px;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #51431d;background:#080808;color:white;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}
-.total{font-size:22px;color:var(--gold);font-weight:bold;text-align:center;padding:15px}
-.cardnumber{direction:ltr;text-align:center;font-size:20px;letter-spacing:2px;color:var(--gold);padding:12px;background:#080808;border-radius:8px}
-.small{font-size:12px;color:#aaa}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #443819;color:#aaa;font-size:13px}
-footer strong{color:var(--gold)}
-hr{border:0;border-top:1px solid #382f1a;margin:18px 0}
-.notice{background:#30250c;border:1px solid #735b1d;color:#f5d77c;padding:12px;border-radius:10px;font-size:12px}
-#result{color:var(--gold);text-align:center;min-height:28px}
-@media(max-width:600px){.hero h1{font-size:27px}.nav{justify-content:center}.nav a{font-size:12px}section{padding:28px 4%}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #080808;
+  --panel: #141414;
+  --panel2: #1d1d1d;
+  --gold: #f5c542;
+  --gold-light: #ffe28a;
+  --white: #ffffff;
+  --muted: #aaaaaa;
+  --border: rgba(245,197,66,.25);
+  --green: #28c879;
+  --red: #ff5555;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.section {
+  padding: 70px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  color: var(--gold);
+  font-size: clamp(24px, 4vw, 34px);
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  font-weight: bold;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #111;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8,8,8,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #ddd;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.menu-btn {
+  display: none;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 5px 12px;
+  font-size: 23px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at center,
+    rgba(245,197,66,.14), transparent 65%),
+    linear-gradient(180deg,#101010,#080808);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.hero-label {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  background: rgba(245,197,66,.08);
+  padding: 5px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(32px,7vw,57px);
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 25px rgba(245,197,66,.25);
+}
+
+.hero p {
+  color: #c3c3c3;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* BENEFITS */
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.benefit-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px 15px;
+  text-align: center;
+  transition: .25s;
+}
+
+.benefit-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.benefit-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.benefit-card h3 {
+  color: var(--gold);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.benefit-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .nav {
+    min-height: 65px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 4%;
+    left: 4%;
+    padding: 15px;
+    background: #151515;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .hero {
+    min-height: 440px;
+  }
+
+  .hero-content {
+    padding: 55px 0;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .section {
+    padding: 55px 0;
+  }
+}
+
+@media(max-width:380px) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<header>
- <div class="nav">
-  <div class="logo">💎 TIRY VIP</div>
-  <div>
-   <a href="#services">خدمات</a>
-   <a href="#order">ثبت سفارش</a>
-   <a href="#payment">پرداخت</a>
-   <a href="#support">پشتیبانی</a>
+<header class="header">
+  <div class="container nav">
+
+    <a href="#home" class="logo">
+      TIRY <span>VIP</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn"
+      type="button" aria-label="باز کردن منو">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">خانه</a></li>
+      <li><a href="#services">خدمات و تعرفه‌ها</a></li>
+      <li><a href="#order">ثبت سفارش</a></li>
+      <li><a href="#payment">پرداخت</a></li>
+      <li><a href="#support">پشتیبانی</a></li>
+    </ul>
+
   </div>
- </div>
 </header>
 
-<div class="hero">
- <div class="tag">✨ فروشگاه خدمات مجازی</div>
- <h1>به TIRY VIP خوش آمدید</h1>
- <p>مرکز ارائه خدمات تلگرام، اینستاگرام و روبیکا با ثبت سفارش آسان و پشتیبانی پاسخ‌گو</p>
- <a class="btn" href="#services">مشاهده تعرفه‌ها 🛍️</a>
- <a class="btn dark" href="#order">ثبت سفارش 📦</a>
-</div>
+<main id="home">
 
-<section>
- <h2 class="heading">⭐ چرا TIRY VIP؟</h2>
- <div class="features">
-  <div class="feature">📦<br><strong>ثبت سفارش آسان</strong><br><span class="small">انتخاب خدمات و تعداد دلخواه</span></div>
-  <div class="feature">💳<br><strong>پرداخت کارت به کارت</strong><br><span class="small">نمایش اطلاعات پرداخت</span></div>
-  <div class="feature">🎧<br><strong>پشتیبانی تلگرام</strong><br><span class="small">پیگیری سفارش‌ها</span></div>
-  <div class="feature">🎁<br><strong>گردونه تخفیف</strong><br><span class="small">شانس دریافت کد تخفیف</span></div>
- </div>
-</section>
+<section class="hero">
+  <div class="container hero-content">
 
-<section id="services">
- <h2 class="heading">🔥 تعرفه خدمات TIRY VIP</h2>
- <p class="small" style="text-align:center">قیمت‌ها به تومان هستند. تعرفه‌ها را قبل از سفارش با پشتیبانی هماهنگ کنید.</p>
- <div class="products" id="products"></div>
-</section>
+    <div class="hero-label">
+      ✦ فروشگاه خدمات مجازی TIRY VIP ✦
+    </div>
 
-<section id="order">
- <h2 class="heading">📦 ثبت سفارش آنلاین</h2>
- <div class="panel">
-  <label>انتخاب پلتفرم</label>
-  <select id="platform">
-   <option>تلگرام</option><option>اینستاگرام</option><option>روبیکا</option>
-  </select>
+    <h1>
+      دنیای خدمات مجازی
+      <span>با تیری VIP</span>
+    </h1>
 
-  <label>انتخاب خدمات</label>
-  <select id="service"></select>
+    <p>
+      خدمات تلگرام، اینستاگرام و روبیکا را در یک مکان ببینید.
+      سرویس موردنظرتان را انتخاب کنید و سفارش خود را ثبت کنید.
+    </p>
 
-  <label>لینک کانال، پیج یا آیدی مقصد</label>
-  <input id="destination" placeholder="لینک یا آیدی مقصد را وارد کنید">
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#services">
+        مشاهده خدمات
+      </a>
 
-  <label>تعداد مورد نیاز</label>
-  <input id="quantity" type="number" min="1" value="1">
+      <a class="btn btn-outline"
+         href="https://t.me/MATMATI4"
+         target="_blank" rel="noopener">
+        ارتباط با پشتیبانی
+      </a>
+    </div>
 
-  <label>شماره تماس یا آیدی تلگرام شما</label>
-  <input id="contact" placeholder="راه ارتباطی شما">
-
-  <label>کد تخفیف (در صورت داشتن)</label>
-  <input id="coupon" placeholder="کد تخفیف">
-
-  <label>توضیحات تکمیلی</label>
-  <textarea id="details" rows="3" placeholder="توضیحات سفارش..."></textarea>
-
-  <div class="total">مبلغ کل: <span id="total">۰</span> تومان</div>
-  <button class="btn" style="width:100%" onclick="createOrder()">ثبت و ارسال سفارش 🚀</button>
-  <p id="result"></p>
-  <p class="notice">پس از ثبت سفارش، خلاصه سفارش در تلگرام برای پشتیبانی باز می‌شود. سفارش پس از بررسی و تأیید پشتیبانی نهایی خواهد شد.</p>
- </div>
-</section>
-
-<section id="payment">
- <h2 class="heading">💳 اطلاعات پرداخت</h2>
- <div class="panel">
-  <p>شماره کارت جهت واریز وجه:</p>
-  <div class="cardnumber" id="card">6219 8618 1791 4848</div>
-  <p style="text-align:center">به نام: <strong style="color:var(--gold)">مهدی باقری</strong></p>
-  <button class="btn" style="width:100%" onclick="copyCard()">📋 کپی شماره کارت</button>
-  <p class="notice">پس از واریز، تصویر رسید را برای پشتیبانی ارسال کنید. سفارش پس از بررسی و تأیید پرداخت انجام می‌شود. اطلاعات کارت را پیش از واریز با پشتیبانی تطبیق دهید.</p>
-  <a class="btn dark" style="width:100%;text-align:center" href="https://t.me/MATMATI4">ارسال رسید به پشتیبانی</a>
- </div>
-</section>
-
-<section>
- <h2 class="heading">🎡 گردونه شانس TIRY VIP</h2>
- <div class="panel" style="text-align:center">
-  <p>برای دریافت یک کد تخفیف شانست رو امتحان کن!</p>
-  <div style="font-size:65px">🎁</div>
-  <button class="btn" onclick="spin()">چرخاندن گردونه</button>
-  <div id="resultWheel" style="color:var(--gold);font-weight:bold;margin-top:12px"></div>
-  <p class="small">کدهای تخفیف باید پیش از پرداخت توسط پشتیبانی تأیید شوند.</p>
- </div>
-</section>
-
-<section id="support">
- <h2 class="heading">☎️ ارتباط با ما</h2>
- <div class="features">
-  <div class="feature">
-   <strong>🎧 پشتیبانی</strong><br>
-   <a class="btn dark" href="https://t.me/MATMATI4">@MATMATI4</a>
   </div>
-  <div class="feature">
-   <strong>🔮 مشاوره</strong><br>
-   <a class="btn dark" href="https://t.me/FALOVERTIRI1">@FALOVERTIRI1</a>
-  </div>
-  <div class="feature">
-   <strong>📢 کانال ما</strong><br>
-   <a class="btn dark" href="https://t.me/FALOVERTIRI">@FALOVERTIRI</a>
-  </div>
- </div>
 </section>
 
-<footer>
- <strong>💎 TIRY VIP</strong>
- <p>فروشگاه خدمات مجازی تلگرام، اینستاگرام و روبیکا</p>
- <p>تمامی سفارش‌ها پس از بررسی پشتیبانی تأیید می‌شوند.</p>
- <p>© 2026 TIRY VIP</p>
+<section class="section">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>چرا TIRY VIP؟</h2>
+      <p>تجربه‌ای ساده برای انتخاب و پیگیری خدمات</p>
+    </div>
+
+    <div class="benefits">
+
+      <article class="benefit-card">
+        <div class="benefit-icon">📦</div>
+        <h3>ثبت سفارش آسان</h3>
+        <p>انتخاب سرویس و آماده‌سازی سفارش</p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">💳</div>
+        <h3>پرداخت مشخص</h3>
+        <p>مشاهده اطلاعات پرداخت</p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">🎧</div>
+        <h3>پشتیبانی تلگرام</h3>
+        <p>ارتباط مستقیم برای پیگیری</p>
+      </article>
+
+      <article class="benefit-card">
+        <div class="benefit-icon">🎁</div>
+        <h3>کد تخفیف</h3>
+        <p>بررسی کدهای تخفیف معتبر</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>💎 خدمات و تعرفه‌ها</h2>
+      <p>خدمات تلگرام، اینستاگرام و روبیکا</p>
+    </div>
+
+    <div class="service-filter">
+      <button class="filter-btn active" data-filter="all">همه خدمات</button>
+      <button class="filter-btn" data-filter="telegram">تلگرام</button>
+      <button class="filter-btn" data-filter="instagram">اینستاگرام</button>
+      <button class="filter-btn" data-filter="rubika">روبیکا</button>
+    </div>
+
+    <div class="services-grid" id="servicesGrid"></div>
+
+    <div class="price-note">
+      ⚠️ قیمت‌ها برای بسته پایه درج شده‌اند.
+      حجم دقیق، شرایط اجرا و موجودی هر سرویس را پیش از پرداخت
+      از پشتیبانی تأیید کنید.
+    </div>
+
+  </div>
+</section>
+
+<style>
+.service-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  background: #171717;
+  border: 1px solid var(--border);
+  color: #ddd;
+  border-radius: 30px;
+  padding: 9px 17px;
+  font-size: 13px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--gold);
+  color: #111;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.service-card {
+  background: linear-gradient(145deg,#191919,#101010);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 18px;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 25px rgba(245,197,66,.08);
+}
+
+.service-platform {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.service-price {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.service-price small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 45px;
+  margin-bottom: 15px;
+}
+
+.service-card .btn {
+  width: 100%;
+}
+
+.price-note {
+  background: rgba(245,197,66,.07);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: #ddd;
+  padding: 14px;
+  margin-top: 25px;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media(max-width:850px) {
+  .services-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:520px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<!-- ORDER SECTION -->
+<section class="section" id="order">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>📦 ثبت سفارش</h2>
+      <p>اطلاعات سفارش خود را با دقت وارد کنید</p>
+    </div>
+
+    <div class="order-wrapper">
+
+      <form id="orderForm" class="order-form">
+
+        <label for="platform">انتخاب پلتفرم</label>
+        <select id="platform" required>
+          <option value="">انتخاب کنید</option>
+          <option value="telegram">تلگرام</option>
+          <option value="instagram">اینستاگرام</option>
+          <option value="rubika">روبیکا</option>
+        </select>
+
+        <label for="service">انتخاب خدمت</label>
+        <select id="service" required disabled>
+          <option value="">ابتدا پلتفرم را انتخاب کنید</option>
+        </select>
+
+        <label for="target">لینک یا آیدی مقصد</label>
+        <input
+          id="target"
+          type="text"
+          placeholder="لینک پست، کانال یا آیدی"
+          required
+        >
+
+        <label for="quantity">تعداد درخواستی</label>
+        <input
+          id="quantity"
+          type="number"
+          min="1"
+          max="1000000"
+          value="1"
+          required
+        >
+
+        <label for="contact">آیدی تلگرام یا راه ارتباطی</label>
+        <input
+          id="contact"
+          type="text"
+          placeholder="@YourID"
+          required
+        >
+
+        <label for="discount">کد تخفیف (اختیاری)</label>
+        <input
+          id="discount"
+          type="text"
+          placeholder="کد تخفیف خود را وارد کنید"
+        >
+
+        <label for="description">توضیحات تکمیلی</label>
+        <textarea
+          id="description"
+          rows="4"
+          placeholder="اگر توضیح خاصی دارید بنویسید..."
+        ></textarea>
+
+        <div class="total-box">
+          <span>مبلغ تقریبی سفارش:</span>
+          <strong id="totalPrice">۰ تومان</strong>
+        </div>
+
+        <p id="discountMessage" class="discount-message">
+          کد تخفیف در صورت اعتبار بررسی می‌شود.
+        </p>
+
+        <button type="submit" class="btn btn-primary order-submit">
+          ارسال سفارش به پشتیبانی
+        </button>
+
+        <p class="form-warning">
+          توجه: این فرم پرداخت یا اجرای خودکار سفارش انجام نمی‌دهد.
+          پس از بررسی اطلاعات، متن سفارش برای ارسال به پشتیبانی تلگرام
+          آماده می‌شود.
+        </p>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.order-wrapper {
+  max-width: 700px;
+  margin: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-form label {
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  background: #090909;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  padding: 12px;
+  outline: none;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.order-form select:disabled {
+  opacity: .5;
+}
+
+.order-form textarea {
+  resize: vertical;
+}
+
+.total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(245,197,66,.08);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.total-box span {
+  color: #ddd;
+  font-size: 13px;
+}
+
+.total-box strong {
+  color: var(--gold);
+  font-size: 21px;
+}
+
+.discount-message {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.order-submit {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.form-warning {
+  color: #aaa;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+@media(max-width:520px) {
+  .order-wrapper {
+    padding: 16px;
+  }
+
+  .total-box strong {
+    font-size: 18px;
+  }
+}
+</style>
+
+<!-- PAYMENT SECTION -->
+<section class="section" id="payment">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>💳 اطلاعات پرداخت</h2>
+      <p>قبل از واریز، مبلغ و موجودی سفارش را با پشتیبانی هماهنگ کنید.</p>
+    </div>
+
+    <div class="payment-card">
+      <div class="payment-icon">🏦</div>
+
+      <h3>پرداخت کارت به کارت</h3>
+
+      <p class="payment-label">شماره کارت</p>
+
+      <div class="card-number" id="cardNumber">
+        6219 8618 1791 4848
+      </div>
+
+      <p class="card-owner">به نام: مهدی باقری</p>
+
+      <button class="btn btn-primary" id="copyCard" type="button">
+        📋 کپی شماره کارت
+      </button>
+
+      <p id="copyMessage" class="copy-message"></p>
+
+      <p class="payment-warning">
+        ⚠️ پیش از پرداخت، سفارش و مبلغ نهایی را از پشتیبانی تأیید بگیرید.
+        رسید پرداخت را نیز برای پشتیبانی ارسال کنید.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DISCOUNT WHEEL -->
+<section class="section" id="discount">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>🎁 گردونه شانس TIRY VIP</h2>
+      <p>شانس خود را امتحان کنید!</p>
+    </div>
+
+    <div class="wheel-card">
+      <div class="wheel-icon">🎡</div>
+
+      <h3>گردونه تخفیف</h3>
+
+      <p>
+        برای دریافت کد پیشنهادی روی دکمه زیر بزنید.
+        اعتبار و میزان تخفیف باید توسط پشتیبانی تأیید شود.
+      </p>
+
+      <button class="btn btn-primary" id="spinBtn" type="button">
+        چرخاندن گردونه
+      </button>
+
+      <div id="wheelResult" class="wheel-result">
+        هنوز گردونه را نچرخانده‌اید.
+      </div>
+
+      <button class="btn btn-outline" id="copyCode" type="button" hidden>
+        کپی کد
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUPPORT SECTION -->
+<section class="section" id="support">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>🎧 ارتباط با ما</h2>
+      <p>برای ثبت سفارش، مشاوره و پیگیری با ما در ارتباط باشید.</p>
+    </div>
+
+    <div class="support-grid">
+
+      <a class="support-card"
+         href="https://t.me/MATMATI4"
+         target="_blank" rel="noopener">
+
+        <div class="support-icon">🎧</div>
+        <h3>پشتیبانی و ثبت سفارش</h3>
+        <p>@MATMATI4</p>
+        <span>ورود به پشتیبانی ←</span>
+      </a>
+
+      <a class="support-card"
+         href="https://t.me/FALOVERTIRI1"
+         target="_blank" rel="noopener">
+
+        <div class="support-icon">💬</div>
+        <h3>مشاوره</h3>
+        <p>@FALOVERTIRI1</p>
+        <span>ارتباط با مشاور ←</span>
+      </a>
+
+      <a class="support-card"
+         href="https://t.me/FALOVERTIRI"
+         target="_blank" rel="noopener">
+
+        <div class="support-icon">📢</div>
+        <h3>کانال تلگرام</h3>
+        <p>@FALOVERTIRI</p>
+        <span>عضویت در کانال ←</span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.payment-card,
+.wheel-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 28px 20px;
+  text-align: center;
+  background: linear-gradient(145deg,#191919,#0e0e0e);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.payment-icon,
+.wheel-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.payment-card h3,
+.wheel-card h3 {
+  color: var(--gold);
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.payment-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-number {
+  direction: ltr;
+  background: #080808;
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+  padding: 13px 8px;
+  margin: 10px 0;
+  color: var(--gold);
+  font-size: clamp(17px,4vw,24px);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.card-owner {
+  color: #ddd;
+  margin-bottom: 18px;
+}
+
+.copy-message {
+  color: var(--green);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.payment-warning {
+  color: #ffcf70;
+  background: rgba(245,197,66,.07);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.wheel-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.wheel-result {
+  color: var(--gold);
+  background: #080808;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+#copyCode[hidden] {
+  display: none;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.support-card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px 15px;
+  text-align: center;
+  transition: .25s;
+}
+
+.support-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.support-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+
+.support-card h3 {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.support-card p {
+  color: #bbb;
+  font-size: 13px;
+  margin: 5px 0 12px;
+}
+
+.support-card span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+@media(max-width:650px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-logo">TIRY <span>VIP</span></div>
+
+    <p>
+      فروشگاه خدمات مجازی تلگرام، اینستاگرام و روبیکا
+    </p>
+
+    <div class="footer-links">
+      <a href="#home">خانه</a>
+      <a href="#services">خدمات</a>
+      <a href="#order">ثبت سفارش</a>
+      <a href="#support">پشتیبانی</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 TIRY VIP - تمامی حقوق محفوظ است.
+    </div>
+
+  </div>
 </footer>
 
+<style>
+.footer {
+  background: #101010;
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.footer-logo span {
+  color: white;
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 17px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: #ddd;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-copy {
+  color: #777;
+  font-size: 11px;
+  margin-top: 22px;
+}
+</style>
+
+<!-- ========== PART 5 : SUPPORT + WHEEL + FOOTER + JAVASCRIPT ========== -->
+
+<style>
+/* بخش تکمیلی طراحی */
+.support-section{
+  padding:45px 15px;
+  background:linear-gradient(135deg,#101010,#1c1c1c);
+}
+.support-card{
+  max-width:900px;
+  margin:auto;
+  padding:25px;
+  border:1px solid #d5a92e;
+  border-radius:20px;
+  background:#111;
+  text-align:center;
+}
+.support-card h2{
+  color:#f5c84b;
+  margin-bottom:15px;
+}
+.support-links{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.support-links a{
+  display:block;
+  padding:13px;
+  border-radius:12px;
+  background:#202020;
+  border:1px solid #b68b24;
+  color:#fff;
+  text-decoration:none;
+  transition:.3s;
+}
+.support-links a:hover{
+  background:#d5a92e;
+  color:#000;
+  transform:translateY(-3px);
+}
+.wheel-section{
+  padding:50px 15px;
+  text-align:center;
+  background:radial-gradient(circle,#29200c,#080808 70%);
+}
+.wheel-section h2{
+  color:#f5c84b;
+}
+.wheel-pointer{
+  font-size:35px;
+  color:#f5c84b;
+  position:relative;
+  z-index:2;
+  margin-bottom:-20px;
+}
+.wheel{
+  width:290px;
+  height:290px;
+  max-width:85vw;
+  max-height:85vw;
+  margin:20px auto;
+  border:8px solid #f5c84b;
+  border-radius:50%;
+  position:relative;
+  background:conic-gradient(
+    #c99a22 0deg 60deg,
+    #171717 60deg 120deg,
+    #c99a22 120deg 180deg,
+    #171717 180deg 240deg,
+    #c99a22 240deg 300deg,
+    #171717 300deg 360deg
+  );
+  box-shadow:0 0 30px #f5c84b66;
+  transition:transform 5s cubic-bezier(.15,.7,.15,1);
+}
+.wheel-label{
+  position:absolute;
+  width:90px;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  text-align:center;
+}
+.wheel-label:nth-child(1){top:25px;left:50%;transform:translateX(-50%)}
+.wheel-label:nth-child(2){top:75px;right:5px}
+.wheel-label:nth-child(3){bottom:65px;right:8px}
+.wheel-label:nth-child(4){bottom:25px;left:50%;transform:translateX(-50%)}
+.wheel-label:nth-child(5){bottom:65px;left:8px}
+.wheel-label:nth-child(6){top:75px;left:5px}
+.wheel-center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#080808;
+  border:4px solid #f5c84b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#f5c84b;
+  font-weight:bold;
+  font-size:13px;
+}
+#spinResult{
+  color:#f5c84b;
+  font-size:18px;
+  font-weight:bold;
+  margin:20px auto;
+}
+.spin-button{
+  background:linear-gradient(135deg,#ffe28a,#c79519);
+  color:#111;
+  padding:13px 30px;
+  border:0;
+  border-radius:12px;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+}
+.spin-button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+.vip-footer{
+  background:#050505;
+  border-top:2px solid #c99a22;
+  padding:30px 15px;
+  text-align:center;
+  color:#aaa;
+  font-size:13px;
+}
+.vip-footer strong{
+  color:#f5c84b;
+}
+.vip-footer a{
+  color:#f5c84b;
+  text-decoration:none;
+}
+@media(max-width:450px){
+  .wheel{width:270px;height:270px}
+  .support-links{grid-template-columns:1fr}
+}
+</style>
+
+<!-- گردونه شانس -->
+<section class="wheel-section" id="wheel">
+  <h2>🎡 گردونه شانس TIRY VIP</h2>
+  <p>گردونه را بچرخان و شانس خودت را امتحان کن!</p>
+
+  <div class="wheel-pointer">▼</div>
+
+  <div class="wheel" id="tiryWheel">
+    <div class="wheel-label">۵٪ تخفیف</div>
+    <div class="wheel-label">۱۰٪ تخفیف</div>
+    <div class="wheel-label">۱۵٪ تخفیف</div>
+    <div class="wheel-label">اعتبار هدیه</div>
+    <div class="wheel-label">ممبر رایگان</div>
+    <div class="wheel-label">دوباره تلاش کن</div>
+    <div class="wheel-center">TIRY VIP</div>
+  </div>
+
+  <button class="spin-button" id="spinButton" onclick="spinTiryWheel()">
+    🎯 چرخاندن گردونه
+  </button>
+
+  <div id="spinResult">منتظر شانس خودت باش! ✨</div>
+
+  <p style="color:#aaa;font-size:12px">
+    برای بررسی و اعمال جایزه با پشتیبانی تماس بگیر.
+  </p>
+</section>
+
+<!-- پشتیبانی و ارتباطات -->
+<section class="support-section" id="support">
+  <div class="support-card">
+    <h2>💎 ارتباط با پشتیبانی TIRY VIP</h2>
+    <p>برای ثبت سفارش، مشاوره و پیگیری سفارش‌ها با ما در ارتباط باش.</p>
+
+    <div class="support-links">
+
+      <a href="https://t.me/TIRYShopBot" target="_blank">
+        📦 ربات ثبت سفارش
+      </a>
+
+      <a href="https://t.me/MATMATI4" target="_blank">
+        🎧 پشتیبانی فروشگاه
+      </a>
+
+      <a href="https://t.me/FALOVERTIRI1" target="_blank">
+        💬 مشاوره و راهنمایی
+      </a>
+
+      <a href="https://t.me/FALOVERTIRI" target="_blank">
+        📢 کانال فروشگاه
+      </a>
+
+      <a href="https://t.me/TIRYVIP_FilterBot" target="_blank">
+        🤖 ربات رفع فیلتر روبیکا
+      </a>
+
+    </div>
+
+    <p style="margin-top:22px">
+      📞 شماره تماس:
+      <strong style="color:#f5c84b">09902785793</strong>
+    </p>
+  </div>
+</section>
+
+<!-- فوتر -->
+<footer class="vip-footer">
+  <p><strong>💎 TIRY VIP</strong></p>
+  <p>فروشگاه خدمات تلگرام، اینستاگرام و روبیکا</p>
+  <p>خرید آسان | خدمات متنوع | پشتیبانی</p>
+  <p>
+    <a href="https://t.me/FALOVERTIRI">کانال رسمی فروشگاه</a>
+  </p>
+  <p>© تمامی حقوق برای TIRY VIP محفوظ است.</p>
+  <p>طراحی و مدیریت با ❤️</p>
+</footer>
+
+<!-- اسکریپت گردونه -->
 <script>
-const services = [
- {name:"ممبر ایرانی فیک تلگرام",platform:"تلگرام",price:160000,desc:"افزایش تعداد اعضای کانال"},
- {name:"ممبر اجباری ایرانی تلگرام",platform:"تلگرام",price:220000,desc:"افزودن اعضا طبق شرایط سرویس"},
- {name:"ممبر هیدن ایرانی تلگرام",platform:"تلگرام",price:250000,desc:"سرویس ممبر هیدن"},
- {name:"ممبر پست پروکسی ایرانی",platform:"تلگرام",price:180000,desc:"خدمات ممبر پروکسی"},
- {name:"ممبر پریمیوم تلگرام",platform:"تلگرام",price:300000,desc:"سرویس ممبر پریمیوم"},
- {name:"تبلیغات پاپ‌آپ تلگرام ۱۲ ساعته",platform:"تلگرام",price:120000,desc:"تبلیغات ۱۲ ساعته"},
- {name:"تبلیغات پاپ‌آپ تلگرام ۲۴ ساعته",platform:"تلگرام",price:200000,desc:"تبلیغات ۲۴ ساعته"},
- {name:"بازدید پست تلگرام",platform:"تلگرام",price:50000,desc:"افزایش بازدید پست"},
- {name:"لایک پست تلگرام",platform:"تلگرام",price:70000,desc:"افزایش واکنش پست"},
- {name:"فالوور ایرانی اینستاگرام",platform:"اینستاگرام",price:180000,desc:"افزایش فالوور پیج"},
- {name:"لایک اینستاگرام",platform:"اینستاگرام",price:60000,desc:"افزایش لایک پست"},
- {name:"ویو استوری اینستاگرام",platform:"اینستاگرام",price:50000,desc:"افزایش بازدید استوری"},
- {name:"کامنت اینستاگرام",platform:"اینستاگرام",price:90000,desc:"ثبت کامنت طبق سفارش"},
- {name:"ممبر روبیکا",platform:"روبیکا",price:150000,desc:"افزایش اعضای کانال"},
- {name:"بازدید روبیکا",platform:"روبیکا",price:50000,desc:"افزایش بازدید محتوا"},
- {name:"لایک روبیکا",platform:"روبیکا",price:60000,desc:"افزایش لایک محتوا"}
-];
+(function(){
 
-const format = n => Number(n).toLocaleString("fa-IR");
-const productBox = document.getElementById("products");
-const serviceSelect = document.getElementById("service");
+  let spinning = false;
+  let rotation = 0;
 
-services.forEach((s,i)=>{
- const card=document.createElement("div");
- card.className="product";
- card.innerHTML=`<span class="tag">${s.platform}</span>
- <h3>${s.name}</h3><p>${s.desc}</p>
- <div class="price">${format(s.price)} <small>تومان / بسته پایه</small></div>
- <button onclick="chooseService(${i})">انتخاب و سفارش</button>`;
- productBox.appendChild(card);
+  const prizes = [
+    "🎉 ۵٪ تخفیف",
+    "🎁 ۱۰٪ تخفیف",
+    "💎 ۱۵٪ تخفیف",
+    "🎊 اعتبار هدیه",
+    "👥 ممبر رایگان",
+    "🍀 دوباره تلاش کن"
+  ];
 
- const option=document.createElement("option");
- option.value=i;
- option.textContent=s.name+" - "+format(s.price)+" تومان";
- serviceSelect.appendChild(option);
+  window.spinTiryWheel = function(){
+
+    if(spinning) return;
+
+    const wheel = document.getElementById("tiryWheel");
+    const button = document.getElementById("spinButton");
+    const result = document.getElementById("spinResult");
+
+    if(!wheel || !button || !result) return;
+
+    spinning = true;
+    button.disabled = true;
+    button.textContent = "⏳ در حال چرخش...";
+
+    const index = Math.floor(Math.random() * prizes.length);
+
+    rotation += 1800 + Math.floor(Math.random() * 360);
+
+    wheel.style.transform = "rotate(" + rotation + "deg)";
+
+    setTimeout(function(){
+
+      result.textContent = "🎉 نتیجه شما: " + prizes[index];
+
+      button.disabled = false;
+      button.textContent = "🎯 دوباره بچرخان";
+
+      spinning = false;
+
+    },5100);
+  };
+
+})();
+
+/* جلوگیری از خطای لینک‌های داخلی */
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+
+  link.addEventListener("click",function(event){
+
+    const target = document.querySelector(this.getAttribute("href"));
+
+    if(target){
+      event.preventDefault();
+      target.scrollIntoView({behavior:"smooth"});
+    }
+
+  });
+
 });
-
-function chooseService(i){
- serviceSelect.value=i;
- document.getElementById("platform").value=services[i].platform;
- document.getElementById("order").scrollIntoView({behavior:"smooth"});
- calculate();
-}
-
-function calculate(){
- const s=services[Number(serviceSelect.value)];
- let q=Math.max(1,Math.floor(Number(document.getElementById("quantity").value)||1));
- let total=s.price*q;
- const coupon=document.getElementById("coupon").value.trim().toUpperCase();
- if(coupon==="TIRY10") total=Math.round(total*.9);
- document.getElementById("total").textContent=format(total);
- return {s,q,total};
-}
-
-["service","quantity","coupon"].forEach(id=>{
- document.getElementById(id).addEventListener("input",calculate);
- document.getElementById(id).addEventListener("change",calculate);
-});
-
-function createOrder(){
- const {s,q,total}=calculate();
- const destination=document.getElementById("destination").value.trim();
- const contact=document.getElementById("contact").value.trim();
- const details=document.getElementById("details").value.trim();
- if(!destination||!contact){
-  document.getElementById("result").textContent="لطفاً لینک مقصد و راه ارتباطی را وارد کنید.";
-  return;
- }
- const message=
-`💎 سفارش جدید TIRY VIP
-━━━━━━━━━━━━
-📱 پلتفرم: ${s.platform}
-📦 خدمت: ${s.name}
-🔗 لینک مقصد: ${destination}
-🔢 تعداد: ${q}
-💰 مبلغ: ${format(total)} تومان
-👤 راه ارتباطی: ${contact}
-📝 توضیحات: ${details||"ندارد"}
-━━━━━━━━━━━━
-لطفاً سفارش را بررسی کنید.`;
- document.getElementById("result").textContent="در حال انتقال به پشتیبانی...";
- window.open("https://t.me/MATMATI4?text="+encodeURIComponent(message),"_blank");
-}
-
-function copyCard(){
- const card="6219861817914848";
- if(navigator.clipboard){
-  navigator.clipboard.writeText(card).then(()=>alert("شماره کارت کپی شد."));
- }else{
-  alert("شماره کارت: "+card);
- }
-}
-
-function spin(){
- const prizes=["TIRY10","TIRY5","TIRYVIP","بدون تخفیف"];
- const prize=prizes[Math.floor(Math.random()*prizes.length)];
- document.getElementById("resultWheel").textContent=
- prize==="بدون تخفیف"?"این بار شانست نگرفت؛ دوباره امتحان کن!":"کد شانس شما: "+prize;
- document.getElementById("coupon").value=prize==="TIRY10"?"TIRY10":"";
- calculate();
-}
-calculate();
 </script>
+
 </body>
 </html>
