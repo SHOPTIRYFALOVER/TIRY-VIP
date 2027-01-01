@@ -205,6 +205,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
 </section>
 
+ <button type="button" id="royalLocalRegister" class="btn" style="margin:16px auto;display:block">پرداخت کردم و ثبت سفارش</button>
+ <div id="royalLocalReceipt" hidden aria-live="polite" style="margin:16px auto;padding:18px;border:1px solid #d8ad55;border-radius:14px;text-align:center;max-width:720px;white-space:pre-line"></div>
+
  </form>
 </section>
 
@@ -308,6 +311,37 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   ].join('\n');
   const url='https://t.me/share/url?url='+encodeURIComponent('https://shoptiryfalover.github.io/TIRY-VIP/')+'&text='+encodeURIComponent(msg);
   window.open(url,'_blank');
+ });
+
+ $('royalLocalRegister').addEventListener('click',function(){
+  const form=$('orderForm');
+  if(!form.reportValidity()) return;
+  const result=calculate();
+  if(!result){alert('لطفاً سرویس و تعداد معتبر را انتخاب کنید.');return;}
+  const v=id=>$(id).value.trim();
+  const code='RT-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  const receipt={
+   code,
+   platform:v('platform'),
+   service:result.item.name,
+   quantity:result.qty,
+   amount:money(result.total),
+   target:v('target'),
+   customer:v('customer'),
+   contact:v('contact'),
+   details:v('details'),
+   createdAt:new Date().toISOString(),
+   status:'اعلام پرداخت توسط مشتری؛ پرداخت بانکی تأیید نشده است.'
+  };
+  try{
+   localStorage.setItem('royal_tiry_receipt_'+code,JSON.stringify(receipt));
+  }catch(e){
+   alert('ذخیره رسید در مرورگر ممکن نشد.');
+   return;
+  }
+  const box=$('royalLocalReceipt');
+  box.textContent='رسید سفارش محلی\nکد پیگیری: '+code+'\nپلتفرم: '+receipt.platform+'\nسرویس: '+receipt.service+'\nتعداد/مدت: '+receipt.quantity+'\nمبلغ: '+receipt.amount+'\nوضعیت: '+receipt.status;
+  box.hidden=false;
  });
 })();
 </script>_blank');
