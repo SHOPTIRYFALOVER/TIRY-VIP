@@ -151,7 +151,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="item"><strong>واکنش متنوع</strong><div class="price">۷۵٬۰۰۰ تومان / ۱۰۰۰ عدد</div><small>حداقل 100، حداکثر 100,000</small></div>
   <div class="item"><strong>تعامل</strong><div class="price">۹۵٬۰۰۰ تومان / ۱۰۰۰ عدد</div><small>حداقل 100، حداکثر 100,000</small></div>
  </div></div>
-<section id="royal-home-card-number" style="padding:24px 6%;text-align:center">
+
+
+</section>
+
+<section class="order-wrap" id="order">
+ <div class="section-title"><h2>ثبت درخواست سفارش</h2><p>اطلاعات سفارش را وارد کنید تا متن آماده برای پشتیبانی ساخته شود.</p></div>
+ <form class="order" id="orderForm">
+  <label>پلتفرم</label>
+  <select id="platform"><option>روبیکا</option><option>اینستاگرام</option><option>تلگرام</option><option>بله</option></select>
+  <label>نام سرویس</label><select id="service" required><option value="">انتخاب سرویس</option></select>
+  <label>تعداد یا مدت سرویس</label><input id="quantity" required placeholder="مثلاً ۱۰۰۰">
+  <label>لینک صفحه، کانال یا پست</label><input id="target" required placeholder="لینک یا آیدی مقصد">
+  <label>نام مشتری (اختیاری)</label><input id="customer" placeholder="نام شما">
+  <label>آیدی تلگرام یا روبیکا برای ارتباط</label><input id="contact" required placeholder="@username">
+  <label>توضیحات تکمیلی (اختیاری)</label><textarea id="details" placeholder="توضیحات سفارش"></textarea>
+  <div class="total" id="priceEstimate" aria-live="polite">برای مشاهده قیمت، سرویس و تعداد را انتخاب کنید.</div>
+  <button class="btn" type="submit">آماده‌سازی و ارسال درخواست</button>
+
+  <section id="royal-home-card-number" style="padding:24px 6%;text-align:center">
  <div style="max-width:720px;margin:auto;padding:20px;background:#fff;border:1px solid #d8ad55;border-radius:16px">
   <h2 style="margin:0 0 12px;color:#101827;font-size:19px">💳 شماره کارت پرداخت</h2>
   <p dir="ltr" style="margin:0;color:#101827;font-size:22px;font-weight:900;letter-spacing:1px">
@@ -186,22 +204,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    </script>
  </div>
 </section>
-
-</section>
-
-<section class="order-wrap" id="order">
- <div class="section-title"><h2>ثبت درخواست سفارش</h2><p>اطلاعات سفارش را وارد کنید تا متن آماده برای پشتیبانی ساخته شود.</p></div>
- <form class="order" id="orderForm">
-  <label>پلتفرم</label>
-  <select id="platform"><option>روبیکا</option><option>اینستاگرام</option><option>تلگرام</option><option>بله</option></select>
-  <label>نام سرویس</label><select id="service" required><option value="">انتخاب سرویس</option></select>
-  <label>تعداد یا مدت سرویس</label><input id="quantity" required placeholder="مثلاً ۱۰۰۰">
-  <label>لینک صفحه، کانال یا پست</label><input id="target" required placeholder="لینک یا آیدی مقصد">
-  <label>نام مشتری (اختیاری)</label><input id="customer" placeholder="نام شما">
-  <label>آیدی تلگرام یا روبیکا برای ارتباط</label><input id="contact" required placeholder="@username">
-  <label>توضیحات تکمیلی (اختیاری)</label><textarea id="details" placeholder="توضیحات سفارش"></textarea>
-  <div class="total" id="priceEstimate" aria-live="polite">برای مشاهده قیمت، سرویس و تعداد را انتخاب کنید.</div>
-  <button class="btn" type="submit">آماده‌سازی و ارسال درخواست</button>
 
  </form>
 </section>
