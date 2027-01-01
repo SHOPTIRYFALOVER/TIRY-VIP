@@ -74,14 +74,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </section>
 
-<section id="royal-home-card-number" style="padding:24px 6%;text-align:center">
- <div style="max-width:720px;margin:auto;padding:20px;background:#fff;border:1px solid #d8ad55;border-radius:16px">
-  <h2 style="margin:0 0 12px;color:#101827;font-size:19px">💳 شماره کارت پرداخت</h2>
-  <p dir="ltr" style="margin:0;color:#101827;font-size:22px;font-weight:900;letter-spacing:1px">
-   <bdi>6219861817914848</bdi>
-  </p>
- </div>
-</section>
+
 
 <section class="catalog" id="prices">
  <div class="section-title"><h2>تعرفه خدمات ROYAL TIRY</h2><p>قیمت‌ها به تومان هستند؛ پیش از سفارش، جزئیات سرویس را با پشتیبانی بررسی کنید.</p></div>
@@ -158,6 +151,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="item"><strong>واکنش متنوع</strong><div class="price">۷۵٬۰۰۰ تومان / ۱۰۰۰ عدد</div><small>حداقل 100، حداکثر 100,000</small></div>
   <div class="item"><strong>تعامل</strong><div class="price">۹۵٬۰۰۰ تومان / ۱۰۰۰ عدد</div><small>حداقل 100، حداکثر 100,000</small></div>
  </div></div>
+<section id="royal-home-card-number" style="padding:24px 6%;text-align:center">
+ <div style="max-width:720px;margin:auto;padding:20px;background:#fff;border:1px solid #d8ad55;border-radius:16px">
+  <h2 style="margin:0 0 12px;color:#101827;font-size:19px">💳 شماره کارت پرداخت</h2>
+  <p dir="ltr" style="margin:0;color:#101827;font-size:22px;font-weight:900;letter-spacing:1px">
+   <bdi>6219861817914848</bdi>
+  </p>
+
+   <button type="button" onclick="copyRoyalCardNumber()" style="margin-top:16px;padding:11px 28px;background:#d8ad55;color:#101827;border:0;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer">📋 کپی شماره کارت</button>
+   <p id="royal-card-copy-status" aria-live="polite" style="margin:10px 0 0;color:#16803c;font-size:13px"></p>
+   <script>
+   async function copyRoyalCardNumber() {
+     const number = document.querySelector('#royal-home-card-number bdi').textContent.trim();
+     const status = document.getElementById('royal-card-copy-status');
+     try {
+       if (navigator.clipboard && window.isSecureContext) {
+         await navigator.clipboard.writeText(number);
+       } else {
+         const field = document.createElement('textarea');
+         field.value = number;
+         field.style.position = 'fixed';
+         field.style.opacity = '0';
+         document.body.appendChild(field);
+         field.select();
+         const copied = document.execCommand('copy');
+         field.remove();
+         if (!copied) throw new Error('copy failed');
+       }
+       status.textContent = 'شماره کارت کپی شد ✓';
+     } catch (e) {
+       status.textContent = 'کپی خودکار انجام نشد؛ شماره کارت را انتخاب و کپی کنید.';
+     }
+   }
+   </script>
+ </div>
+</section>
+
 </section>
 
 <section class="order-wrap" id="order">
