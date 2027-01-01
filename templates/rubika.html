@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات روبیکا | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="rubika-page">
+    <header class="simple-header">
+        <a href="{{ url_for('home') }}">👑 ROYAL TIRY</a>
+        <a href="{{ url_for('home') }}">🏠 صفحه اصلی</a>
+    </header>
+
+    <main class="rubika-container">
+        <div class="rubika-heading">
+            <div class="rubika-emoji">💜</div>
+            <h1>خدمات روبیکا</h1>
+            <p>✨ خدمات موردنظرت را انتخاب کن و از امکانات ROYAL TIRY استفاده کن.</p>
+        </div>
+
+        <a class="rubika-category" href="{{ url_for('rubika_fake_members') }}">
+            <span class="category-emoji">👥</span>
+            <span class="category-info">
+                <strong>ممبر فیک کانال</strong>
+                <small>🚀 افزایش تعداد اعضای کانال روبیکا</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="rubika-category" href="{{ url_for('rubika_active_members') }}">
+            <span class="category-emoji">💎</span>
+            <span class="category-info">
+                <strong>ممبر فعال روبیکا</strong>
+                <small>🌟 ممبر VIP، طلایی و اقتصادی کانال</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="rubika-category popup-category" href="{{ url_for('rubika_popup_channel') }}">
+            <span class="category-emoji">🚀</span>
+            <span class="category-info">
+                <strong>ممبر پاپ‌آپ کانال</strong>
+                <small>🎯 تبلیغات هدفمند و جذب مشتری بالقوه</small>
+                <small>💰 تعرفه: 1,700,000 تومان</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+
+        <a class="rubika-category" href="{{ url_for('rubino_100k_followers') }}">
+            <span class="category-emoji">💜</span>
+            <span class="category-info">
+                <strong>پکیج 100K فالوور پیج روبینو</strong>
+                <small>🚀 ویژه پیج‌های تازه‌تأسیس برای افزایش آمار</small>
+                <small>👥 تعداد: 100,000 | 💰 قیمت: 1,900,000 تومان</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="rubika-category" href="{{ url_for('rubino_fake_followers') }}">
+            <span class="category-emoji">👤</span>
+            <span class="category-info">
+                <strong>فالوور فیک پیج روبینو</strong>
+                <small>✨ فالوورهای غیرفعال دارای پروفایل و نام</small>
+                <small>👥 تعداد: 1,000 | 💰 قیمت: 35,000 تومان</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="rubika-category" href="{{ url_for('rubino_active_followers') }}">
+            <span class="category-emoji">💎</span>
+            <span class="category-info">
+                <strong>فالوور فعال پیج روبینو</strong>
+                <small>🔥 فالوورهای باکیفیت و فعال؛ افزایش شانس حضور در اکسپلور روبیکا</small>
+                <small>👥 تعداد: 1,000 | 💰 قیمت: 75,000 تومان</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="rubika-category" href="{{ url_for('rubino_post_engagement') }}">
+            <span class="category-emoji">❤️</span>
+            <span class="category-info">
+                <strong>لایک و بازدید پست پیج روبینو</strong>
+                <small>🔥 افزایش لایک و بازدید پست؛ پیج حتماً باید عمومی باشد.</small>
+                <small>👥 تعداد پیش‌فرض: 1,000 | 💰 قیمت هر 1,000: 25,000 تومان</small>
+                <small>📌 حداقل: 100 | حداکثر: 50,000</small>
+            </span>
+            <span class="category-arrow">←</span>
+        </a>
+
+        <a class="back-link" href="{{ url_for('home') }}">🔙 بازگشت به صفحه اصلی</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROYAL TIRY | فروشگاه ممبر و فالوور رویال تیری</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% if not session.get('customer_id') %}guest-home{% endif %}">
+
+<header class="header">
+    <div class="logo">👑 ROYAL <span>TIRY</span></div>
+    <div class="header-links">
+        <a href="#home">خانه</a>
+        <a href="#services">خدمات</a>
+        <a href="#about">درباره ما</a>
+    </div>
+    {% if session.get("customer_id") %}
+        <div class="account-menu">
+            <span class="account-name">👤 {{ session.get("customer_name") }}</span>
+            <a class="my-orders-link" href="{{ url_for('customer_orders') }}">سفارش‌های من</a>
+            <form method="POST" action="{{ url_for('customer_logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ session.get('customer_csrf_token', '') }}">
+                <button class="logout-btn" type="submit">خروج</button>
+            </form>
+        </div>
+    {% else %}
+        <a class="login" href="{{ url_for('customer_login') }}">ورود / ثبت‌نام</a>
+    {% endif %}
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="tag">💎 فروشگاه رسمی رویال تیری</div>
+            <h1>قدرت کسب‌وکار دیجیتال<br><span>با ROYAL TIRY</span></h1>
+            <p>فروشگاه خدمات الکترونیک، ممبر و فالوور ROYAL TIRY؛ ارائه خدمات روبیکا، اینستاگرام، تلگرام و بله.</p>
+            <a href="#services" class="main-btn">مشاهده خدمات ←</a>
+        </div>
+        <div class="hero-icon">👑</div>
+    </section>
+
+
+<section class="services" id="services">
+        <h2>خدمات فروشگاه</h2>
+        <p class="subtitle">خدمات موردنظرت رو انتخاب کن</p>
+
+        <div class="cards">
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="{{ url_for('static', filename='images/rubika.png') }}" alt="Rubika">
+                </div>
+                <h3>خدمات روبیکا</h3>
+                <p>ممبر، تبلیغات، بازدید و خدمات روبینو</p>
+                <a href="{{ url_for('rubika_services') }}">مشاهده خدمات</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><img src="{{ url_for('static', filename='images/instagram.svg') }}" alt="Instagram"></div>
+                <h3>خدمات اینستاگرام</h3>
+                <p>فالوور، لایک، ویو و خدمات پیج</p>
+                <a href="{{ url_for('instagram_services') }}">مشاهده خدمات</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <img src="{{ url_for('static', filename='images/telegram.svg') }}" alt="Telegram">
+                </div>
+                <h3>خدمات تلگرام</h3>
+                <p>ممبر، تبلیغات و خدمات کانال و گروه</p>
+                <a href="{{ url_for('telegram_services') }}">مشاهده خدمات</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><img src="{{ url_for('static', filename='images/bale.svg') }}" alt="Bale"></div>
+                <h3>خدمات بله</h3>
+                <p>خدمات و سفارش‌های پیام‌رسان بله</p>
+                <a href="{{ url_for('bale_services') }}">مشاهده خدمات</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <div class="wheel-entry">
+        <a href="{{ url_for('wheel_page') }}" class="main-btn">
+            🎁 ورود به گردونه شانس
+        </a>
+    </div>
+
+
+
+    
+
+    
+    <!-- ROYAL_TIRY_CONTACTS -->
+    <section class="royal-contact-section" aria-label="راه‌های ارتباط با رویال تیری">
+        <h2>ارتباط با ROYAL TIRY</h2>
+        <p>برای مشاوره، راهنمایی و پشتیبانی از راه‌های زیر با ما در ارتباط باش.</p>
+        <div class="royal-contact-grid">
+            <a class="royal-contact-btn contact-phone" href="tel:09025149622">
+                <strong>☎️ پشتیبانی ۲۴ ساعته</strong>
+                <span>09025149622</span>
+            </a>
+            <a class="royal-contact-btn contact-rubika" href="https://rubika.ir/ADMIN_TIRY" target="_blank" rel="noopener">
+                <strong>💬 پشتیبانی روبیکا</strong>
+                <span>@ADMIN_TIRY</span>
+            </a>
+            <a class="royal-contact-btn contact-instagram" href="https://instagram.com/fatishopred" target="_blank" rel="noopener">
+                <strong>📸 مشاوره و راهنمایی از خدمات پیج اینستا</strong>
+                <span>@fatishopred</span>
+            </a>
+            <a class="royal-contact-btn contact-telegram" href="https://t.me/FALOVERTIRI" target="_blank" rel="noopener">
+                <strong>📢 کانال رسمی تلگرام</strong>
+                <span>@FALOVERTIRI</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>چرا ROYAL TIRY؟</h2>
+        <div class="features">
+            <div>⚡ ثبت سفارش آسان</div>
+            <div>🛡️ بررسی و پیگیری سفارش</div>
+            <div>💳 پرداخت کارت‌به‌کارت</div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="logo">👑 ROYAL TIRY 💎</div>
+    <p>تجربه‌ای متفاوت در خدمات دیجیتال</p>
+    <small>© تمامی حقوق محفوظ است.</small>
+</footer>
+
+
+
+
+</body>
+</html>

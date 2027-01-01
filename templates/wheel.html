@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گردونه شانس | ROYAL TIRY</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="header">
+<div class="logo">👑 ROYAL <span>TIRY</span></div>
+<div class="header-links"><a href="{{ url_for('home') }}">خانه</a></div>
+{% if session.get("customer_id") %}
+<div class="account-menu">
+<span class="account-name">👤 {{ session.get("customer_name") }}</span>
+<a class="my-orders-link" href="{{ url_for('customer_orders') }}">سفارش‌های من</a>
+</div>
+{% else %}
+<a class="login" href="{{ url_for('customer_login', next='/wheel') }}">ورود / ثبت‌نام</a>
+{% endif %}
+</header>
+<main class="wheel-page">
+<a class="wheel-back-link" href="{{ url_for('home') }}">← بازگشت به صفحه اصلی</a>
+    <section class="wheel-section" id="wheel"
+        data-remaining="{{ wheel_remaining }}"
+        data-extra-spins="{{ wheel_extra_spins }}"
+        data-logged-in="{{ '1' if session.get('customer_id') else '0' }}"
+        data-csrf="{{ session.get('customer_csrf_token', '') }}">
+        <div class="wheel-heading">
+            <span class="wheel-tag">🎁 جایزه ویژه ROYAL TIRY</span>
+            <h2>گردونه شانس</h2>
+            <p>بچرخون و جایزه‌ات رو برنده شو!</p>
+            {% if session.get("customer_id") %}
+                <div class="wheel-wallet">💰 موجودی کیف پول: <strong id="wheel-wallet">{{ "{:,}".format(wallet_balance) }}</strong> تومان</div>
+            {% else %}
+                <div class="wheel-wallet">برای دریافت جایزه، ابتدا وارد حساب شو یا ثبت‌نام کن.</div>
+            {% endif %}
+        </div>
+
+        <div class="wheel-timer" id="wheel-timer">⏳ در حال بررسی زمان چرخش...</div>
+        <div class="wheel-wait-message" id="wheel-wait-message" hidden>
+            برای چرخش رایگان بعدی، تا فردا منتظر بمونید.
+        </div>
+
+        <div class="wheel-wrap">
+            <div class="wheel-pointer">▼</div>
+            <div class="wheel-disc" id="wheel-disc">
+                {% for prize in wheel_prizes %}
+                    <span class="wheel-label" style="--i: {{ loop.index0 }}; --angle: {{ loop.index0 * 36 + 18 }}deg">{{ prize.label }}</span>
+                {% endfor %}
+                <div class="wheel-center">👑</div>
+            </div>
+        </div>
+
+        <div class="wheel-extra" id="wheel-extra">
+            {% if session.get("customer_id") and wheel_extra_spins > 0 %}
+                🎟️ شانس اضافه: {{ wheel_extra_spins }}
+            {% endif %}
+        </div>
+
+        <button type="button" class="wheel-spin-btn" id="wheel-spin-btn">
+            {% if session.get("customer_id") %}چرخاندن گردونه{% else %}ورود / ثبت‌نام برای چرخش{% endif %}
+        </button>
+        <div class="wheel-result" id="wheel-result" aria-live="polite"></div>
+
+        {% if not session.get("customer_id") %}
+            <div class="wheel-auth-links">
+                <a href="{{ url_for('customer_register', next='/wheel') }}">ثبت‌نام</a>
+                <span> | </span>
+                <a href="{{ url_for('customer_login', next='/wheel') }}">ورود به حساب</a>
+            </div>
+        {% endif %}
+    </section>
+</main>
+<footer><div class="logo">👑 ROYAL TIRY 💎</div></footer>
+<script>
+(() => {
+    const section = document.getElementById("wheel");
+    if (!section) return;
+
+    const disc = document.getElementById("wheel-disc");
+    const button = document.getElementById("wheel-spin-btn");
+    const timer = document.getElementById("wheel-timer");
+    const waitMessage = document.getElementById("wheel-wait-message");
+    const result = document.getElementById("wheel-result");
+    const extraBox = document.getElementById("wheel-extra");
+    const loggedIn = section.dataset.loggedIn === "1";
+    let remaining = Math.max(0, Number(section.dataset.remaining || 0));
+    let extraSpins = Math.max(0, Number(section.dataset.extraSpins || 0));
+    let spinning = false;
+    let totalRotation = 0;
+
+    const formatTime = seconds => {
+        const h = Math.floor(seconds / 3600);
+        const m = Math.floor((seconds % 3600) / 60);
+        const s = seconds % 60;
+        return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+    };
+
+    function refreshState() {
+        if (spinning) {
+            timer.hidden = true;
+            button.disabled = true;
+            button.textContent = "🎡 گردونه در حال چرخش...";
+            return;
+        }
+
+        timer.hidden = false;
+
+        if (!loggedIn) {
+            timer.textContent = "🎁 برای چرخاندن گردونه وارد حساب شو.";
+            button.disabled = false;
+            button.textContent = "ورود / ثبت‌نام برای چرخش";
+            return;
+        }
+
+        waitMessage.hidden = remaining <= 0;
+
+        if (remaining > 0) {
+            timer.textContent = "⏳ زمان باقی‌مانده تا چرخش رایگان: " + formatTime(remaining);
+        } else {
+            timer.textContent = "🎉 فرصت چرخش رایگان آماده است!";
+        }
+
+        if (extraSpins > 0) {
+            extraBox.textContent = "🎟️ شانس اضافه: " + extraSpins;
+        } else {
+            extraBox.textContent = "";
+        }
+
+        button.disabled = spinning || (remaining > 0 && extraSpins <= 0);
+        button.textContent = remaining > 0 && extraSpins > 0
+            ? "استفاده از شانس اضافه"
+            : remaining > 0
+                ? "تا چرخش بعدی"
+                : "چرخاندن گردونه";
+    }
+
+    refreshState();
+    setInterval(() => {
+        if (remaining > 0) remaining--;
+        refreshState();
+    }, 1000);
+
+    button.addEventListener("click", async () => {
+        if (!loggedIn) {
+            window.location.href = "/register?next=/wheel";
+            return;
+        }
+        if (spinning || (remaining > 0 && extraSpins <= 0)) return;
+
+        spinning = true;
+        timer.hidden = true;
+        button.disabled = true;
+        button.textContent = "🎡 گردونه در حال چرخش...";
+        result.textContent = "🎡 گردونه در حال چرخش است...";
+        result.className = "wheel-result";
+
+        try {
+            const response = await fetch("/wheel/spin", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-Token": section.dataset.csrf,
+                    "Accept": "application/json"
+                }
+            });
+            const data = await response.json();
+
+            if (data.login_required) {
+                window.location.href = data.register_url || "/register?next=/wheel";
+                return;
+            }
+
+            if (!response.ok || !data.success) {
+                if (data.remaining !== undefined) remaining = data.remaining;
+                result.textContent = data.message || "امکان چرخش وجود ندارد.";
+                result.className = "wheel-result wheel-error";
+                spinning = false;
+                refreshState();
+                return;
+            }
+
+            if (data.spin_type === "daily") remaining = data.remaining;
+            extraSpins = data.extra_spins;
+
+            const targetAngle = (360 - (data.index * 36 + 18)) % 360;
+            const currentAngle = totalRotation % 360;
+            const delta = (targetAngle - currentAngle + 360) % 360;
+            totalRotation += 360 * 5 + delta;
+            disc.style.transform = "rotate(" + totalRotation + "deg)";
+
+            setTimeout(() => {
+                let message = data.emoji + " تبریک! جایزه شما: " + data.label;
+                if (data.amount > 0) {
+                    message += " 🎉 مبلغ به کیف پول شما اضافه شد.";
+                } else if (data.extra_awarded > 0) {
+                    message += " یک چرخش اضافه به شما تعلق گرفت!";
+                } else if (data.index === 3 || data.index === 8) {
+                    message += " این بار شانست نگرفت؛ دفعه بعد موفق می‌شی!";
+                }
+                result.textContent = message;
+                result.className = "wheel-result wheel-success";
+
+                const wallet = document.getElementById("wheel-wallet");
+                if (wallet) wallet.textContent = Number(data.wallet_balance).toLocaleString("en-US");
+
+                spinning = false;
+                refreshState();
+            }, 6700);
+
+        } catch (error) {
+            result.textContent = "ارتباط برقرار نشد؛ دوباره تلاش کن.";
+            result.className = "wheel-result wheel-error";
+            spinning = false;
+            refreshState();
+        }
+    });
+})();
+</script>
+</body>
+</html>

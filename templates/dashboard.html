@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>پنل کاربری | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+.dashboard-rubika-services { margin-top:22px; padding:18px; border:1px solid #c8e8ff; border-radius:18px; background:#f5fbff; }
+.dashboard-rubika-services h3 { margin:0 0 8px; color:#1676b8; }
+.dashboard-rubika-services > p { margin:0 0 16px; color:#587184; font-size:13px; }
+.dashboard-rubika-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dashboard-rubika-grid a { display:flex; flex-direction:column; gap:7px; padding:15px; border:1px solid #d5ecfb; border-radius:14px; background:#fff; color:#174b70; text-decoration:none; }
+.dashboard-rubika-grid a strong { font-size:14px; }
+.dashboard-rubika-grid a span { color:#668397; font-size:12px; }
+.tg-menu-disabled { display:flex; flex-direction:column; gap:7px; padding:15px; border:1px dashed #cbdde8; border-radius:14px; background:#f7fafc; color:#71899a; }
+.tg-menu-disabled strong { font-size:14px; }
+.tg-menu-disabled span { font-size:12px; }
+
+@media(max-width:480px) { .dashboard-rubika-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body class="dashboard-page">
+
+<header class="dashboard-header">
+    <button class="dashboard-menu-btn" id="menuOpen" aria-label="باز کردن منو">☰</button>
+    <a class="dashboard-brand" href="{{ url_for('customer_dashboard') }}">👑 ROYAL TIRY</a>
+    <span class="dashboard-user-icon">👤</span>
+</header>
+
+<div class="dashboard-overlay" id="menuOverlay"></div>
+
+<aside class="dashboard-drawer" id="dashboardDrawer">
+    <div class="drawer-top">
+        <button id="menuClose" class="drawer-close" aria-label="بستن منو">×</button>
+        <div class="drawer-avatar">👤</div>
+        <h3>{{ user["username"] or user["full_name"] or "کاربر ROYAL TIRY" }}</h3>
+        <p>{{ user["email"] or "—" }}</p>
+        <div class="drawer-wallet">
+            <span>موجودی کیف پول</span>
+            <strong>{{ "{:,}".format(user["wallet_balance"]) }} تومان</strong>
+        </div>
+    </div>
+
+    <nav class="drawer-links">
+        <a href="#profile">👤 پروفایل کاربر</a>
+        <a href="{{ url_for("wallet_history") }}">💰 موجودی و تاریخچه کیف پول</a>
+        <a href="{{ url_for('wheel_page') }}">🎁 گردونه شانس</a>
+        <a href="{{ url_for('customer_orders') }}">📦 سفارش‌های ثبت‌شده</a>
+    </nav>
+
+    <form method="POST" action="{{ url_for('customer_logout') }}" class="drawer-logout">
+        <input type="hidden" name="csrf_token" value="{{ session.get('customer_csrf_token', '') }}">
+        <button type="submit">خروج از حساب</button>
+    </form>
+</aside>
+
+<main class="dashboard-main">
+    <section class="dashboard-welcome">
+        <span class="dashboard-crown">👑</span>
+        <h1>خوش آمدی {{ user["username"] or user["full_name"] or "کاربر ROYAL TIRY" }}</h1>
+        <p>به پنل خدمات ROYAL TIRY خوش آمدی</p>
+    </section>
+
+    <section class="dashboard-services">
+        <h2>انتخاب خدمات</h2>
+        <p>پلتفرم موردنظرت را انتخاب کن</p>
+
+        <div class="dashboard-grid">
+            <button class="dashboard-service" data-platform="instagram">
+                <img class="dashboard-platform-logo" src="{{ url_for('static', filename='images/instagram.svg') }}" alt="Instagram" loading="lazy"><strong>اینستاگرام</strong>
+            </button>
+            <button class="dashboard-service" data-platform="telegram">
+                <img class="dashboard-platform-logo" src="{{ url_for('static', filename='images/telegram.svg') }}" alt="Telegram" loading="lazy"><strong>تلگرام</strong>
+            </button>
+            <button class="dashboard-service" data-platform="rubika">
+                <img class="dashboard-platform-logo" src="{{ url_for('static', filename='images/rubika.png') }}" alt="Rubika" loading="lazy"><strong>روبیکا</strong>
+            </button>
+            <button class="dashboard-service" data-platform="bale">
+                <img class="dashboard-platform-logo" src="{{ url_for('static', filename='images/bale.svg') }}" alt="Bale" loading="lazy"><strong>بله</strong>
+            </button>
+            <button class="dashboard-service" data-platform="bot">
+                <span>🤖</span><strong>خرید ربات مدیریت و فروشگاهی</strong>
+            </button>
+        </div>
+
+        <div class="dashboard-service-placeholder" id="servicePlaceholder" hidden>
+            <span>✨</span>
+            <p>خدمات این بخش در مرحله بعد اضافه می‌شود.</p>
+        </div>
+
+        <section class="dashboard-rubika-services" id="rubikaServices" hidden>
+            <h3>💜 خدمات روبیکا</h3>
+            <p>خدمت موردنظرت را انتخاب کن.</p>
+            <div class="dashboard-rubika-grid">
+                <a href="{{ url_for('rubika_fake_members', from_dashboard=1) }}"><strong>👥 ممبر فیک کانال</strong><span>انتخاب گارانتی و تعداد</span></a>
+                <a href="{{ url_for('rubika_active_members', from_dashboard=1) }}"><strong>💎 ممبر فعال روبیکا</strong><span>VIP، طلایی و اقتصادی</span></a>
+                <a href="{{ url_for('rubika_popup_channel', from_dashboard=1) }}"><strong>📢 ممبر پاپ‌آپ کانال</strong><span>1,700,000 تومان</span></a>
+                <a href="{{ url_for('rubino_100k_followers', from_dashboard=1) }}"><strong>🚀 پکیج 100K فالوور روبینو</strong><span>100,000 عدد - 1,900,000 تومان</span></a>
+                <a href="{{ url_for('rubino_fake_followers', from_dashboard=1) }}"><strong>👤 فالوور فیک روبینو</strong><span>1,000 عدد - 35,000 تومان</span></a>
+                <a href="{{ url_for('rubino_active_followers', from_dashboard=1) }}"><strong>🌟 فالوور فعال روبینو</strong><span>1,000 عدد - 75,000 تومان</span></a>
+                <a href="{{ url_for('rubino_post_engagement', from_dashboard=1) }}"><strong>❤️ لایک و بازدید پست</strong><span>هر 1,000 عدد - 25,000 تومان</span></a>
+            </div>
+        </section>
+
+        <section class="dashboard-rubika-services" id="instagramServices" hidden>
+            <h3>📸 خدمات اینستاگرام</h3>
+            <p>خدمت موردنظرت را انتخاب کن.</p>
+            <div class="dashboard-rubika-grid">
+                <a href="{{ url_for('instagram_services', service_group='iranian') }}">
+                    <strong>🇮🇷 فالوور ایرانی</strong>
+                    <span>انتخاب از میان 5 پلن ویژه</span>
+                </a>
+                <a href="{{ url_for('instagram_services', service_group='fake') }}">
+                    <strong>👤 فالوور فیک ایرانی</strong>
+                    <span>320,000 تومان برای هر 1,000</span>
+                </a>
+                <a href="{{ url_for('instagram_services', service_group='foreign') }}">
+                    <strong>🌍 فالوور خارجی</strong>
+                    <span>خارجی، اروپایی و هندی</span>
+                </a>
+                <a href="{{ url_for('instagram_services', service_group='engagement') }}">
+                    <strong>❤️ تعامل پست و ریلز</strong>
+                    <span>لایک، بازدید و اشتراک‌گذاری</span>
+                </a>
+                <a href="{{ url_for('instagram_services', service_group='story') }}">
+                    <strong>📱 بازدید استوری</strong>
+                    <span>ایرانی و خارجی</span>
+                </a>
+                <a href="{{ url_for('instagram_services', service_group='robot') }}">
+                    <strong>🤖 ربات مدیریت پیج اینستاگرام</strong>
+                    <span>👑 مدیریت دائمی - 45,000,000 تومان</span>
+                    <span>💎 مدیریت ۱ ماهه - 4,000,000 تومان</span>
+                </a>
+            </div>
+
+        </section>
+
+        <section class="dashboard-rubika-services" id="telegramServices" hidden>
+            <h3>
+                <img src="{{ url_for('static', filename='images/telegram.svg') }}"
+                     alt="Telegram" width="27" height="27"
+                     style="vertical-align:middle;object-fit:contain">
+                خدمات تلگرام
+            </h3>
+            <p>خدمت موردنظرت را انتخاب کن.</p>
+            <div class="dashboard-rubika-grid">
+                <a href="{{ url_for('telegram_services', service_group='iranian') }}">
+                    <strong>🇮🇷 ممبر کانال ایرانی</strong>
+                    <span>کسب‌وکاری، پروکسی‌دار و آپلودری</span>
+                </a>
+                <a href="{{ url_for('telegram_services', service_group='premium') }}">
+                    <strong>💎 ممبر کانال پریمیوم</strong>
+                    <span>ضمانت ۱۲ ماهه، ۱ ماهه و ۱ هفته‌ای</span>
+                </a>
+                <a href="{{ url_for('telegram_services', service_group='hidden') }}">
+                    <strong>🕶️ ممبر کانال هیدن</strong>
+                    <span>دو پلن ایرانی 100K</span>
+                </a>
+                <a href="{{ url_for('telegram_services', service_group='forced') }}">
+                    <strong>➕ ممبر کانال اد اجباری</strong>
+                    <span>ممبر ایرانی</span>
+                </a>
+                <a href="{{ url_for('telegram_services', service_group='fake') }}">
+                    <strong>👤 ممبر کانال فیک</strong>
+                    <span>ضمانت دائمی، ۶ ماهه و ۱ ماهه</span>
+                </a>
+                <a href="{{ url_for('telegram_services', service_group='views') }}">
+                    <strong>👁️ بازدید پست و کانال</strong>
+                    <span>بازدید پست تکی تا ۱۰۰ پست آخر</span>
+                </a>
+                <div class="tg-menu-disabled">
+                    <strong>📢 تبلیغات گروه‌به‌گروه</strong>
+                    <span>به‌زودی فعال می‌شود</span>
+                </div>
+                <div class="tg-menu-disabled">
+                    <strong>❤️ ری‌اکشن و واکنش پست</strong>
+                    <span>به‌زودی فعال می‌شود</span>
+                </div>
+                <div class="tg-menu-disabled">
+                    <strong>🤖 ربات و خدمات مدیریتی کانال</strong>
+                    <span>به‌زودی فعال می‌شود</span>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="dashboard-rubika-services" id="baleServices" hidden>
+            <h3>
+                <img src="{{ url_for('static', filename='images/bale.svg') }}"
+                     alt="Bale" width="27" height="27"
+                     style="vertical-align:middle;object-fit:contain">
+                خدمات بله
+            </h3>
+            <p>خدمت موردنظرت را انتخاب کن.</p>
+            <div class="dashboard-rubika-grid">
+                <a href="{{ url_for('bale_services', service_group='active_channel') }}">
+                    <strong>👥 ممبر فعال کانال</strong>
+                    <span>کسب‌وکاری، VIP، طلایی و اقتصادی</span>
+                </a>
+                <a href="{{ url_for('bale_services', service_group='fake') }}">
+                    <strong>👤 ممبر فیک کانال</strong>
+                    <span>ضمانت ۱ ماهه، ۶ ماهه و دائمی</span>
+                </a>
+                <a href="{{ url_for('bale_services', service_group='group') }}">
+                    <strong>👥 ممبر فعال گروه</strong>
+                    <span>افزایش اعضای گروه بله</span>
+                </a>
+                <a href="{{ url_for('bale_services', service_group='views') }}">
+                    <strong>👁️ بازدید پست و کانال</strong>
+                    <span>بازدید پست تکی تا ۵۰ پست آخر</span>
+                </a>
+                <a href="{{ url_for('bale_services', service_group='reactions') }}">
+                    <strong>❤️ واکنش و تعامل پست</strong>
+                    <span>واکنش مثبت، متنوع و افزایش تعامل</span>
+                </a>
+            </div>
+        </section>
+
+    </section>
+
+    <!-- ROYAL_TIRY_CONTACTS -->
+    <section class="royal-contact-section dashboard-contact-section" aria-label="راه‌های ارتباط با رویال تیری">
+        <h2>پشتیبانی و ارتباط با ما</h2>
+        <p>برای دریافت مشاوره و پیگیری سفارش با ما در ارتباط باش.</p>
+        <div class="royal-contact-grid">
+            <a class="royal-contact-btn contact-phone" href="tel:09025149622">
+                <strong>☎️ پشتیبانی ۲۴ ساعته</strong>
+                <span>09025149622</span>
+            </a>
+            <a class="royal-contact-btn contact-rubika" href="https://rubika.ir/ADMIN_TIRY" target="_blank" rel="noopener">
+                <strong>💬 پشتیبانی روبیکا</strong>
+                <span>@ADMIN_TIRY</span>
+            </a>
+            <a class="royal-contact-btn contact-instagram" href="https://instagram.com/fatishopred" target="_blank" rel="noopener">
+                <strong>📸 مشاوره و راهنمایی از خدمات پیج اینستا</strong>
+                <span>@fatishopred</span>
+            </a>
+            <a class="royal-contact-btn contact-telegram" href="https://t.me/FALOVERTIRI" target="_blank" rel="noopener">
+                <strong>📢 کانال رسمی تلگرام</strong>
+                <span>@FALOVERTIRI</span>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const drawer = document.getElementById("dashboardDrawer");
+const overlay = document.getElementById("menuOverlay");
+
+function openDrawer() {
+    drawer.classList.add("active");
+    overlay.classList.add("active");
+}
+function closeDrawer() {
+    drawer.classList.remove("active");
+    overlay.classList.remove("active");
+}
+
+document.getElementById("menuOpen").addEventListener("click", openDrawer);
+document.getElementById("menuClose").addEventListener("click", closeDrawer);
+overlay.addEventListener("click", closeDrawer);
+
+document.querySelectorAll(".dashboard-service").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".dashboard-service").forEach(item => {
+            item.classList.remove("selected");
+        });
+        button.classList.add("selected");
+
+        const platform = button.dataset.platform;
+        const placeholder = document.getElementById("servicePlaceholder");
+        const rubikaServices = document.getElementById("rubikaServices");
+        const instagramServices = document.getElementById("instagramServices");
+        const telegramServices = document.getElementById("telegramServices");
+        const baleServices = document.getElementById("baleServices");
+
+        placeholder.hidden = ["rubika", "instagram", "telegram", "bale"].includes(platform);
+        rubikaServices.hidden = platform !== "rubika";
+        instagramServices.hidden = platform !== "instagram";
+        telegramServices.hidden = platform !== "telegram";
+        baleServices.hidden = platform !== "bale";
+
+        const target = platform === "rubika" ? rubikaServices :
+                       platform === "instagram" ? instagramServices :
+                       platform === "telegram" ? telegramServices :
+                       platform === "bale" ? baleServices : placeholder;
+
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+});
+</script>
+
+</body>
+</html>

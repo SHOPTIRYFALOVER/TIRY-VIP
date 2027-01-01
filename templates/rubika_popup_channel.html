@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تبلیغات پاپ‌آپ | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="rubika-page">
+
+<header class="simple-header">
+    {% if dashboard_mode %}
+        <a href="{{ url_for('customer_dashboard') }}">👑 ROYAL TIRY</a>
+        <a href="{{ url_for('customer_dashboard') }}">🏠 داشبورد</a>
+    {% else %}
+        <a href="{{ url_for('home') }}">👑 ROYAL TIRY</a>
+        <a href="{{ url_for('rubika_services') }}">💜 خدمات روبیکا</a>
+    {% endif %}
+</header>
+
+<main class="rubika-container popup-page">
+
+    <section class="popup-hero">
+        <div class="popup-crown">👑</div>
+        <span class="popup-tag">ROYAL TIRY SPECIAL SERVICE</span>
+        <h1>🚀 تبلیغات پاپ‌آپ کانال</h1>
+        <p>✨ کانالت رو به مخاطبانی معرفی کن که به دنبال محصولات و خدمات تو هستند!</p>
+        <div class="popup-price">
+            <small>تعرفه اجرای کمپین تبلیغاتی</small>
+            <strong>1,700,000</strong>
+            <span>تومان</span>
+        </div>
+    </section>
+
+    <section class="popup-benefits">
+        <h2>🎯 چرا تبلیغات پاپ‌آپ؟</h2>
+        <article>
+            🎯 <strong>تبلیغات هدفمند</strong>
+            <p>معرفی کانال شما از طریق تبلیغات در کانال‌های متناسب با حوزه فعالیتتان.</p>
+        </article>
+        <article>
+            🛍️ <strong>جذب مشتری بالقوه</strong>
+            <p>ورود مخاطبانی که به موضوع کانال و محصولات شما علاقه‌مندند.</p>
+        </article>
+        <article>
+            🔎 <strong>کمک به دیده‌شدن در سرچ</strong>
+            <p>افزایش ورودی و شناخته‌شدن بیشتر کانال.</p>
+        </article>
+        <article>
+            📈 <strong>افزایش بازدید و تعامل</strong>
+            <p>فرصتی برای معرفی محصولات به مخاطبان جدید.</p>
+        </article>
+        <article>
+            💎 <strong>ظرفیت جذب 600 تا 1,400 ممبر</strong>
+            <p>میزان جذب به موضوع کانال، کیفیت محتوا و تناسب مخاطبان تبلیغات بستگی دارد.</p>
+        </article>
+    </section>
+
+    <section class="popup-sales">
+        <div>💰</div>
+        <h2>فرصتی برای افزایش فروش</h2>
+        <p>با ورود مخاطبان هدفمند، امکان رشد فروش محصولات و خدمات شما فراهم می‌شود. نتایج کمپین تضمینی نیست و به محصول، قیمت‌گذاری، محتوا و شرایط بازار بستگی دارد.</p>
+    </section>
+
+    {% if dashboard_mode %}
+
+        {% if order %}
+        <section class="order-result">
+            <div class="success-icon">✅</div>
+            <h2>سفارش با موفقیت ثبت شد</h2>
+            <p>سفارش شما ثبت شده و در انتظار پرداخت است.</p>
+
+            <div class="order-summary">
+                <p>🧾 کد سفارش: <bdi>{{ order.code }}</bdi></p>
+                <p>👤 نام مشتری: {{ order.name }}</p>
+                <p>🔗 لینک کانال: <bdi>{{ order.channel }}</bdi></p>
+                <p>📢 نوع خدمت: {{ order.plan }}</p>
+                <p>💰 مبلغ قابل پرداخت:
+                    <strong><bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</strong>
+                </p>
+            </div>
+
+            <div class="order-summary" style="margin-top:20px">
+    <p>💰 مبلغ کل سفارش:
+        <strong><bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</strong>
+    </p>
+    <p>👛 پرداخت از کیف پول:
+        <strong><bdi>{{ "{:,}".format(order.wallet_used) }}</bdi> تومان</strong>
+    </p>
+    <p>💳 مانده قابل پرداخت:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+</div>
+
+{% if order.bank_due <= 0 %}
+<div class="order-summary" style="margin-top:20px">
+    <p>✅ پرداخت کامل سفارش از کیف پول انجام شد.</p>
+    <p>سفارش شما برای بررسی و انجام ثبت شده است.</p>
+</div>
+{% elif payment_config.get("card_number") and payment_config.get("card_holder") %}
+<div class="order-summary" style="margin-top:20px">
+    <h3>💳 پرداخت مانده سفارش</h3>
+    <p>مبلغ قابل واریز:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+    <p>شماره کارت:</p>
+    <p dir="ltr"><bdi>{{ payment_config["card_number"] }}</bdi></p>
+    <button type="button" class="copy-card-btn"
+            data-card-number='{{ payment_config["card_number"] }}'
+            onclick="copyRoyalTiryCardNumber(this)">📋 کپی شماره کارت</button>
+    <script>
+    async function copyRoyalTiryCardNumber(button) {
+        const card = button.dataset.cardNumber;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(card);
+            } else {
+                const field = document.createElement("textarea");
+                field.value = card;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand("copy");
+                field.remove();
+                if (!copied) throw new Error("Copy failed");
+            }
+            const original = button.textContent;
+            button.textContent = "✅ کپی شد";
+            setTimeout(() => button.textContent = original, 1800);
+        } catch (error) {
+            alert("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.");
+        }
+    }
+    </script>
+    <p>به نام: <strong>{{ payment_config["card_holder"] }}</strong></p>
+    <p>پس از واریز مبلغ باقی‌مانده، تصویر رسید را ارسال کن.</p>
+</div>
+<form class="order-form" method="POST"
+      action="{{ url_for('upload_payment_receipt', payment_token=order.payment_token) }}"
+      enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="receipt">تصویر رسید پرداخت (JPG / PNG / WEBP)</label>
+    <input id="receipt" type="file" name="receipt"
+           accept=".jpg,.jpeg,.png,.webp" required>
+    <button type="submit">📤 ارسال رسید پرداخت</button>
+</form>
+{% else %}
+<div class="order-summary" style="margin-top:20px">
+    <p>⏳ اطلاعات کارت‌به‌کارت هنوز تنظیم نشده است.</p>
+</div>
+{% endif %}
+
+        {% else %}
+            {% if error %}
+            <div class="order-error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <section class="popup-order">
+                <h2>📩 ثبت سفارش تبلیغات پاپ‌آپ</h2>
+                <p>اطلاعات کمپین تبلیغاتی خود را وارد کن.</p>
+
+                <form class="order-form" method="POST"
+                      action="{{ url_for('rubika_popup_channel', from_dashboard=1) }}"
+                      enctype="multipart/form-data">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                    <label for="channel_link">🔗 لینک کانال روبیکا</label>
+                    <input id="channel_link" name="channel_link" type="url"
+                           value="{{ draft.channel_link if draft else '' }}"
+                           placeholder="https://rubika.ir/YourChannel" required>
+
+                    <label for="ad_text">✍️ متن تبلیغاتی</label>
+                    <textarea id="ad_text" name="ad_text" maxlength="2000"
+                              rows="5" required
+                              placeholder="متن تبلیغاتی موردنظر خود را وارد کن...">{{ draft.ad_text if draft else '' }}</textarea>
+
+                    <label for="banner">🖼️ تصویر بنر تبلیغاتی (JPG / PNG / WEBP)</label>
+                    <input id="banner" name="banner" type="file"
+                           accept=".jpg,.jpeg,.png,.webp" required>
+                    <small>حداکثر حجم تصویر: 5 مگابایت</small>
+
+                    <label for="details">📝 توضیحات تکمیلی (اختیاری)</label>
+                    <textarea id="details" name="details" maxlength="1000"
+                              rows="3" placeholder="توضیحات دلخواه...">{{ draft.details if draft else '' }}</textarea>
+
+                    <div class="terms-box">
+                        <strong>📌 شرایط سفارش</strong>
+                        <p>شروع اجرای تبلیغات پس از بررسی سفارش و تأیید پرداخت انجام می‌شود. میزان بازدهی و جذب مخاطب تضمین‌شده نیست.</p>
+                        <label class="terms-check">
+                            <input type="checkbox" name="terms" value="yes" required>
+                            شرایط سفارش را مطالعه کردم و می‌پذیرم.
+                        </label>
+                    </div>
+
+                    <div class="calculated-price">
+                        💰 مبلغ نهایی:
+                        <strong>1,700,000</strong> تومان
+                    </div>
+
+                    <button type="submit" class="order-submit">✅ ثبت سفارش و ادامه پرداخت</button>
+                </form>
+            </section>
+        {% endif %}
+
+        <a class="back-link" href="{{ url_for('customer_dashboard') }}">🔙 بازگشت به داشبورد</a>
+
+    {% else %}
+
+        <section class="popup-order">
+            {% if error %}
+            <div class="order-error">⚠️ {{ error }}</div>
+            {% endif %}
+
+            <section class="popup-order">
+                <h2>📩 ثبت سفارش تبلیغات پاپ‌آپ</h2>
+                <p>اطلاعات کمپین را وارد کن؛ پس از ثبت‌نام می‌توانی تصویر بنر را بارگذاری کنی.</p>
+
+                <form class="order-form" method="POST"
+                      action="{{ url_for('rubika_popup_channel') }}">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                    <label for="channel_link">🔗 لینک کانال روبیکا</label>
+                    <input id="channel_link" name="channel_link" type="text"
+                           value="{{ draft.channel_link if draft else '' }}"
+                           placeholder="https://rubika.ir/YourChannel" required>
+
+                    <label for="ad_text">✍️ متن تبلیغاتی</label>
+                    <textarea id="ad_text" name="ad_text" maxlength="2000"
+                              rows="5" required
+                              placeholder="متن تبلیغاتی موردنظر خود را وارد کن...">{{ draft.ad_text if draft else '' }}</textarea>
+
+                    <label for="details">📝 توضیحات تکمیلی (اختیاری)</label>
+                    <textarea id="details" name="details" maxlength="1000"
+                              rows="3" placeholder="توضیحات دلخواه...">{{ draft.details if draft else '' }}</textarea>
+
+                    <div class="popup-send-item">
+                        🖼️ <strong>بنر تبلیغاتی</strong>
+                        <p>پس از ثبت‌نام، تصویر بنر را انتخاب و بارگذاری می‌کنی.</p>
+                    </div>
+
+                    <div class="terms-box">
+                        <strong>📌 شرایط سفارش</strong>
+                        <p>شروع اجرای تبلیغات پس از بررسی سفارش و تأیید پرداخت انجام می‌شود. میزان بازدهی و جذب مخاطب تضمین‌شده نیست.</p>
+                        <label class="terms-check">
+                            <input type="checkbox" name="terms" value="yes" required>
+                            شرایط سفارش را مطالعه کردم و می‌پذیرم.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="order-submit">✅ ادامه و ثبت‌نام</button>
+                </form>
+            </section>
+
+            <a class="back-link" href="{{ url_for('rubika_services') }}">🔙 بازگشت به خدمات روبیکا</a>
+
+    {% endif %}
+
+</main>
+</body>
+</html>

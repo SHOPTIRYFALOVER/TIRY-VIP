@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ممبر فعال روبیکا | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="rubika-page">
+<header class="simple-header">
+    <a href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('home') }}">👑 ROYAL TIRY</a>
+    <a href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">💜 {{ "بازگشت به داشبورد" if dashboard_mode else "خدمات روبیکا" }}</a>
+</header>
+
+<main class="rubika-container">
+    <div class="rubika-heading">
+        <div class="rubika-emoji">💎</div>
+        <h1>ممبر فعال روبیکا</h1>
+        <p>✨ با انتخاب پلن مناسب، کیفیت و اعتبار کانال خود را ارتقا بده.</p>
+    </div>
+
+    {% if order %}
+    <section class="order-result">
+        <div class="success-icon">✅</div>
+        <h2>سفارش با موفقیت ثبت شد</h2>
+
+        
+
+
+        <p>سفارش شما در سایت ذخیره شد و در انتظار مرحله پرداخت است.</p>
+        <div class="order-summary">
+            <p>🧾 کد سفارش: <bdi>{{ order.code }}</bdi></p>
+            <p>👤 نام: {{ order.name }}</p>
+            <p>🔗 کانال: <bdi>{{ order.channel }}</bdi></p>
+            <p>👥 تعداد: <bdi>{{ order.quantity }}</bdi></p>
+            <p>💎 پلن: {{ order.plan }}</p>
+            <p>💰 مبلغ: <bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</p>
+        </div>
+
+        <div class="order-summary" style="margin-top:20px">
+    <p>💰 مبلغ کل سفارش:
+        <strong><bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</strong>
+    </p>
+    <p>👛 پرداخت از کیف پول:
+        <strong><bdi>{{ "{:,}".format(order.wallet_used) }}</bdi> تومان</strong>
+    </p>
+    <p>💳 مانده قابل پرداخت:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+</div>
+
+{% if order.bank_due <= 0 %}
+<div class="order-summary" style="margin-top:20px">
+    <p>✅ پرداخت کامل سفارش از کیف پول انجام شد.</p>
+    <p>سفارش شما برای بررسی و انجام ثبت شده است.</p>
+</div>
+{% elif payment_config.get("card_number") and payment_config.get("card_holder") %}
+<div class="order-summary" style="margin-top:20px">
+    <h3>💳 پرداخت مانده سفارش</h3>
+    <p>مبلغ قابل واریز:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+    <p>شماره کارت:</p>
+    <p dir="ltr"><bdi>{{ payment_config["card_number"] }}</bdi></p>
+    <button type="button" class="copy-card-btn"
+            data-card-number='{{ payment_config["card_number"] }}'
+            onclick="copyRoyalTiryCardNumber(this)">📋 کپی شماره کارت</button>
+    <script>
+    async function copyRoyalTiryCardNumber(button) {
+        const card = button.dataset.cardNumber;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(card);
+            } else {
+                const field = document.createElement("textarea");
+                field.value = card;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand("copy");
+                field.remove();
+                if (!copied) throw new Error("Copy failed");
+            }
+            const original = button.textContent;
+            button.textContent = "✅ کپی شد";
+            setTimeout(() => button.textContent = original, 1800);
+        } catch (error) {
+            alert("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.");
+        }
+    }
+    </script>
+    <p>به نام: <strong>{{ payment_config["card_holder"] }}</strong></p>
+    <p>پس از واریز مبلغ باقی‌مانده، تصویر رسید را ارسال کن.</p>
+</div>
+<form class="order-form" method="POST"
+      action="{{ url_for('upload_payment_receipt', payment_token=order.payment_token) }}"
+      enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="receipt">تصویر رسید پرداخت (JPG / PNG / WEBP)</label>
+    <input id="receipt" type="file" name="receipt"
+           accept=".jpg,.jpeg,.png,.webp" required>
+    <button type="submit">📤 ارسال رسید پرداخت</button>
+</form>
+{% else %}
+<div class="order-summary" style="margin-top:20px">
+    <p>⏳ اطلاعات کارت‌به‌کارت هنوز تنظیم نشده است.</p>
+</div>
+{% endif %}
+        <a class="back-link" href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">🔙 {{ "بازگشت به داشبورد" if dashboard_mode else "بازگشت به خدمات روبیکا" }}</a>
+    </section>
+    {% else %}
+
+    {% if error %}
+    <div class="order-error">⚠️ {{ error }}</div>
+    {% endif %}
+{% if not is_logged_in %}
+<div class="order-error">
+برای ثبت نهایی سفارش، ابتدا ثبت‌نام کن و
+<bdi>50,000</bdi> تومان هدیه به کیف پول داشبورد بگیر.
+اطلاعات سفارش تو حفظ می‌شود.
+</div>
+{% elif draft %}
+<div class="order-summary">
+اطلاعات سفارش قبلی بازیابی شد؛ برای ثبت نهایی،
+سفارش را بررسی و دوباره تأیید کن.
+</div>
+{% endif %}
+
+
+    <form class="order-form" method="POST" action="{{ url_for('rubika_active_members', from_dashboard=1) if dashboard_mode else url_for('rubika_active_members') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>🛒 ثبت سفارش ممبر فعال</h2>
+
+        <label for="plan_code">💎 انتخاب پلن ممبر فعال</label>
+        <select id="plan_code" name="plan_code" required>
+            <option value="">انتخاب پلن</option>
+            <option value="vip">👑 VIP فول فعال - 980,000 تومان</option>
+            <option value="gold">🌟 طلایی - 430,000 تومان</option>
+            <option value="economy">⚡ اقتصادی (ریزش‌دار) - 125,000 تومان</option>
+        </select>
+
+
+<label for="channel_link">🔗 لینک یا آیدی کانال روبیکا</label>
+        <input id="channel_link" name="channel_link" type="text"
+               placeholder="@YourChannel یا https://rubika.ir/YourChannel"
+               maxlength="150" required>
+
+        <label>👥 تعداد ممبر</label>
+        <input type="number" value="1000" readonly>
+        <input type="hidden" name="quantity" value="1000">
+
+        <div class="calculated-price">
+            💰 مبلغ نهایی:
+            <strong id="total-price">0</strong>
+            تومان
+        </div>
+
+        <label for="details">📝 توضیحات اضافی (اختیاری)</label>
+        <textarea id="details" name="details" maxlength="1000"
+                  rows="4" placeholder="اگر توضیحی داری اینجا بنویس..."></textarea>
+
+        <div class="terms-box">
+            <strong>📌 شرایط سفارش</strong>
+            <p>ثبت سفارش به معنی پذیرش توضیحات پلن انتخابی است. شروع انجام سفارش پس از بررسی و تأیید پرداخت خواهد بود. نتایج سرویس ممکن است با توجه به شرایط و محتوای کانال متفاوت باشد.</p>
+            <label class="terms-check">
+                <input type="checkbox" name="terms" value="yes" required>
+                شرایط و توضیحات محصول را مطالعه کردم و می‌پذیرم.
+            </label>
+        </div>
+
+        <button type="submit" class="order-submit">✅ ثبت سفارش</button>
+    </form>
+
+    <section class="member-plans">
+        <article class="member-plan">
+            <div class="plan-emoji">👑</div>
+            <h2>ممبر VIP فول فعال کانال</h2>
+            <p>✨ اجرای تبلیغات ویژه توسط مجموعه فروشگاه ROYAL TIRY</p>
+            <p>🔍 ورود اعضا از طریق جست‌وجوی روبیکا</p>
+            <p>📉 ریزش بسیار کم</p>
+            <p>📊 کمک به بهبود عملکرد داشبورد و افزایش شانس دیده‌شدن کانال در جست‌وجو</p>
+            <div class="plan-price">👥 تعداد: <bdi>1,000</bdi></div>
+            <div class="plan-price">💰 قیمت: <bdi>980,000</bdi> تومان</div>
+        </article>
+
+        <article class="member-plan">
+            <div class="plan-emoji">🌟</div>
+            <h2>ممبر طلایی کانال</h2>
+            <p>💎 اعضای واقعی با کیفیت بالا و ریزش طبیعی، متناسب با محتوای کانال</p>
+            <p>👤 کیفیت بالای پروفایل اعضا</p>
+            <p>📈 امکان افزایش بازدید پست‌های کانال تا حدود ۶۰٪ طبق شرایط سرویس</p>
+            <div class="plan-price">👥 تعداد: <bdi>1,000</bdi></div>
+            <div class="plan-price">💰 قیمت: <bdi>430,000</bdi> تومان</div>
+        </article>
+
+        <article class="member-plan">
+            <div class="plan-emoji">⚡</div>
+            <h2>ممبر اقتصادی کانال (ریزش‌دار)</h2>
+            <p>💰 مقرون‌به‌صرفه‌ترین سرویس ممبر فعال روبیکا</p>
+            <p>👤 اعضای پروفایل‌دار با کیفیت مناسب</p>
+            <p>📊 افزایش تعداد اعضا و بهبود آمار داشبورد کانال</p>
+            <p>⚠️ احتمال ریزش در این پلن بیشتر از سایر پلن‌هاست.</p>
+            <div class="plan-price">👥 تعداد: <bdi>1,000</bdi></div>
+            <div class="plan-price">💰 قیمت: <bdi>125,000</bdi> تومان</div>
+        </article>
+    </section>
+
+    <a class="back-link" href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">🔙 {{ "بازگشت به داشبورد" if dashboard_mode else "بازگشت به خدمات روبیکا" }}</a>
+    {% endif %}
+</main>
+
+<script>
+const prices = {
+    "vip": 980000,
+    "gold": 430000,
+    "economy": 125000
+};
+const plan = document.getElementById("plan_code");
+const output = document.getElementById("total-price");
+
+function updatePrice() {
+    if (!plan || !output) return;
+    output.textContent = (prices[plan.value] || 0).toLocaleString("en-US");
+}
+if (plan) plan.addEventListener("change", updatePrice);
+updatePrice();
+</script>
+
+<script>
+(function () {
+    const draft = {{ (draft or {}) | tojson }};
+    if (!draft || draft.kind !== "active") return;
+
+    const plan = document.getElementById("plan_code");
+    const channel = document.getElementById("channel_link");
+    const quantity = document.getElementById("quantity");
+    const details = document.getElementById("details");
+
+    if (plan) {
+        plan.value = draft.plan_code || "";
+        plan.dispatchEvent(new Event("change"));
+    }
+    if (channel) channel.value = draft.channel_link || "";
+    if (quantity && draft.quantity) {
+        quantity.value = draft.quantity;
+        quantity.dispatchEvent(new Event("input"));
+    }
+    if (details) details.value = draft.details || "";
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1827 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: #080b14;
+    color: #fff;
+}
+
+.header {
+    min-height: 76px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101525;
+    border-bottom: 1px solid #252c40;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.logo span, .hero h1 span {
+    color: #e8b94f;
+}
+
+.header-links {
+    display: flex;
+    gap: 28px;
+}
+
+.header a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login {
+    border: 1px solid #d5a83f;
+    border-radius: 9px;
+    padding: 9px 16px;
+}
+
+.hero {
+    min-height: 390px;
+    padding: 70px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: radial-gradient(circle at 80% 30%, #26304b, #0b1020 65%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #e8b94f;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.8;
+}
+
+.hero p {
+    color: #b7bfd0;
+    margin: 15px 0 30px;
+    line-height: 2;
+}
+
+.main-btn {
+    display: inline-block;
+    background: linear-gradient(120deg, #f1ce75, #c18b27);
+    color: #17120a;
+    padding: 13px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.hero-icon {
+    font-size: 125px;
+    filter: drop-shadow(0 0 35px #d5a83f66);
+}
+
+.services, .about {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.services h2, .about h2 {
+    font-size: 28px;
+    color: #f0c65d;
+}
+
+.subtitle {
+    color: #9da7bb;
+    margin: 12px 0 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.service-card {
+    background: #131b2d;
+    border: 1px solid #29334b;
+    padding: 30px 20px;
+    border-radius: 17px;
+    transition: .2s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #d5a83f;
+}
+
+.service-icon {
+    font-size: 42px;
+}
+
+.service-card h3 {
+    margin: 15px 0;
+}
+
+.service-card p {
+    color: #aab4c8;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.service-card a {
+    color: #e8b94f;
+    text-decoration: none;
+}
+
+.about {
+    background: #101525;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    color: #dce1ed;
+}
+
+footer {
+    padding: 35px 15px;
+    text-align: center;
+    color: #9da7bb;
+    line-height: 2.2;
+}
+
+footer .logo {
+    color: #e8b94f;
+}
+
+@media (max-width: 650px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .features {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+/* نشان‌های پلتفرم‌ها */
+.platform-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.platform-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    background: #182238;
+    border: 1px solid #303d58;
+    border-radius: 12px;
+    color: #e8edf8;
+    font-size: 13px;
+}
+
+.platform-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.platform-mark img,
+.service-icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.instagram-mark {
+    background: #fff;
+}
+
+.telegram-mark {
+    background: #fff;
+}
+
+.rubika-mark {
+    background: #7654db;
+}
+
+.eitaa-mark {
+    background: #e85c32;
+}
+
+.bale-mark {
+    background: #168bd2;
+}
+
+.rubika-logo {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #7654db;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+@media (max-width: 500px) {
+    .platform-list {
+        gap: 8px;
+    }
+
+    .platform-item {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+}
+
+.platform-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.platform-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #182238;
+    border: 1px solid #303d58;
+    border-radius: 12px;
+}
+
+.platform-item img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.service-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+@media(max-width:500px) {
+    .platform-item {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ROYAL TIRY - Service platform logos */
+.service-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.service-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* ROYAL TIRY - Responsive service cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+
+
+/* ROYAL TIRY - Rubika service pages */
+.rubika-page {
+    background: #fff;
+    color: #20232b;
+    min-height: 100vh;
+}
+
+.simple-header {
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e8e8ed;
+    background: #fff;
+}
+
+.simple-header a {
+    color: #20232b;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.rubika-container {
+    width: min(900px, 92%);
+    margin: 45px auto;
+}
+
+.rubika-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.rubika-emoji {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.rubika-heading h1 {
+    color: #20232b;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.rubika-heading p {
+    color: #666;
+    line-height: 2;
+}
+
+.rubika-category {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin: 15px 0;
+    background: #fff;
+    border: 1px solid #e5e5ec;
+    border-radius: 15px;
+    color: #20232b;
+    text-decoration: none;
+    box-shadow: 0 5px 20px #00000008;
+    transition: .2s;
+}
+
+.rubika-category:hover {
+    border-color: #7654db;
+    transform: translateY(-3px);
+}
+
+.category-emoji {
+    font-size: 35px;
+}
+
+.category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.category-info strong {
+    font-size: 17px;
+}
+
+.category-info small {
+    color: #666;
+}
+
+.category-arrow {
+    font-size: 24px;
+    color: #7654db;
+}
+
+.member-plans {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.member-plan {
+    padding: 23px;
+    background: #fff;
+    border: 1px solid #e5e5ec;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.plan-emoji {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.member-plan h2 {
+    font-size: 18px;
+    color: #20232b;
+    margin-bottom: 15px;
+    line-height: 1.9;
+}
+
+.member-plan p {
+    color: #555;
+    line-height: 2;
+    margin: 7px 0;
+}
+
+.plan-detail, .plan-price {
+    margin-top: 13px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: #f6f5fb;
+    color: #29233d;
+    font-weight: 700;
+}
+
+.plan-price {
+    background: #f1edff;
+    color: #6342c3;
+}
+
+.plan-note {
+    margin: 25px 0;
+    color: #666;
+    line-height: 2;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: #6342c3;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media (min-width: 760px) {
+    .member-plans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .simple-header {
+        padding: 15px 5%;
+        font-size: 13px;
+    }
+
+    .rubika-container {
+        margin-top: 30px;
+    }
+
+    .member-plan {
+        padding: 18px;
+    }
+}
+
+/* ROYAL TIRY order form */
+.order-form {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e5e5ec;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000008;
+}
+.order-form h2 { margin: 0 0 22px; color: #29233d; }
+.order-form > label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: 700;
+    color: #333;
+}
+.order-form input[type="text"],
+.order-form input[type="number"],
+.order-form select,
+.order-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #dcdce5;
+    border-radius: 10px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+}
+.calculated-price {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #f1edff;
+    color: #5636ae;
+    font-weight: 700;
+}
+.calculated-price strong { font-size: 21px; }
+.terms-box {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #e5e0f4;
+    border-radius: 12px;
+    background: #faf9ff;
+    line-height: 2;
+}
+.terms-box p { color: #555; }
+.terms-check { display: flex; gap: 9px; align-items: center; }
+.order-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: 0;
+    border-radius: 12px;
+    background: #6846c6;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.order-error {
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 13px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #a22;
+}
+.order-result {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    text-align: center;
+}
+.success-icon { font-size: 42px; }
+.order-summary {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f7f6fb;
+    text-align: right;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+/* ROYAL TIRY - Customer authentication */
+.auth-container {
+    width: min(460px, 92%);
+    margin: 45px auto;
+}
+
+.auth-card {
+    background: #fff;
+    border: 1px solid #e8e8ed;
+    border-radius: 18px;
+    padding: 30px 25px;
+    box-shadow: 0 12px 35px #0000000d;
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #20232b;
+    font-size: 23px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #777;
+    margin: 10px 0 25px;
+}
+
+.auth-card label {
+    display: block;
+    color: #333;
+    font-weight: 700;
+    margin: 15px 0 7px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #c18b27;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 23px;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #f1ce75, #c18b27);
+    color: #17120a;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.auth-error {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #ffd1d1;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #666;
+    margin-top: 22px;
+}
+
+.auth-switch a {
+    color: #9a6b13;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+
+/* ROYAL TIRY - Home account menu */
+.account-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-name {
+    color: #e8b94f;
+    font-size: 13px;
+}
+
+.account-menu form {
+    margin: 0;
+}
+
+.logout-btn {
+    background: transparent;
+    border: 1px solid #d5a83f;
+    border-radius: 9px;
+    padding: 9px 16px;
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* ROYAL TIRY - Customer orders */
+.my-orders-page {
+    width: min(900px, 92%);
+    margin: 35px auto;
+    color: #f5f5f5;
+}
+.my-orders-page h1 {
+    color: #e8b94f;
+}
+.my-orders-list {
+    display: grid;
+    gap: 16px;
+    margin: 24px 0;
+}
+.my-order-card, .no-orders {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(213,168,63,.35);
+    border-radius: 14px;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+.my-order-card h3 {
+    color: #e8b94f;
+}
+.my-order-card a, .my-orders-link {
+    color: #e8b94f;
+}
+.back-home {
+    display: inline-block;
+    margin: 18px 0;
+    color: #e8b94f;
+}
+.my-orders-link {
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+/* ROYAL TIRY - Prize wheel */
+.wheel-section {
+    width: min(900px, 94%);
+    margin: 55px auto;
+    padding: 34px 18px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(145deg, #121b30, #080d19);
+    border: 1px solid rgba(232,185,79,.45);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(0,0,0,.25);
+}
+.wheel-heading h2 {
+    color: #e8b94f;
+    font-size: 30px;
+    margin: 12px 0 5px;
+}
+.wheel-heading p { color: #c5c9d4; }
+.wheel-tag { color: #e8b94f; font-weight: 800; }
+.wheel-wallet, .my-wallet-balance {
+    display: inline-block;
+    margin: 14px auto;
+    padding: 11px 18px;
+    color: #f5d98d;
+    background: rgba(232,185,79,.1);
+    border: 1px solid rgba(232,185,79,.35);
+    border-radius: 12px;
+}
+.wheel-timer {
+    width: auto;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    direction: rtl;
+}
+.wheel-wrap {
+    position: relative;
+    width: min(340px, 82vw);
+    aspect-ratio: 1;
+    margin: 35px auto 25px;
+}
+.wheel-pointer {
+    position: absolute;
+    z-index: 4;
+    top: -19px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 32px;
+    text-shadow: 0 2px 8px #000;
+}
+.wheel-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 8px solid #e8b94f;
+    border-radius: 50%;
+    background: conic-gradient(
+        #b53c43 0deg 36deg,
+        #244d83 36deg 72deg,
+        #23765e 72deg 108deg,
+        #73458e 108deg 144deg,
+        #a66a22 144deg 180deg,
+        #246d86 180deg 216deg,
+        #a13e68 216deg 252deg,
+        #455c9a 252deg 288deg,
+        #6d7130 288deg 324deg,
+        #9a4e31 324deg 360deg
+    );
+    box-shadow: 0 0 0 5px #5e4519, 0 12px 30px #0008;
+    transition: transform 6.5s cubic-bezier(.12,.72,.16,1);
+}
+.wheel-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 72px;
+    min-height: 28px;
+    margin-left: -36px;
+    margin-top: -14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 0 1px 3px #000;
+    transform: rotate(var(--angle)) translateY(-103px) rotate(calc(0deg - var(--angle)));
+    transform-origin: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.wheel-center {
+    position: absolute;
+    z-index: 2;
+    width: 66px;
+    height: 66px;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    background: #101729;
+    border: 4px solid #e8b94f;
+    border-radius: 50%;
+    font-size: 29px;
+    box-shadow: 0 2px 12px #0009;
+}
+.wheel-extra {
+    min-height: 24px;
+    color: #b8e6c9;
+    font-weight: 700;
+}
+.wheel-spin-btn {
+    display: block;
+    width: min(300px, 90%);
+    margin: 16px auto;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #f1ce75, #c18b27);
+    color: #17120a;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+.wheel-spin-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.wheel-result {
+    min-height: 28px;
+    margin: 18px auto 8px;
+    line-height: 2;
+    font-weight: 800;
+}
+.wheel-success { color: #9ce5b5; }
+.wheel-error { color: #ffaaa5; }
+.wheel-auth-links { margin-top: 15px; }
+.wheel-auth-links a { color: #e8b94f; font-weight: 800; }
+@media (max-width: 480px) {
+    .wheel-section { padding: 26px 10px; }
+    .wheel-heading h2 { font-size: 25px; }
+    .wheel-label {
+        width: 66px;
+        margin-left: -33px;
+        margin-top: -14px;
+        transform: rotate(var(--angle)) translateY(-96px) rotate(calc(0deg - var(--angle)));
+        font-size: 11px;
+        line-height: 1.25;
+    }
+}
+
+.wheel-timer[hidden] { display: none !important; }
+
+
+/* ROYAL TIRY - Popup Channel Service */
+.popup-category {
+    border-color: #e7c66d;
+    background: linear-gradient(110deg, #fffdf5, #fff7df);
+}
+.popup-category .category-arrow { color: #b8860b; }
+.popup-page { max-width: 850px; }
+.popup-hero {
+    text-align: center;
+    padding: 32px 22px;
+    border-radius: 24px;
+    color: #fff;
+    background: radial-gradient(circle at top, #59421b, #17131d 72%);
+    border: 1px solid #c9a64e;
+    box-shadow: 0 12px 35px #0002;
+}
+.popup-crown { font-size: 48px; }
+.popup-tag { color: #e9ce83; font-size: 11px; letter-spacing: 2px; }
+.popup-hero h1 { color: #f5d889; margin: 15px 0; }
+.popup-hero p { color: #f4ead1; line-height: 2; }
+.popup-price {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 5px; margin: 24px auto 0; padding: 17px;
+    max-width: 290px; border: 1px solid #d5b45e;
+    border-radius: 18px; background: #ffffff12;
+}
+.popup-price small { color: #f4e4b7; }
+.popup-price strong { color: #ffdf83; font-size: 32px; direction: ltr; }
+.popup-price span { color: #fff; }
+.popup-benefits, .popup-sales, .popup-order {
+    margin-top: 22px; padding: 23px;
+    background: #fff; border: 1px solid #ece5d5;
+    border-radius: 20px; box-shadow: 0 5px 20px #00000008;
+}
+.popup-benefits h2, .popup-order h2 { color: #8a641c; margin-top: 0; }
+.popup-benefits article {
+    padding: 14px 12px; margin-top: 10px;
+    border-right: 3px solid #c9a64e; background: #fffdf7;
+    border-radius: 10px; line-height: 1.9;
+}
+.popup-benefits article strong { color: #59421b; }
+.popup-benefits article p { margin: 4px 0 0; color: #666; }
+.popup-sales {
+    text-align: center; background: linear-gradient(135deg, #fff9e9, #fff);
+}
+.popup-sales div { font-size: 35px; }
+.popup-sales h2 { color: #9a701e; }
+.popup-sales p, .popup-order > p { line-height: 2; color: #555; }
+.popup-send-item {
+    padding: 13px; margin: 9px 0; border-radius: 12px;
+    background: #f8f6f0; border: 1px solid #eee5d2;
+}
+.popup-contact {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; margin-top: 20px; padding: 17px;
+    border-radius: 15px; text-decoration: none; text-align: center;
+    color: #fff; font-weight: bold; line-height: 1.8;
+    background: linear-gradient(110deg, #80601d, #c49a3a);
+    box-shadow: 0 7px 18px #9a762b33;
+}
+.popup-contact span { font-size: 12px; font-weight: normal; color: #fff8e6; }
+.popup-note { margin-top: 18px; color: #777; font-size: 13px; line-height: 2; }
+@media (max-width: 600px) {
+    .popup-hero { padding: 25px 15px; }
+    .popup-benefits, .popup-sales, .popup-order { padding: 17px; }
+    .popup-price strong { font-size: 28px; }
+}
+
+/* ROYAL TIRY - Independent Wheel Page */
+.wheel-entry {
+    display: flex;
+    justify-content: center;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.wheel-entry .main-btn {
+    background: linear-gradient(135deg, #f8df9b, #d4a638);
+    color: #17120a;
+    border: 1px solid #b88a25;
+    border-radius: 14px;
+    padding: 15px 30px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 5px 18px rgba(190, 145, 42, .22);
+}
+
+.wheel-page {
+    max-width: 1000px;
+    margin: 25px auto 55px;
+    padding: 0 15px;
+}
+
+.wheel-back-link {
+    display: inline-block;
+    margin: 10px 0 20px;
+    color: #a77a1c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.wheel-section {
+    background: linear-gradient(145deg, #ffffff, #fffaf0) !important;
+    color: #171717 !important;
+    border: 1px solid #e4c879;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(130, 95, 25, .12);
+    padding: 30px 18px;
+}
+
+.wheel-heading,
+.wheel-heading h2,
+.wheel-heading p,
+.wheel-wallet,
+.wheel-timer,
+.wheel-extra,
+.wheel-result {
+    color: #171717 !important;
+}
+
+.wheel-tag {
+    color: #a77a1c !important;
+    font-weight: 900;
+}
+
+.wheel-disc {
+    background: conic-gradient(
+        #ef5350 0deg 36deg,
+        #ffb74d 36deg 72deg,
+        #ffee58 72deg 108deg,
+        #66bb6a 108deg 144deg,
+        #26c6da 144deg 180deg,
+        #42a5f5 180deg 216deg,
+        #5c6bc0 216deg 252deg,
+        #ab47bc 252deg 288deg,
+        #ec407a 288deg 324deg,
+        #8d6e63 324deg 360deg
+    ) !important;
+    border: 7px solid #c49a37 !important;
+    box-shadow: 0 0 0 5px #f8edcf, 0 10px 25px rgba(0,0,0,.15);
+}
+
+.wheel-label {
+    color: #171717 !important;
+    text-shadow: none !important;
+    font-weight: 900 !important;
+}
+
+.wheel-center {
+    background: radial-gradient(circle, #fff 35%, #f5e6bd 100%) !important;
+    color: #a77a1c !important;
+    border: 5px solid #c49a37 !important;
+    box-shadow: 0 0 0 4px #fff;
+}
+
+.wheel-pointer {
+    color: #b88924 !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+
+.wheel-spin-btn {
+    background: linear-gradient(135deg, #f8df9b, #d2a137) !important;
+    color: #17120a !important;
+    border: 1px solid #b88a25 !important;
+    border-radius: 14px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 5px 15px rgba(190,145,42,.25);
+}
+
+.wheel-auth-links a {
+    color: #9a7018 !important;
+}
+
+@media (max-width: 600px) {
+    .wheel-page {
+        padding: 0 10px;
+        margin-top: 15px;
+    }
+
+    .wheel-section {
+        padding: 22px 10px;
+        border-radius: 18px;
+    }
+
+    .wheel-entry .main-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ROYAL TIRY - Registered customer dashboard only */
+.dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(145deg, #ffffff 0%, #eff9ff 100%);
+    color: #17324d;
+    font-family: inherit;
+}
+.dashboard-header {
+    height: 66px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid #d9efff;
+    box-shadow: 0 3px 14px rgba(48, 150, 210, .08);
+}
+.dashboard-menu-btn {
+    border: 0;
+    background: #e5f5ff;
+    color: #168bc5;
+    border-radius: 12px;
+    width: 43px;
+    height: 43px;
+    font-size: 25px;
+    cursor: pointer;
+}
+.dashboard-brand {
+    color: #147fb5;
+    font-weight: 900;
+    text-decoration: none;
+    font-size: 19px;
+}
+.dashboard-user-icon {
+    font-size: 23px;
+    color: #168bc5;
+}
+.dashboard-main {
+    max-width: 850px;
+    margin: auto;
+    padding: 28px 16px 55px;
+}
+.dashboard-welcome {
+    text-align: center;
+    padding: 24px 12px;
+}
+.dashboard-crown {
+    font-size: 42px;
+}
+.dashboard-welcome h1 {
+    font-size: 23px;
+    margin: 10px 0;
+    color: #173f60;
+}
+.dashboard-welcome p,
+.dashboard-services > p {
+    color: #7291a8;
+    margin-top: 6px;
+}
+.dashboard-services {
+    background: rgba(255,255,255,.9);
+    border: 1px solid #d9efff;
+    border-radius: 22px;
+    padding: 22px 16px;
+    box-shadow: 0 10px 30px rgba(38, 139, 190, .08);
+}
+.dashboard-services h2 {
+    text-align: center;
+    color: #176f9f;
+    margin: 0;
+}
+.dashboard-services > p {
+    text-align: center;
+    margin-bottom: 22px;
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+.dashboard-service {
+    min-height: 112px;
+    border: 1px solid #cceaff;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #fff, #f1faff);
+    color: #24516e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: .2s ease;
+    font: inherit;
+}
+.dashboard-service span {
+    font-size: 30px;
+}
+.dashboard-service strong {
+    font-size: 14px;
+}
+.dashboard-service:active,
+.dashboard-service.selected {
+    background: #dff3ff;
+    border-color: #54b9ed;
+    transform: translateY(-2px);
+}
+.dashboard-service-placeholder {
+    margin-top: 18px;
+    padding: 17px;
+    border-radius: 14px;
+    background: #e8f7ff;
+    color: #287eaa;
+    text-align: center;
+}
+.dashboard-service-placeholder[hidden] {
+    display: none;
+}
+.dashboard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 37, 56, .42);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+    z-index: 1000;
+}
+.dashboard-drawer {
+    position: fixed;
+    z-index: 1001;
+    top: 0;
+    right: 0;
+    width: min(320px, 85vw);
+    height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(20, 91, 130, .16);
+    transform: translateX(105%);
+    transition: transform .25s ease;
+}
+.dashboard-drawer.active {
+    transform: translateX(0);
+}
+.dashboard-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.drawer-top {
+    position: relative;
+    padding: 28px 18px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #eaf8ff, #fff);
+    border-bottom: 1px solid #d9efff;
+}
+.drawer-close {
+    position: absolute;
+    top: 10px;
+    left: 13px;
+    border: 0;
+    background: transparent;
+    color: #438bb2;
+    font-size: 29px;
+    cursor: pointer;
+}
+.drawer-avatar {
+    margin: 10px auto;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #d7f0ff;
+    color: #168bc5;
+    font-size: 31px;
+}
+.drawer-top h3 {
+    margin: 8px 0 4px;
+    color: #174e70;
+}
+.drawer-top p {
+    margin: 0;
+    color: #7895a9;
+    direction: ltr;
+}
+.drawer-wallet {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 13px;
+    background: #fff;
+    border: 1px solid #d7efff;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #47758f;
+    font-size: 13px;
+}
+.drawer-wallet strong {
+    color: #1386bd;
+}
+.drawer-links {
+    padding: 12px;
+    display: grid;
+    gap: 7px;
+}
+.drawer-links a {
+    padding: 14px 12px;
+    border-radius: 12px;
+    color: #285774;
+    text-decoration: none;
+    background: #f3faff;
+    border: 1px solid #e1f2fc;
+}
+.drawer-links a:hover {
+    background: #e4f5ff;
+}
+.drawer-logout {
+    padding: 12px;
+}
+.drawer-logout button {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff0f0;
+    color: #bd4d4d;
+    font: inherit;
+    cursor: pointer;
+}
+@media (max-width: 480px) {
+    .dashboard-main { padding: 18px 11px 35px; }
+    .dashboard-services { padding: 18px 11px; }
+    .dashboard-grid { gap: 9px; }
+    .dashboard-service { min-height: 103px; }
+    .dashboard-service strong { font-size: 12px; }
+}
+
+/* ROYAL TIRY - Real platform logos in customer dashboard */
+.dashboard-service .dashboard-platform-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+    border-radius: 13px;
+}
+
+
+/* رنگ‌بندی و خوانایی خانه‌های گردونه */
+.wheel-label {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,.75) !important;
+    font-weight: 900 !important;
+}
+
+/* پیام ساده انتظار تا چرخش رایگان بعدی */
+.wheel-wait-message {
+    margin: 8px auto 16px;
+    color: #555 !important;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+
+
+/* ROYAL TIRY - Contact buttons */
+.royal-contact-section {
+    max-width: 850px;
+    margin: 28px auto;
+    padding: 28px 18px;
+    text-align: center;
+    border-radius: 20px;
+}
+.royal-contact-section h2 {
+    margin: 0 0 10px;
+}
+.royal-contact-section > p {
+    margin: 0 0 20px;
+    line-height: 2;
+}
+.royal-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+.royal-contact-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-height: 76px;
+    padding: 15px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #fff !important;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 5px 14px rgba(0,0,0,.12);
+}
+.royal-contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(0,0,0,.17);
+}
+.royal-contact-btn strong {
+    font-size: 14px;
+}
+.royal-contact-btn span {
+    font-size: 13px;
+    direction: ltr;
+}
+.contact-phone { background: linear-gradient(135deg, #e34d59, #b9233e); }
+.contact-rubika { background: linear-gradient(135deg, #269bdc, #1768b5); }
+.contact-instagram { background: linear-gradient(135deg, #d94c83, #8b42b8); }
+.contact-telegram { background: linear-gradient(135deg, #35a9df, #1976b9); }
+
+/* Dashboard contact section only */
+.dashboard-contact-section {
+    background: #fff;
+    border: 1px solid #d9efff;
+    box-shadow: 0 8px 24px rgba(38,139,190,.08);
+}
+.dashboard-contact-section h2 { color: #176f9f; }
+.dashboard-contact-section > p { color: #7291a8; }
+
+@media (max-width: 520px) {
+    .royal-contact-grid { grid-template-columns: 1fr; }
+    .royal-contact-section { padding: 22px 12px; }
+}
+
+
+/* GUEST HOME: white background and raised black service cards */
+body.guest-home { background:#fff; color:#171717; }
+.guest-home .header { background:#fff; border-bottom:1px solid #e5e7eb; box-shadow:0 3px 14px #00000010; }
+.guest-home .logo { color:#111; }
+.guest-home .header a { color:#222; }
+.guest-home .login { background:#111; color:#fff; border:1px solid #111; box-shadow:0 5px 0 #000,0 8px 15px #0003; }
+.guest-home .hero { background:#fff; color:#171717; }
+.guest-home .hero h1 { color:#171717; }
+.guest-home .hero p { color:#555; }
+.guest-home .hero-icon { filter:drop-shadow(0 7px 8px #0003); }
+.guest-home .services,.guest-home .about { background:#fff; }
+.guest-home .services h2,.guest-home .about h2 { color:#171717; }
+.guest-home .subtitle { color:#666; }
+.guest-home .service-card {
+    background:#111; color:#fff; border:1px solid #292929;
+    border-radius:17px; box-shadow:0 7px 0 #000,0 12px 22px #0003;
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+.guest-home .service-card:hover {
+    transform:translateY(-5px); border-color:#555;
+    box-shadow:0 10px 0 #000,0 17px 26px #0004;
+}
+.guest-home .service-card h3 { color:#fff; }
+.guest-home .service-card p { color:#d0d0d0; }
+.guest-home .service-card a {
+    display:inline-block; background:#fff; color:#111;
+    padding:9px 16px; border-radius:9px; font-weight:800;
+    box-shadow:0 4px 0 #bdbdbd;
+}
+.guest-home .main-btn { background:#111; color:#fff; box-shadow:0 5px 0 #000,0 8px 15px #0003; }
+.guest-home .features { color:#333; }
+.guest-home footer { background:#fff; color:#555; border-top:1px solid #eee; }
+.guest-home .royal-contact-section { background:#fff; color:#171717; }
+.guest-home .royal-contact-section h2 { color:#171717; }
+.guest-home .royal-contact-section > p { color:#666; }
+.guest-home .royal-contact-btn {
+    background:#111; color:#fff; border-color:#292929;
+    box-shadow:0 6px 0 #000,0 10px 18px #0003;
+}
+.guest-home .royal-contact-btn strong,.guest-home .royal-contact-btn span { color:#fff; }
+
+
+
+/* ROYAL TIRY GUEST HOME POLISH V1 */
+
+.guest-home {
+    background: #fff;
+    color: #171717;
+}
+
+.guest-home .header {
+    min-height: 82px;
+    padding: 15px clamp(16px, 6%, 80px);
+    position: relative;
+    gap: 18px;
+}
+
+.guest-home .logo {
+    font-size: 23px;
+    letter-spacing: .3px;
+}
+
+.guest-home .header-links {
+    align-items: center;
+    gap: clamp(14px, 2.5vw, 30px);
+}
+
+.guest-home .header-links a {
+    font-weight: 700;
+    transition: color .2s;
+}
+
+.guest-home .header-links a:hover {
+    color: #b18424;
+}
+
+.guest-home .login {
+    border-radius: 11px;
+    padding: 11px 19px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.guest-home .login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px #0002;
+}
+
+.guest-home .hero {
+    min-height: 420px;
+    padding: 75px clamp(20px, 9%, 120px);
+    background:
+        radial-gradient(ellipse at 12% 20%, #f7e8bd 0, transparent 38%),
+        linear-gradient(120deg, #fff 0%, #f8f8f8 55%, #f2ead8 100%);
+    border-bottom: 1px solid #eee5d2;
+}
+
+.guest-home .hero-content {
+    max-width: 700px;
+}
+
+.guest-home .tag {
+    display: inline-block;
+    padding: 9px 16px;
+    margin-bottom: 17px;
+    border: 1px solid #ead6a5;
+    border-radius: 30px;
+    background: #fffaf0;
+    color: #98701e;
+    font-weight: 800;
+}
+
+.guest-home .hero h1 {
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.75;
+    font-weight: 900;
+}
+
+.guest-home .hero h1 span {
+    color: #b18424;
+}
+
+.guest-home .hero p {
+    max-width: 620px;
+    color: #555;
+    font-size: 15px;
+    line-height: 2.3;
+}
+
+.guest-home .hero-icon {
+    font-size: clamp(90px, 12vw, 145px);
+    filter: drop-shadow(0 12px 18px #b1842440);
+}
+
+.guest-home .main-btn {
+    border: 1px solid #c69a3b;
+    border-radius: 12px;
+    padding: 14px 25px;
+    background: linear-gradient(135deg, #f5d98e, #c99a37);
+    color: #211805;
+    box-shadow: 0 5px 0 #a87b24, 0 10px 20px #a87b2430;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.guest-home .main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #a87b24, 0 14px 24px #a87b2438;
+}
+
+.guest-home .services,
+.guest-home .about {
+    padding: 65px clamp(18px, 7%, 90px);
+}
+
+.guest-home .services h2,
+.guest-home .about h2 {
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 900;
+}
+
+.guest-home .subtitle {
+    margin: 12px 0 35px;
+    font-size: 14px;
+}
+
+.guest-home .cards {
+    max-width: 1080px;
+    gap: 24px;
+}
+
+.guest-home .service-card {
+    min-height: 245px;
+    padding: 30px 22px;
+    border: 1px solid #292929;
+    border-radius: 19px;
+    background: linear-gradient(145deg, #202020, #080808);
+    box-shadow: 0 7px 0 #000, 0 13px 25px #00000018;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.guest-home .service-card:hover {
+    transform: translateY(-6px);
+    border-color: #d2aa51;
+    box-shadow: 0 9px 0 #000, 0 18px 30px #00000025;
+}
+
+.guest-home .service-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 12px #ffffff18;
+}
+
+.guest-home .service-icon img {
+    width: 46px;
+    height: 46px;
+}
+
+.guest-home .service-card h3 {
+    margin: 17px 0 9px;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.guest-home .service-card p {
+    flex: 1;
+    margin-bottom: 19px;
+    font-size: 13px;
+}
+
+.guest-home .service-card a {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f5d98e, #c99a37);
+    color: #211805;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #a87b24;
+    transition: transform .2s;
+}
+
+.guest-home .service-card a:hover {
+    transform: translateY(-2px);
+}
+
+.guest-home .wheel-entry {
+    margin: 5px auto 35px;
+    padding: 25px 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff9e9, #f5ead0);
+    border-top: 1px solid #eee0bd;
+    border-bottom: 1px solid #eee0bd;
+}
+
+.guest-home .royal-contact-section {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 35px 22px;
+    background: #fafafa;
+    border: 1px solid #eee2c8;
+    box-shadow: 0 10px 30px #00000008;
+}
+
+.guest-home .royal-contact-section h2 {
+    font-weight: 900;
+}
+
+.guest-home .royal-contact-grid {
+    gap: 15px;
+}
+
+.guest-home .royal-contact-btn {
+    min-height: 88px;
+    border: 1px solid #333;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #242424, #080808);
+    box-shadow: 0 5px 0 #000, 0 9px 18px #00000018;
+}
+
+.guest-home .royal-contact-btn:hover {
+    border-color: #d2aa51;
+    transform: translateY(-4px);
+}
+
+.guest-home .royal-contact-btn strong {
+    font-size: 14px;
+}
+
+.guest-home .about {
+    background: #fafafa;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.guest-home .features {
+    gap: 18px;
+}
+
+.guest-home .features > div {
+    min-width: 190px;
+    padding: 17px 20px;
+    border: 1px solid #eadfca;
+    border-radius: 13px;
+    background: #fff;
+    color: #333;
+    font-weight: 800;
+    box-shadow: 0 5px 15px #00000008;
+}
+
+.guest-home footer {
+    padding: 38px 15px;
+    background: #fff;
+    border-top: 1px solid #e9e2d4;
+}
+
+.guest-home footer .logo {
+    color: #a77a22;
+    font-size: 23px;
+}
+
+@media (max-width: 650px) {
+    .guest-home .header {
+        padding: 15px 18px;
+        justify-content: center;
+    }
+
+    .guest-home .header-links {
+        gap: 22px;
+    }
+
+    .guest-home .hero {
+        min-height: auto;
+        padding: 55px 22px;
+        text-align: center;
+    }
+
+    .guest-home .hero-content {
+        margin: auto;
+    }
+
+    .guest-home .hero p {
+        font-size: 14px;
+    }
+
+    .guest-home .services,
+    .guest-home .about {
+        padding: 48px 18px;
+    }
+
+    .guest-home .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .guest-home .service-card {
+        min-height: 235px;
+        padding: 22px 12px;
+    }
+
+    .guest-home .service-card h3 {
+        font-size: 15px;
+    }
+
+    .guest-home .service-card p {
+        font-size: 12px;
+    }
+
+    .guest-home .royal-contact-section {
+        margin: 25px 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .guest-home .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .guest-home .header-links {
+        gap: 15px;
+    }
+}

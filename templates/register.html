@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="rubika-page">
+    <header class="simple-header">
+        <a href="{{ url_for('home') }}">👑 ROYAL TIRY</a>
+        <a href="{{ url_for('home') }}">🏠 صفحه اصلی</a>
+    </header>
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">👑</div>
+            <h1>ساخت حساب کاربری</h1>
+            <p class="auth-subtitle">به خانواده ROYAL TIRY خوش آمدی</p>
+
+            {% if error %}
+                <div class="auth-error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="next" value="{{ next_url }}">
+
+                <label>نام کاربری</label>
+                <input type="text" name="username" required minlength="3" maxlength="30"
+                       pattern="[A-Za-z0-9_.-]{3,30}" autocomplete="username"
+                       placeholder="مثلاً royal_tiry">
+
+                <label>جیمیل</label>
+                <input type="email" name="email" required maxlength="254"
+                       autocomplete="email" placeholder="example@gmail.com">
+
+                <label>رمز عبور ۴ رقمی</label>
+                <input type="password" name="password" required minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="new-password" placeholder="۴ رقم انگلیسی">
+
+                <label>تکرار رمز عبور ۴ رقمی</label>
+                <input type="password" name="confirm_password" required minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" autocomplete="new-password" placeholder="تکرار رمز عبور">
+
+                <button type="submit" class="auth-submit">ثبت‌نام</button>
+            </form>
+
+            <p class="auth-switch">قبلاً حساب ساخته‌ای؟
+                <a href="{{ url_for('customer_login', next=next_url) }}">ورود به حساب</a>
+            </p>
+        </div>
+    </main>
+</body>
+</html>

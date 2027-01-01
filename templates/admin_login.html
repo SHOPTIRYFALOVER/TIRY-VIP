@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود مدیر | ROYAL TIRY</title>
+<style>
+body{margin:0;background:#f4f6fa;color:#172033;font-family:tahoma;display:grid;place-items:center;min-height:100vh}
+.card{background:white;padding:28px;border-radius:18px;width:min(88%,360px);box-shadow:0 8px 35px #0001}
+h2{text-align:center;color:#172b50}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin:9px 0;border-radius:10px;font-size:15px}
+input{border:1px solid #ccd2dc}
+button{border:0;background:#172b50;color:white;font-weight:bold}
+.error{color:#c62828;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>👑 ROYAL TIRY</h2>
+<p style="text-align:center">ورود به پنل مدیریت</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<input name="username" placeholder="نام کاربری" required autocomplete="username">
+<input type="password" name="password" placeholder="رمز عبور" required autocomplete="current-password">
+<button type="submit">🔐 ورود مدیر</button>
+</form>
+</div>
+</body>
+</html>

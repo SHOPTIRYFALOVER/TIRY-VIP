@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ service_title }} | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="rubika-page">
+<header class="simple-header">
+    <a href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('home') }}">👑 ROYAL TIRY</a>
+    <a href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">💜 {{ "بازگشت به داشبورد" if dashboard_mode else "خدمات روبیکا" }}</a>
+</header>
+
+<main class="rubika-container">
+    <div class="rubika-heading">
+        <div class="rubika-emoji">💜</div>
+        <h1>{{ service_title }}</h1>
+        {% if fixed_quantity == 100000 %}
+        <p>✨ پکیج ویژه پیج‌های تازه‌تأسیس برای افزایش آمار روبینو</p>
+        {% elif fixed_price == 35000 %}
+        <p>✨ فالوورهای فیک و غیرفعال، دارای پروفایل و نام</p>
+        <p>💎 طبق شرایط این سرویس، ریزش دائمی ندارد.</p>
+        {% else %}
+        <p>🔥 بهترین سرویس فالوور فعال پیج روبینو، باکیفیت و فعال</p>
+        <p>🚀 افزایش شانس حضور در اکسپلور روبیکا</p>
+        {% endif %}
+    </div>
+
+    {% if order %}
+    <section class="order-result">
+        <div class="success-icon">✅</div>
+        <h2>سفارش با موفقیت ثبت شد</h2>
+        <p>سفارش شما ذخیره شد و در انتظار پرداخت است.</p>
+
+        <div class="order-summary">
+            <p>🧾 کد سفارش: <bdi>{{ order.code }}</bdi></p>
+            <p>🔗 آیدی پیج: <bdi>{{ order.channel }}</bdi></p>
+            <p>👥 تعداد: <bdi>{{ "{:,}".format(order.quantity) }}</bdi></p>
+            <p>📦 سرویس: {{ order.plan }}</p>
+            <p>💰 مبلغ: <bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</p>
+        </div>
+
+        <div class="order-summary" style="margin-top:20px">
+    <p>💰 مبلغ کل سفارش:
+        <strong><bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</strong>
+    </p>
+    <p>👛 پرداخت از کیف پول:
+        <strong><bdi>{{ "{:,}".format(order.wallet_used) }}</bdi> تومان</strong>
+    </p>
+    <p>💳 مانده قابل پرداخت:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+</div>
+
+{% if order.bank_due <= 0 %}
+<div class="order-summary" style="margin-top:20px">
+    <p>✅ پرداخت کامل سفارش از کیف پول انجام شد.</p>
+    <p>سفارش شما برای بررسی و انجام ثبت شده است.</p>
+</div>
+{% elif payment_config.get("card_number") and payment_config.get("card_holder") %}
+<div class="order-summary" style="margin-top:20px">
+    <h3>💳 پرداخت مانده سفارش</h3>
+    <p>مبلغ قابل واریز:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+    <p>شماره کارت:</p>
+    <p dir="ltr"><bdi>{{ payment_config["card_number"] }}</bdi></p>
+    <button type="button" class="copy-card-btn"
+            data-card-number='{{ payment_config["card_number"] }}'
+            onclick="copyRoyalTiryCardNumber(this)">📋 کپی شماره کارت</button>
+    <script>
+    async function copyRoyalTiryCardNumber(button) {
+        const card = button.dataset.cardNumber;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(card);
+            } else {
+                const field = document.createElement("textarea");
+                field.value = card;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand("copy");
+                field.remove();
+                if (!copied) throw new Error("Copy failed");
+            }
+            const original = button.textContent;
+            button.textContent = "✅ کپی شد";
+            setTimeout(() => button.textContent = original, 1800);
+        } catch (error) {
+            alert("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.");
+        }
+    }
+    </script>
+    <p>به نام: <strong>{{ payment_config["card_holder"] }}</strong></p>
+    <p>پس از واریز مبلغ باقی‌مانده، تصویر رسید را ارسال کن.</p>
+</div>
+<form class="order-form" method="POST"
+      action="{{ url_for('upload_payment_receipt', payment_token=order.payment_token) }}"
+      enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="receipt">تصویر رسید پرداخت (JPG / PNG / WEBP)</label>
+    <input id="receipt" type="file" name="receipt"
+           accept=".jpg,.jpeg,.png,.webp" required>
+    <button type="submit">📤 ارسال رسید پرداخت</button>
+</form>
+{% else %}
+<div class="order-summary" style="margin-top:20px">
+    <p>⏳ اطلاعات کارت‌به‌کارت هنوز تنظیم نشده است.</p>
+</div>
+{% endif %}
+        <a class="back-link" href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">🔙 {{ "بازگشت به داشبورد" if dashboard_mode else "بازگشت به خدمات روبیکا" }}</a>
+    </section>
+    {% else %}
+    {% if error %}
+    <div class="order-error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    <section class="member-plans">
+        <article class="member-plan">
+            <div class="plan-emoji">👑</div>
+            <h2>{{ service_title }}</h2>
+            <p>🔗 ثبت سفارش با آیدی پیج روبینو</p>
+            <p>👥 تعداد ثابت: <bdi>{{ "{:,}".format(fixed_quantity) }}</bdi></p>
+            <div class="plan-price">💰 مبلغ نهایی: <bdi>{{ "{:,}".format(fixed_price) }}</bdi> تومان</div>
+        </article>
+    </section>
+
+    <form class="order-form" method="POST" action="{{ url_for(request.endpoint, from_dashboard=1) if dashboard_mode else url_for(request.endpoint) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <h2>🛒 ثبت سفارش</h2>
+
+        <label for="page_id">🔗 آیدی پیج روبینو</label>
+        <input id="page_id" name="page_id" type="text"
+               placeholder="@username یا لینک روبیکا" dir="ltr"
+               value="{{ draft.page_id if draft else '' }}"
+               maxlength="200" required>
+
+        <label>👥 تعداد سفارش</label>
+        <input type="text" value="{{ '{:,}'.format(fixed_quantity) }}"
+               readonly dir="ltr">
+
+        <div class="calculated-price">
+            💰 مبلغ نهایی:
+            <strong>{{ "{:,}".format(fixed_price) }}</strong>
+            تومان
+        </div>
+
+        <label for="details">📝 توضیحات اضافی (اختیاری)</label>
+        <textarea id="details" name="details" maxlength="1000"
+                  rows="4" placeholder="توضیحات خود را وارد کن...">{{ draft.details if draft else '' }}</textarea>
+
+        <div class="terms-box">
+            <strong>📌 شرایط سفارش</strong>
+            <p>تعداد و مبلغ این سرویس ثابت است. سفارش پس از ثبت ذخیره می‌شود و انجام آن پس از بررسی و تأیید پرداخت خواهد بود.</p>
+            <label class="terms-check">
+                <input type="checkbox" name="terms" value="yes" required>
+                شرایط و توضیحات محصول را مطالعه کردم و می‌پذیرم.
+            </label>
+        </div>
+
+        <button type="submit" class="order-submit">✅ ثبت سفارش</button>
+    </form>
+    <a class="back-link" href="{{ url_for('customer_dashboard') if dashboard_mode else url_for('rubika_services') }}">🔙 {{ "بازگشت به داشبورد" if dashboard_mode else "بازگشت به خدمات روبیکا" }}</a>
+    {% endif %}
+</main>
+</body>
+</html>

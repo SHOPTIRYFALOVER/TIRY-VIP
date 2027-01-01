@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سفارش‌های من | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="my-orders-page">
+        <h1>📦 سفارش‌های من</h1>
+        <p>در این قسمت می‌توانی وضعیت سفارش‌های ثبت‌شده خودت را پیگیری کنی.</p>
+        <div class="my-wallet-balance">💰 موجودی کیف پول: <strong>{{ "{:,}".format(wallet_balance) }}</strong> تومان</div>
+
+        {% if orders %}
+            <div class="my-orders-list">
+                {% for order in orders %}
+                    <article class="my-order-card">
+                        <h3>سفارش {{ order['order_code'] }}</h3>
+                        <p><strong>تاریخ ثبت:</strong> {{ order['created_at'] }}</p>
+                        <p><strong>لینک کانال:</strong>
+                            <a href="{{ order['channel_link'] }}" target="_blank" rel="noopener">
+                                {{ order['channel_link'] }}
+                            </a>
+                        </p>
+                        <p><strong>تعداد:</strong> {{ "{:,}".format(order['quantity']) }}</p>
+                        <p><strong>نوع پلن:</strong> {{ order['plan_title'] }}</p>
+                        <p><strong>مبلغ کل:</strong> {{ "{:,}".format(order['total_price']) }} تومان</p>
+                        <p><strong>کسر از کیف پول:</strong> {{ "{:,}".format(order['wallet_used'] or 0) }} تومان</p>
+                        <p><strong>مانده کارت‌به‌کارت:</strong> {{ "{:,}".format(order['bank_due'] or 0) }} تومان</p>
+                        {% if order['wallet_refunded'] %}
+                        <p>↩️ مبلغ کیف پول این سفارش به حساب شما برگشت داده شده است.</p>
+                        {% endif %}
+                        <p><strong>وضعیت:</strong>
+                            {{ statuses.get(order['status'], order['status']) }}
+                        </p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-orders">
+                هنوز سفارشی برای حساب شما ثبت نشده است.
+            </div>
+        {% endif %}
+
+        <a class="back-home" href="{{ url_for('home') }}">بازگشت به صفحه اصلی</a>
+    </main>
+</body>
+</html>

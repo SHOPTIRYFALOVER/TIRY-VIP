@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات اینستاگرام | ROYAL TIRY</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .ig-wrap{max-width:760px;margin:30px auto;padding:18px}
+        .ig-card{background:#fff;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 22px #168bd51a}
+        .ig-card h1,.ig-card h2{color:#168bd5}
+        .ig-card label{display:block;margin:15px 0 7px;font-weight:bold}
+        .ig-card input,.ig-card select,.ig-card textarea{width:100%;padding:13px;border:1px solid #c9e6f8;border-radius:10px;font:inherit;box-sizing:border-box}
+        .ig-card button{width:100%;padding:14px;border:0;border-radius:12px;background:#168bd5;color:white;font:inherit;font-weight:bold;margin-top:18px}
+        .ig-price{background:#edf8ff;padding:14px;border-radius:12px;margin-top:15px}
+        .ig-description{color:#526879;line-height:2;margin-top:12px}
+        .ig-error{background:#fff0f0;color:#a22;padding:12px;border-radius:10px}
+        .ig-success{background:#effaf2;border:1px solid #b9e8c5}
+        .ig-back{display:block;text-align:center;color:#168bd5;margin:20px}
+        .ig-terms{line-height:2;background:#f2f9fd;padding:14px;border-radius:12px;margin-top:18px}
+        .ig-terms label{display:flex;align-items:center;gap:8px}
+        .ig-terms input{width:auto}
+    
+.public-categories{background:#edf8ff;border:1px solid #c9e6f8;border-radius:15px;padding:16px;margin:16px 0;line-height:2}
+.public-categories strong{display:block;color:#168bd5;margin-bottom:10px}
+.public-categories div{display:flex;flex-wrap:wrap;gap:9px}
+.public-categories a{display:inline-block;background:#fff;border:1px solid #c9e6f8;border-radius:10px;padding:8px 12px;color:#168bd5;text-decoration:none;font-weight:bold}
+.public-categories a:hover{background:#dff2ff}
+
+</style>
+</head>
+<body class="rubika-page">
+<header class="simple-header">
+    <a href="{{ url_for('customer_dashboard') }}">👑 ROYAL TIRY</a>
+    <a href="{{ url_for('customer_dashboard') }}">🔙 بازگشت به داشبورد</a>
+</header>
+
+<main class="ig-wrap">
+    {% if order %}
+    <section class="ig-card ig-success">
+        <h1>✅ سفارش اینستاگرام ثبت شد</h1>
+        <p>سفارش شما ثبت شده و در انتظار پرداخت است.</p>
+        <p>کد سفارش: <bdi>{{ order.code }}</bdi></p>
+        <p>خدمت: {{ order.plan }}</p>
+        <p>پروفایل: <bdi>{{ order.channel }}</bdi></p>
+        {% if order.quantity > 1 %}
+        <p>تعداد: <bdi>{{ order.quantity }}</bdi></p>
+        {% endif %}
+        <p>مبلغ: <bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</p>
+
+        <div class="order-summary" style="margin-top:20px">
+    <p>💰 مبلغ کل سفارش:
+        <strong><bdi>{{ "{:,}".format(order.total) }}</bdi> تومان</strong>
+    </p>
+    <p>👛 پرداخت از کیف پول:
+        <strong><bdi>{{ "{:,}".format(order.wallet_used) }}</bdi> تومان</strong>
+    </p>
+    <p>💳 مانده قابل پرداخت:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+</div>
+
+{% if order.bank_due <= 0 %}
+<div class="order-summary" style="margin-top:20px">
+    <p>✅ پرداخت کامل سفارش از کیف پول انجام شد.</p>
+    <p>سفارش شما برای بررسی و انجام ثبت شده است.</p>
+</div>
+{% elif payment_config.get("card_number") and payment_config.get("card_holder") %}
+<div class="order-summary" style="margin-top:20px">
+    <h3>💳 پرداخت مانده سفارش</h3>
+    <p>مبلغ قابل واریز:
+        <strong><bdi>{{ "{:,}".format(order.bank_due) }}</bdi> تومان</strong>
+    </p>
+    <p>شماره کارت:</p>
+    <p dir="ltr"><bdi>{{ payment_config["card_number"] }}</bdi></p>
+    <button type="button" class="copy-card-btn"
+            data-card-number='{{ payment_config["card_number"] }}'
+            onclick="copyRoyalTiryCardNumber(this)">📋 کپی شماره کارت</button>
+    <script>
+    async function copyRoyalTiryCardNumber(button) {
+        const card = button.dataset.cardNumber;
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(card);
+            } else {
+                const field = document.createElement("textarea");
+                field.value = card;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+                document.body.appendChild(field);
+                field.select();
+                const copied = document.execCommand("copy");
+                field.remove();
+                if (!copied) throw new Error("Copy failed");
+            }
+            const original = button.textContent;
+            button.textContent = "✅ کپی شد";
+            setTimeout(() => button.textContent = original, 1800);
+        } catch (error) {
+            alert("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.");
+        }
+    }
+    </script>
+    <p>به نام: <strong>{{ payment_config["card_holder"] }}</strong></p>
+    <p>پس از واریز مبلغ باقی‌مانده، تصویر رسید را ارسال کن.</p>
+</div>
+<form class="order-form" method="POST"
+      action="{{ url_for('upload_payment_receipt', payment_token=order.payment_token) }}"
+      enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="service_group" value="{{ selected_group }}">
+    <label for="receipt">تصویر رسید پرداخت (JPG / PNG / WEBP)</label>
+    <input id="receipt" type="file" name="receipt"
+           accept=".jpg,.jpeg,.png,.webp" required>
+    <button type="submit">📤 ارسال رسید پرداخت</button>
+</form>
+{% else %}
+<div class="order-summary" style="margin-top:20px">
+    <p>⏳ اطلاعات کارت‌به‌کارت هنوز تنظیم نشده است.</p>
+</div>
+{% endif %}
+        <a class="ig-back" href="{{ url_for('customer_dashboard') }}">🔙 بازگشت به داشبورد</a>
+    </section>
+    {% else %}
+    <section class="ig-card">
+<nav class="public-categories" aria-label="دسته‌بندی خدمات اینستاگرام">
+<strong>دسته‌بندی خدمات اینستاگرام</strong><div>
+<a href="{{ url_for('instagram_services', service_group='iranian') }}">🇮🇷 فالوور ایرانی</a>
+<a href="{{ url_for('instagram_services', service_group='fake') }}">👤 فالوور فیک</a>
+<a href="{{ url_for('instagram_services', service_group='foreign') }}">🌍 فالوور خارجی</a>
+<a href="{{ url_for('instagram_services', service_group='engagement') }}">❤️ لایک و تعامل</a>
+<a href="{{ url_for('instagram_services', service_group='story') }}">👁 بازدید استوری</a>
+<a href="{{ url_for('instagram_services', service_group='robot') }}">🤖 ربات مدیریت پیج</a>
+</div></nav>
+
+        {% if selected_group == "iranian" %}
+        <h1>🇮🇷 فالوور ایرانی</h1>
+        {% elif selected_group == "fake" %}
+        <h1>👤 فالوور فیک ایرانی</h1>
+        {% elif selected_group == "foreign" %}
+        <h1>🌍 فالوور خارجی</h1>
+        {% elif selected_group == "engagement" %}
+        <h1>❤️ تعامل پست و ریلز</h1>
+        {% elif selected_group == "story" %}
+        <h1>📱 بازدید استوری</h1>
+        {% elif selected_group == "robot" %}
+        <h1>🤖 ربات مدیریت پیج اینستاگرام</h1>
+        {% else %}
+        <h1>📸 خدمات اینستاگرام</h1>
+        {% endif %}
+        <p>خدمت موردنظرت را انتخاب و سفارش خود را ثبت کن.</p>
+
+        {% if error %}
+        <div class="ig-error">⚠️ {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('instagram_services') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="service_group" value="{{ selected_group }}">
+
+            <label for="service_code">انتخاب پلن</label>
+            <select id="service_code" name="service_code" required>
+                {% if selected_group == "iranian" %}
+                    <option value="blogger" {{ "selected" if selected_service == "blogger" else "" }}>👑 بلاگری - 13,900,000 تومان</option>
+                    <option value="vip" {{ "selected" if selected_service == "vip" else "" }}>💎 VIP - 5,800,000 تومان</option>
+                    <option value="gold" {{ "selected" if selected_service == "gold" else "" }}>🌟 طلایی - 850,000 تومان</option>
+                    <option value="silver" {{ "selected" if selected_service == "silver" else "" }}>🥈 نقره‌ای - 420,000 تومان</option>
+                    <option value="economy" {{ "selected" if selected_service == "economy" else "" }}>💰 اقتصادی - 140,000 تومان</option>
+                {% elif selected_group == "fake" %}
+                    <option value="fake" {{ "selected" if selected_service == "fake" else "" }}>👤 فالوور فیک ایرانی - 320,000 تومان</option>
+                {% elif selected_group == "foreign" %}
+                    <option value="foreign" {{ "selected" if selected_service == "foreign" else "" }}>🌍 فالوور خارجی - 220,000 تومان</option>
+                    <option value="european" {{ "selected" if selected_service == "european" else "" }}>🇪🇺 فالوور اروپایی - 540,000 تومان</option>
+                    <option value="indian" {{ "selected" if selected_service == "indian" else "" }}>🇮🇳 فالوور هندی - 180,000 تومان</option>
+                {% elif selected_group == "engagement" %}
+                    <option value="likes_iran" {{ "selected" if selected_service == "likes_iran" else "" }}>❤️ لایک ایرانی پست و ریلز - 45,000 تومان</option>
+                    <option value="likes_foreign" {{ "selected" if selected_service == "likes_foreign" else "" }}>💗 لایک خارجی پست و ریلز - 35,000 تومان</option>
+                    <option value="post_views" {{ "selected" if selected_service == "post_views" else "" }}>👁 بازدید پست و ریلز - 25,000 تومان</option>
+                    <option value="shares" {{ "selected" if selected_service == "shares" else "" }}>🔁 اشتراک‌گذاری پست - 55,000 تومان</option>
+                {% elif selected_group == "story" %}
+                    <option value="story_iran" {{ "selected" if selected_service == "story_iran" else "" }}>📱 بازدید استوری ایرانی - 95,000 تومان</option>
+                    <option value="story_foreign" {{ "selected" if selected_service == "story_foreign" else "" }}>🌐 بازدید استوری خارجی - 75,000 تومان</option>
+                {% elif selected_group == "robot" %}
+                    <option value="robot_lifetime" {{ "selected" if selected_service == "robot_lifetime" else "" }}>👑 مدیریت دائمی - 45,000,000 تومان</option>
+                    <option value="robot_month" {{ "selected" if selected_service == "robot_month" else "" }}>💎 مدیریت ۱ ماهه - 4,000,000 تومان</option>
+                {% else %}
+                    <option value="">ابتدا از داشبورد یک دسته‌بندی انتخاب کن</option>
+                {% endif %}
+            </select>
+
+            <div class="ig-description" id="serviceDescription">
+                توضیحات و قیمت خدمت انتخابی در این قسمت نمایش داده می‌شود.
+            </div>
+
+{% if logged_in %}
+            <label for="profile_link">آیدی یا لینک پروفایل اینستاگرام</label>
+            <input id="profile_link" name="profile_link" type="text"
+                   placeholder="@username یا https://instagram.com/username"
+                   maxlength="200" required>
+
+            <div id="quantityBox">
+                <label for="quantity">تعداد (حداقل 200 و حداکثر 20000)</label>
+                <input id="quantity" name="quantity" type="number"
+                       min="200" max="20000" step="1" value="1000">
+            </div>
+
+            <div class="ig-price">
+                مبلغ نهایی: <strong id="totalPrice">0</strong> تومان
+            </div>
+
+            <label for="details">توضیحات اضافی (اختیاری)</label>
+            <textarea id="details" name="details" rows="4" maxlength="1000"
+                      placeholder="توضیحات سفارش..."></textarea>
+
+            <div class="ig-terms">
+                <strong>📌 شرایط سفارش</strong>
+                <p>پروفایل باید عمومی باشد. محدودیت‌های پیج و شرایط هر خدمت را پیش از سفارش بررسی کن. نتیجه و ورود به اکسپلور تضمین نمی‌شود. شروع انجام سفارش پس از بررسی پرداخت خواهد بود.</p>
+                <label>
+                    <input type="checkbox" name="terms" value="yes" required>
+                    شرایط سفارش را مطالعه کردم و می‌پذیرم.
+                </label>
+            </div>
+            <button type="submit">✅ ثبت سفارش</button>
+            {% else %}
+            <div class="ig-terms" style="margin-top:18px">
+                <strong>برای ثبت سفارش وارد حساب کاربری شو</strong>
+                <p>مشاهده دسته‌بندی‌ها، پلن‌ها و قیمت‌ها آزاد است؛ برای ثبت سفارش ابتدا وارد شو یا ثبت‌نام کن.</p>
+                <a class="ig-back" id="instagramLoginLink" href="{{ url_for('customer_login', next=url_for('instagram_services', service_group=selected_group, service_code=selected_service)) }}">🔐 ورود / ثبت‌نام و ادامه سفارش</a>
+            </div>
+            {% endif %}
+        </form>
+    </section>
+    <a class="ig-back" href="{{ url_for('customer_dashboard') }}">🔙 بازگشت به داشبورد</a>
+    {% endif %}
+</main>
+
+<script>
+const catalog = {{ services|tojson }};
+const select = document.getElementById("service_code");
+const quantity = document.getElementById("quantity");
+const quantityBox = document.getElementById("quantityBox");
+const description = document.getElementById("serviceDescription");
+const totalPrice = document.getElementById("totalPrice");
+const loginLink = document.getElementById("instagramLoginLink");
+const loginBase = {{ url_for('customer_login')|tojson }};
+const nextBase = {{ url_for('instagram_services', service_group=selected_group)|tojson }};
+
+function updateInstagramPrice() {
+    if (!select) return;
+    const code = select.value;
+    if (loginLink) {
+        loginLink.href = loginBase + "?next=" + encodeURIComponent(nextBase + "&service_code=" + encodeURIComponent(code));
+    }
+    const item = catalog[code];
+    if (!item) {
+        description.textContent = "توضیحات و قیمت خدمت انتخابی در این قسمت نمایش داده می‌شود.";
+        totalPrice.textContent = "0";
+        return;
+    }
+    const robot = code === "robot_month" || code === "robot_lifetime";
+    description.textContent = item[2] + " | قیمت: " +
+        Number(item[1]).toLocaleString("en-US") +
+        (robot ? " تومان" : " تومان برای هر 1000");
+    quantityBox.hidden = robot;
+    quantity.required = !robot;
+    quantity.disabled = robot;
+    const count = robot ? 1000 : Number(quantity.value);
+    const total = robot ? item[1] : Math.floor(item[1] * count / 1000);
+    totalPrice.textContent = Number(total).toLocaleString("en-US");
+}
+if (select) select.addEventListener("change", updateInstagramPrice);
+if (select) {
+    const initialCode = {{ selected_service|tojson }};
+    if (initialCode) select.value = initialCode;
+    if (!select.value && select.options.length) select.selectedIndex = 0;
+    updateInstagramPrice();
+}
+if (quantity) quantity.addEventListener("input", updateInstagramPrice);
+</script>
+</body>
+</html>
